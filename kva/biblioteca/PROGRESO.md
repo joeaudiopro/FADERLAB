@@ -9,8 +9,8 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | 1 · Integración + amplificadores | ✅ Hecho | 2026-11-19 | 90 |
 | 2 · Bocinas activas, consolas, RF | ✅ Hecho | 2026-11-20 | 195 |
 | 3 · Iluminación | ✅ Hecho | 2026-11-21 | 192 |
-| 4 · Video y otros | ⏳ Siguiente | — | — |
-| Mantenimiento semanal | Cuando estén los 4 bloques | — | — |
+| 4 · Video y otros | ✅ Hecho | 2026-11-22 | 177 |
+| Mantenimiento semanal | ⏳ Siguiente (corridas semanales) | — | — |
 
 ## Marcas hechas (bloque 1)
 
@@ -67,7 +67,43 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | Genéricos chinos | 20 | fichas de Big Dipper, Beyond, Stairville, Eurolite, MJ, Aolait, Monster, Showven, TourPro, etc.; 11 de copias/distribuidor |
 | **Total** | **192** | 54 con `copia:1` |
 
+## Marcas hechas (bloque 4)
+
+| Marca | Modelos | Fuentes |
+|---|---|---|
+| Absen (LED) | 12 | todas copias (absen.com no publica tabla): Full Compass, 4Wall |
+| ROE Visual (LED) | 11 | fichas oficiales roevisual.com |
+| Unilumin (LED) | 6 | PDF oficiales; URM III 03 de copia (Logando) |
+| INFiLED (LED) | 7 | infiled.com |
+| Leyard / Planar CarbonLight (LED) | 7 | planar.com / Leyard Europe |
+| Epson (proyectores) | 16 | files.support.epson.com (tablas eléctricas por modo) |
+| Panasonic (proyectores) | 18 | docs.connect.panasonic.com; PT-RQ22K y PT-DZ21K2 de copia (Full Compass) |
+| Barco | 14 | 9 proyectores (assets.barco.com, manuales; F80 de copia) + 5 Event Master/ImagePRO |
+| Christie (proyectores) | 6 | christiedigital.com; Crimson WU31 de copia |
+| Blackmagic Design | 14 | blackmagicdesign.com/techspecs (ATEM, HyperDeck, Videohub) |
+| Roland | 7 | proav.roland.com |
+| Analog Way | 3 | analogway.com; Aquilon RS4/RS2 de copia (Rentex) |
+| NovaStar | 13 | oss.novastar.tech (MCTRL, VX, H, COEX) |
+| Brompton Technology | 6 | bromptontech.com (sólo amperes → W calculado) |
+| Columbus McKinnon (CM Lodestar) | 14 | flyer D8+ en cmco.com; clásicos del manual CM-ET (copia) |
+| Chainmaster 5 · Verlinde 7 · GIS 6 · Liftket 4 · Movecat 1 | 23 | todas copias de distribuidores/rentadoras y ManualsLib |
+| **Total** | **177** | 49 con `copia:1` |
+
+Criterios del bloque 4:
+- LED: `w` = máximo por m² (si la ficha da por gabinete, se divide entre el área y se dice en nota); `w_prom` = promedio si viene. Ninguna ficha da FP → 0.95 estimado.
+- Proyectores: `w` = máximo / modo Normal; `w_prom` = modo Eco/típico. Si a 100–120 V baja el brillo o es sólo servicio, se usa el dato a 200–240 V con `v:'2'`.
+- Polipastos: trifásicos (`v:'3'`, `m:1`); W = √3 × V × A × FP con el dato a 230 V 60 Hz cuando existe; si sólo hay kW del motor, `w` = kW de salida (subestima la entrada real) y lo dice la nota.
+
 ## Pendientes
+
+### Bloque 4 · video y otros
+- **LED:** Absen JP Pro/JP V2, PL Plus V2X, PL5.9/6.9 exterior (sin ficha con consumo); Unilumin URM III 2.6/2.9/4.8 (tabla del PDF oficial revuelta), UpanelS, Upad III 5.9 exterior; INFiLED ER (descontinuada), Xmk3/Titan X (sin leer); ROE CB5L MKII, Black Quartz, Vanish V8/V8S, BP2 v1, BP3/BP5 (PDF en roevisual.com sin leer); Leyard CLO5.2 (mismo dato que CLO3.9).
+- **Proyectores:** Barco UDX-U59 (no está en el manual UDX); Epson EB-PU2010 (sin ficha propia); Panasonic PT-RZ790/RZ690 (página cortada).
+- **Procesadores:** Barco «E3» (no existe en Event Master; confirmar modelo), S3-4K Jr / E2 Jr / E2 Lite (dato en apéndices del manual R5905948, fácil de agregar); Colorlight X16/Z6 (ficha da error, sólo .zip de distribuidor); Analog Way Picturall (sin ficha); ATEM Constellation 1 M/E HD (36 W) y 4 M/E HD (147 W estimado) y Roland V-1HD+ (25.2 W), V-02HD MK II (12.6 W): vistos, no agregados.
+- **Motores:** CM Lodestar C (corriente ambigua en tabla), Lodestar D8+ B/C/RT (dato disponible, poco rentados); CM Prostar (manual con corrientes incoherentes); Chainmaster Rigging Lift y D8+ Ultra (sólo tiendas); Liftket D8+/C1 de entretenimiento (sin corriente); Movecat VMK (fichas en 0); Verlinde SR25. Ninguna ficha da corriente a 208 V.
+- **Controladores de motores:** Motion Labs, CM, Kinesys, Liftket, Moveket: sus fichas no dan consumo propio; ninguno agregado.
+- **Para revisar:** Verlinde SR (tabla de ManualsLib revuelta, pareo amperes↔modelo inferido); Movecat VMC 250-40 (ficha 1.79 kW nominal vs 3.1 kW calculado con 5.3 A); Chainmaster SK030/76U y SB030/10 (corrientes que no cuadran con √3); Christie Boxer 4K30 (calculado con 19 A × 220 V × 0.85); Epson Pro L1100U (página dice «Pro L100U»); Panasonic PT-RZ970 (3.5 A incoherente con 1050 W); Leyard CLI2.6-F y CLO (1200 W/m², el doble del resto); Unilumin Upad III/IV (W asignados por orden de columnas); Brompton (W = A a 100 V × 100 V × 0.95).
+
 
 ### Bloque 3 · iluminación
 - **Sin dato o sin leer:** Martin Atomic 3000 de lámpara (no hay dato para la versión 120 V), Martin ELP, MAC Encore Wash; High End SolaFrame 750 (etcconnect DownloadAsset con robots), SolaSpot; Vari-Lite VL4000 BeamWash (manual redirige a portada); GLP KNV (la PSU no da potencia), JDC2 no IP, X4 Bar 10 oficial «tba»; Clay Paky Skylos, Sharpy nuevo (2025, la web sólo da lámpara); Ayrton Cobra original (leaflet en ampco-flashlight sin revisar); Elation Artiste DaVinci (1300 W en la web vs 470 W en ficha FIL), Proteus Hybrid original, Paladin, KL Panel, Platinum Spot 5R; Chauvet Ovation E-910FC, epix Strip, Rogue R1 Beam y R2 Spot originales, SlimPAR Q12; ETC Response gateways; grandMA2 ultra-light/replay/fader wing (dato visto en help.malighting.com, fácil de agregar).
@@ -111,8 +147,12 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 ## Fuentes bloqueadas (bloque 3)
 - martin.com (client_error en productos y site_elements), cdn.aws.robe.cz (permiso no respondido), etcconnect.com/WorkArea/DownloadAsset (robots), vari-lite.com/b-dam (redirige a portada), www2.glp.de (portada) y catálogo GLP 2026 (falla), antari.com/products (permiso), en.acme.com.cn (portada), thomann (permiso).
 
+## Fuentes bloqueadas (bloque 4)
+- absen.com (productos sin tabla de especificaciones), roevisual.com Full Spectrum brochure (client_error), barco.com/manuals R5906112 UDX-4K32 y R5919334 (client_error), christiedigital.com/globalassets Griffyn 4K35 (client_error), rentex.com (varios PDF redirigen a portada), support.colorlightinside.com (client_error), dwn01.analogway.com (permiso no respondido), manualshive.com (anti-bots).
+
 ## Corridas
 - 2026-11-19 · Bloque 1: integración del buscador en la app + 82 amplificadores.
 - 2026-11-19 · Ajuste: 8 Lab.gruppen de copias de manuales (aprobado), campo `copia` y aviso de fuentes en la página.
 - 2026-11-20 · Bloque 2: 195 modelos (93 bocinas/subs/line arrays activos, 62 consolas/stageboxes/racks, 41 RF e in-ears). Meyer y 4 Martin Audio fuera por tener sólo máximos.
 - 2026-11-21 · Bloque 3: 192 modelos de iluminación (cabezas, wash, beams, PAR, barras, blinders, estrobos, elipsoidales, consolas, humo y hazers, genéricos chinos). sw.js → v8.
+- 2026-11-22 · Bloque 4: 177 modelos (43 pantallas LED por m², 49 proyectores, 48 procesadores/switchers/controladoras, 37 polipastos). sw.js → v9. Siguen las corridas de mantenimiento.
