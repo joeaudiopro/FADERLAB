@@ -10,7 +10,8 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | 2 · Bocinas activas, consolas, RF | ✅ Hecho | 2026-11-20 | 195 |
 | 3 · Iluminación | ✅ Hecho | 2026-11-21 | 192 |
 | 4 · Video y otros | ✅ Hecho | 2026-11-22 | 177 |
-| Mantenimiento semanal | ⏳ Siguiente (corridas semanales) | — | — |
+| Mantenimiento 1 | ✅ Hecho | 2026-11-24 | 40 |
+| Mantenimiento semanal | ⏳ Siguiente | — | — |
 
 ## Marcas hechas (bloque 1)
 
@@ -94,6 +95,31 @@ Criterios del bloque 4:
 - Proyectores: `w` = máximo / modo Normal; `w_prom` = modo Eco/típico. Si a 100–120 V baja el brillo o es sólo servicio, se usa el dato a 200–240 V con `v:'2'`.
 - Polipastos: trifásicos (`v:'3'`, `m:1`); W = √3 × V × A × FP con el dato a 230 V 60 Hz cuando existe; si sólo hay kW del motor, `w` = kW de salida (subestima la entrada real) y lo dice la nota.
 
+## Mantenimiento 1 (2026-11-24)
+
+| Grupo | Marca | Modelos |
+|---|---|---|
+| Consolas, mezcladoras rack y stageboxes | Behringer 10 (X32 Compact/Producer/Rack, Wing Compact/Rack, S16, S32, SD16, SD8, XR18) · Midas 5 (M32R, M32R Live, DL16, DL251, HD96-24) | 15 |
+| Bocinas activas | Electro-Voice 4 (EVERSE 12, EVOLVE 50M, ETX-10P, ETX-12P) · Mackie 3 (Thump212XT, Thump215XT, SRT215) | 7 |
+| Iluminación | Chauvet Professional 7 · Chauvet DJ 1 · Elation 2 · ADJ 1 | 11 |
+| Control y video | MA Lighting 3 (grandMA2 ultra-light, RPU, fader wing) · Barco 2 (S3-4K Jr, E2 Jr) · Blackmagic 1 · Roland 1 | 7 |
+| **Total** | | **40** (15 con `copia:1`) |
+
+### Verificados con fuente pero NO agregados (para la siguiente corrida)
+Ya tienen dato leído y URL (están en el reporte del PR del 2026-11-24); entran en la próxima corrida si hacen falta:
+- Behringer XR16 / XR12 (30 W); Midas MR18 (30 W), PRO X (219 W a 115 V), PRO2C (185 W).
+- Electro-Voice EVERSE 8 (0.8 A, 1/8), EVOLVE 30M (1.5 A, 1/8); SRT210/212, DRM212/215 (110 W sin condición); JBL PRX ONE (300 W de placa).
+- Chauvet Pro Rogue R2 Beam (413 W), R2E Spot (481 W), epix Strip IP (35 W, va con el Drive); Chauvet DJ SlimPAR Q12 BT (49 W, FP 0.58), SlimPAR T12 BT (43 W), Intimidator Beam Q60 (86 W), GigBAR Move (81 W), Freedom Par Q9 (31 W); Elation KL Panel (295 W), Platinum Spot 5R (350 W), Platinum Beam 5R (305 W), SixPar 200 (150 W); ADJ Focus Spot 4Z (256 W, copia), Mega HEX Par (30 W), Vizi Hybrid 16RX (537 W, ver raros).
+- MA onPC command wing / fader wing MA2 (40 VA), MA NPU (150 VA), MA VPU light/plus (200/400 VA); Barco S3-4K Jr Gen 2 y E2 Lite (826 W); Blackmagic ATEM 4 M/E Constellation HD (147 W «estimated» del fabricante), ATEM SDI / Pro ISO / Extreme ISO (18/36/36 W), HyperDeck Studio HD Mini (50 W), Streaming Encoder HD/4K (21/25 W); Roland V-02HD MK II (12.6 W), V-1SDI (25 W), V-80HD (51 W, raro), V-40HD (31.2 W DC), VR-50HD MK II (67 W), XS-62S (31 W); Analog Way Picturall Quad (200 W), Quad Mark II (300 W), Pro (450 W / 600 W redundante).
+
+### Mantenimiento · sin dato o sólo máximo
+- **RCF** (ART 9xx, SUB 8004-AS, EVOX, HDL 6/10/20/30-A): fichas y manuales sólo dan W pico, fusible o corriente «long term» (HDL 6-A/30-A: 3.15–3.2 A a 230 V, 6.3 A a 115 V). Sin típico → no entran.
+- **JBL** PRX912/915/918XLF, EON710/712/715/718S, IRX112BT: sólo potencia de salida o «AC input 100–230 V». SRX906LA/910LA y subs SRX918S/928S: corriente «Continuous» a máxima salida (SRX906LA 1.3 A, SRX910LA 1.9 A, SRX918S 4.0 A, SRX928S 4.8 A a 120 V) → sólo máximo, esperan criterio de Carlos.
+- **Electro-Voice ZLX-12P/15P G2**: la ficha dice «Current rating is 1/8 power» pero no trae los amperes (errata).
+- **Mackie SRT218S**: sin ficha. **Thump115S/118S** (75 W, el mismo valor que las bocinas) y **DRM18S** (110 W): dato oficial pero sospechoso para subs; no entran hasta confirmar.
+- **Midas PRO2 (CC), PRO1, DL15x/DL231**: sin W en lo leído. **Barco EC-210/EC-50**: sin W. **Analog Way Aquilon C/C+**: datasheets en dwn01.analogway.com (permiso no respondido).
+- Fuentes que no se pudieron abrir esta corrida: behringer.com (permiso), assets.centryngroup.com (Elation/ADJ, permiso), chauvetprofessional.com/product/… (permiso), barco.com/manuals R5905948 (client_error), proav.roland.com/…/specifications (permiso).
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
@@ -156,3 +182,4 @@ Criterios del bloque 4:
 - 2026-11-20 · Bloque 2: 195 modelos (93 bocinas/subs/line arrays activos, 62 consolas/stageboxes/racks, 41 RF e in-ears). Meyer y 4 Martin Audio fuera por tener sólo máximos.
 - 2026-11-21 · Bloque 3: 192 modelos de iluminación (cabezas, wash, beams, PAR, barras, blinders, estrobos, elipsoidales, consolas, humo y hazers, genéricos chinos). sw.js → v8.
 - 2026-11-22 · Bloque 4: 177 modelos (43 pantallas LED por m², 49 proyectores, 48 procesadores/switchers/controladoras, 37 polipastos). sw.js → v9. Siguen las corridas de mantenimiento.
+- 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
