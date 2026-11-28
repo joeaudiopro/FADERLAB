@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<title>Guía de cables de audio · Diagramas TRS, TS, XLR, RCA y Speakon · FaderLab</title>
+<meta name="description" content="Cómo armar cables de audio pin a pin: TRS a XLR, TS a XLR, cable Y, insert, minijack a 2 TS o RCA, Speakon. Diagramas interactivos con advertencias y versión para imprimir. Gratis.">
+<link rel="canonical" href="https://faderlab.mx/cables/">
+<meta property="og:title" content="Guía de cables · FaderLab">
+<meta property="og:description" content="Diagramas interactivos para armar cables de audio: TRS, TS, XLR, RCA, minijack y Speakon.">
+<meta property="og:url" content="https://faderlab.mx/cables/">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cables">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Misma familia visual que /ratio y /kva: oscuro de escenario, Barlow, acento ámbar. */
+:root{
+  --ink:#0b0c0e;
+  --chrome:#16181c;
+  --chrome-2:#20232a;
+  --line:#2e323a;
+  --text:#ece8df;
+  --muted:#9097a1;
+  --tally:#ffb020;
+  --tally-dim:rgba(255,176,32,.14);
+  --ninja:#b07cff;
+  --ninja-dim:rgba(176,124,255,.12);
+  --red:#ff5a4e;
+  --red-dim:rgba(255,90,78,.12);
+  --green:#4bd18a;
+  /* Colores de señal en los diagramas */
+  --c-hot:#ffb020;
+  --c-cold:#4aa3ff;
+  --c-gnd:#9097a1;
+  --c-L:#e8e3d6;
+  --c-R:#ff5a4e;
+  --c-send:#ffb020;
+  --c-ret:#4bd18a;
+  --c-p1:#ff5a4e;
+  --c-n1:#4aa3ff;
+  --c-p2:#ffb020;
+  --c-n2:#4bd18a;
+  --c-off:#3a3f48;
+  --d-blk:#20232a;
+  --d-line:#2e323a;
+  --d-text:#ece8df;
+  --d-muted:#9097a1;
+  --d-gap:#0b0c0e;
+  --d-metal:#c3c8cf;
+  --d-body:#4a505b;
+  --d-ins:#0b0c0e;
+  --f-digits:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-ui:"Barlow",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--f-ui);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-family:var(--f-digits);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:.01em;margin:0;line-height:1}
+header h1 span{color:var(--tally)}
+.h-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a{font-family:var(--f-digits);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+header a:hover{color:var(--text)}
+.lead{color:var(--muted);margin:-4px 0 16px;max-width:760px}
+
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.left{display:contents}.picker{order:1}.right{order:2}.commonCard{order:3}.card + .card{margin-top:0}}
+@media (max-width:560px){.conns{font-size:14px}.conns td:nth-child(4){display:none}.conns small{display:block}}
+.grid > *{min-width:0}
+
+.card{background:var(--chrome);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card + .card{margin-top:14px}
+h2{font-family:var(--f-digits);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.row-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.row-h h2{margin:0}
+
+button{font:inherit;font-weight:600;font-size:15px;color:var(--text);background:var(--chrome-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--tally);outline-offset:2px}
+button.on{border-color:var(--tally);color:var(--tally);background:var(--tally-dim)}
+button svg{width:18px;height:18px;flex:none}
+select{font:inherit;font-weight:600;color:var(--text);background:var(--chrome-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:46px;width:100%;cursor:pointer}
+
+.seg{display:flex;background:var(--chrome-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:34px;border:0;background:transparent;font-size:14px;padding:4px 12px;border-radius:7px;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--tally);color:#1a1205}
+#modeSeg button[data-m="ninja"].on{background:var(--ninja);color:#140a22}
+
+/* Selector */
+.ends{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.ends label{display:grid;gap:5px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#swap{min-height:46px;width:46px;padding:0}
+.picker-note{font-size:13px;color:var(--muted);margin:10px 2px 0}
+
+/* Cables comunes */
+.common{display:grid;gap:12px}
+.common h3{font-family:var(--f-digits);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6c727c;margin:0 0 6px}
+.common .list{display:flex;flex-direction:column;gap:5px}
+.common button{justify-content:flex-start;text-align:left;font-size:14px;font-weight:500;min-height:38px;padding:6px 10px;background:transparent;border-color:transparent;color:var(--text)}
+.common button:hover{background:var(--chrome-2);border-color:var(--line)}
+.common button.on{background:var(--tally-dim);border-color:var(--tally);color:var(--tally);font-weight:600}
+
+/* Diagrama */
+.d-title{font-family:var(--f-digits);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.05;margin:0;color:var(--text);text-transform:none;letter-spacing:.01em}
+.d-use{color:var(--muted);margin:6px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:12px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.badge.bal{border-color:rgba(75,209,138,.5);color:var(--green)}
+.badge.unbal{border-color:rgba(255,176,32,.5);color:var(--tally)}
+.badge.pow{border-color:rgba(255,90,78,.5);color:var(--red)}
+#diagram{margin-top:14px;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+#diagram svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+
+.conns{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.conns td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+.conns td:nth-child(2){color:var(--muted);width:24px;text-align:center}
+.conns .sig{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.conns small{color:var(--muted)}
+
+.notes{display:grid;gap:8px;margin-top:14px}
+.note{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:10px 12px;border-radius:10px;font-size:15px;background:var(--chrome-2);border:1px solid var(--line)}
+.note svg{width:18px;height:18px;margin-top:2px}
+.note.tip svg{color:var(--green)}
+.note.warn{background:var(--red-dim);border-color:rgba(255,90,78,.35)}
+.note.warn svg{color:var(--red)}
+.note.nj{background:var(--ninja-dim);border-color:rgba(176,124,255,.35)}
+.note.nj svg{color:var(--ninja)}
+body:not(.ninja) .note.nj{display:none}
+.nj-tag{font-family:var(--f-digits);font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--ninja);margin-right:6px}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.soon{margin-top:14px;font-size:14px;color:var(--muted)}
+.soon b{color:var(--text)}
+footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
+
+/* Diagrama SVG: colores por clase para poder imprimir en claro */
+.dg .blk{fill:var(--d-blk);stroke:var(--d-line);stroke-width:1.5}
+.dg .t-name{fill:var(--d-text);font-family:var(--f-digits);font-weight:600;font-size:19px;letter-spacing:.02em}
+.dg .t-pin{fill:var(--d-text);font-family:var(--f-ui);font-weight:600;font-size:15px}
+.dg .t-role{font-family:var(--f-ui);font-size:12.5px;font-weight:500}
+.dg .t-small{fill:var(--d-muted);font-family:var(--f-ui);font-size:11px}
+.dg .rowline{stroke:var(--d-line);stroke-width:1}
+.dg .halo{stroke:var(--d-gap);fill:none;stroke-linecap:round}
+.dg .wire{fill:none;stroke-linecap:round;stroke-width:4}
+.dg .jump{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0}
+.dg .metal{fill:var(--d-metal)}
+.dg .body{fill:var(--d-body)}
+.dg .ins{fill:var(--d-ins)}
+.dg .shell{fill:none;stroke:var(--d-metal);stroke-width:2}
+.dg .off{fill:var(--c-off)}
+.dg .t-off{fill:#5d636d}
+.s-hot{stroke:var(--c-hot)}.f-hot{fill:var(--c-hot)}
+.s-cold{stroke:var(--c-cold)}.f-cold{fill:var(--c-cold)}
+.s-gnd{stroke:var(--c-gnd)}.f-gnd{fill:var(--c-gnd)}
+.s-L{stroke:var(--c-L)}.f-L{fill:var(--c-L)}
+.s-R{stroke:var(--c-R)}.f-R{fill:var(--c-R)}
+.s-send{stroke:var(--c-send)}.f-send{fill:var(--c-send)}
+.s-ret{stroke:var(--c-ret)}.f-ret{fill:var(--c-ret)}
+.s-p1{stroke:var(--c-p1)}.f-p1{fill:var(--c-p1)}
+.s-n1{stroke:var(--c-n1)}.f-n1{fill:var(--c-n1)}
+.s-p2{stroke:var(--c-p2)}.f-p2{fill:var(--c-p2)}
+.s-n2{stroke:var(--c-n2)}.f-n2{fill:var(--c-n2)}
+
+/* Acordeón imprimible (solo se ve al imprimir) */
+#sheet{display:none}
+@media print{
+  :root{
+    --c-hot:#c27800;--c-cold:#1f6fd1;--c-gnd:#6b7079;--c-L:#8a8170;--c-R:#d4362b;--c-send:#c27800;--c-ret:#1d9a5a;
+    --c-p1:#d4362b;--c-n1:#1f6fd1;--c-p2:#c27800;--c-n2:#1d9a5a;--c-off:#d5d8dd;
+    --d-blk:#ffffff;--d-line:#c9ccd2;--d-text:#111;--d-muted:#555;--d-gap:#ffffff;--d-metal:#8f959e;--d-body:#c9ccd2;--d-ins:#222;
+  }
+  @page{margin:12mm}
+  body{background:#fff;color:#111}
+  .wrap{display:none}
+  #sheet{display:block}
+  #sheet h1{font-family:var(--f-digits);font-size:24px;margin:0 0 2px}
+  #sheet .sub{font-size:11px;color:#555;margin:0 0 10px}
+  .p-item{break-inside:avoid;page-break-inside:avoid;border:1px solid #c9ccd2;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+  .p-item h2{font-family:var(--f-digits);font-size:16px;color:#111;letter-spacing:0;text-transform:none;margin:0}
+  .p-item p{font-size:10.5px;margin:2px 0 4px;color:#333}
+  .p-item svg{width:100%;max-height:230px}
+  .p-item ul{margin:2px 0 0;padding-left:16px;font-size:10px;color:#333}
+  .p-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .p-wrap .p-item{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Guía de <span>cables</span></h1>
+    <div class="h-right">
+      <div class="seg" id="modeSeg" role="group" aria-label="Nivel">
+        <button data-m="normal">Normal</button><button data-m="ninja">Ninja</button>
+      </div>
+      <a href="/">← Herramientas</a>
+    </div>
+  </header>
+  <p class="lead">Elige los dos extremos del cable y te mostramos qué va con qué, pin por pin, con las advertencias que importan en el escenario.</p>
+
+  <div class="grid">
+    <div class="left">
+      <section class="card picker">
+        <h2>Arma tu cable</h2>
+        <div class="ends">
+          <label>Extremo A<select id="selA" aria-label="Conector del extremo A"></select></label>
+          <button id="swap" title="Invertir extremos" aria-label="Invertir extremos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>
+          </button>
+          <label>Extremo B<select id="selB" aria-label="Conector del extremo B"></select></label>
+        </div>
+        <p class="picker-note">Solo aparecen combinaciones que tienen sentido. ¿Falta alguna? Escríbenos a <a href="mailto:feedback@faderlab.mx" style="color:var(--tally)">feedback@faderlab.mx</a>.</p>
+      </section>
+
+      <section class="card commonCard">
+        <h2>Cables comunes</h2>
+        <div class="common" id="common"></div>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="card" id="main">
+        <h2 class="d-title" id="dTitle"></h2>
+        <p class="d-use" id="dUse"></p>
+        <div class="badges" id="dBadges"></div>
+        <div id="diagram" role="img"></div>
+        <div class="legend" id="legend"></div>
+        <table class="conns" id="conns"></table>
+        <div class="notes" id="notes"></div>
+        <div class="actions">
+          <button id="copyLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+            <span>Copiar enlace a este cable</span>
+          </button>
+          <button id="printAll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+            Imprimir acordeón (todos los cables)
+          </button>
+        </div>
+        <p class="soon">Los números de pin vienen grabados en cada conector: guíate por ellos al soldar. <b>Muy pronto en esta guía:</b> calculadora de pérdida en cable de bocina, caída de voltaje en extensiones y reglas de oro del cableado.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>FaderLab · Herramientas para técnicos de escenario · faderlab.mx/cables</footer>
+</div>
+
+<div id="sheet"></div>
+
+<script>
+(() => {
+  // ───────── Conectores ─────────
+  // Los pines van en orden "vivo, frío, tierra" para que los cables casi no se crucen en el dibujo.
+  const CONN = {
+    xlrm: { name: 'XLR macho', draw: 'xlrm', pins: [['2', 'Pin 2'], ['3', 'Pin 3'], ['1', 'Pin 1']] },
+    xlrf: { name: 'XLR hembra', draw: 'xlrf', pins: [['2', 'Pin 2'], ['3', 'Pin 3'], ['1', 'Pin 1']] },
+    trs:  { name: 'TRS 6.3 mm (1/4")', short: 'TRS 1/4"', draw: 'trs', pins: [['T', 'Punta (T)'], ['R', 'Anillo (R)'], ['S', 'Manga (S)']] },
+    ts:   { name: 'TS 6.3 mm (1/4")', short: 'TS 1/4"', draw: 'ts', pins: [['T', 'Punta (T)'], ['S', 'Manga (S)']] },
+    mini: { name: 'Minijack 3.5 mm estéreo', short: 'Minijack 3.5', draw: 'mini', pins: [['T', 'Punta (T)'], ['R', 'Anillo (R)'], ['S', 'Manga (S)']] },
+    rca:  { name: 'RCA', draw: 'rca', pins: [['C', 'Centro'], ['M', 'Camisa']] },
+    nl4:  { name: 'Speakon NL4', short: 'Speakon', draw: 'nl4', pins: [['1+', '1+'], ['1-', '1−'], ['2+', '2+'], ['2-', '2−']] },
+  };
+  // Opciones de los selectores ("2×" = cable Y)
+  const OPTS = [
+    ['xlrm', 'XLR macho'], ['xlrf', 'XLR hembra'], ['trs', 'TRS 1/4"'], ['ts', 'TS 1/4"'],
+    ['mini', 'Minijack 3.5'], ['rca', 'RCA'], ['nl4', 'Speakon NL4'],
+    ['2xlrm', '2× XLR macho'], ['2ts', '2× TS'], ['2rca', '2× RCA'],
+  ];
+  const optConns = v => v[0] === '2' ? [v.slice(1), v.slice(1)] : [v];
+
+  const SIG = {
+    hot:  ['Vivo (+)', 'Vivo +'],
+    cold: ['Frío (−)', 'Frío −'],
+    gnd:  ['Tierra / malla', 'Tierra'],
+    L:    ['Izquierdo (L)', 'Izq. L'],
+    R:    ['Derecho (R)', 'Der. R'],
+    send: ['Envío (send)', 'Envío'],
+    ret:  ['Retorno (return)', 'Retorno'],
+    p1:   ['Bocina 1 +', '1 +'],
+    n1:   ['Bocina 1 −', '1 −'],
+    p2:   ['Bocina 2 +', '2 +'],
+    n2:   ['Bocina 2 −', '2 −'],
+  };
+
+  // ───────── Recetas ─────────
+  // w: [pinA, conectorB, pinB, señal] (conector A siempre es el 0 salvo que se indique [idx,pin])
+  // j: puentes { s:'b', i:índice, p:[pinX,pinY] }
+  const BAL = 'Balanceado', UNB = 'No balanceado', POW = 'Potencia (bocina)';
+  const R = [
+    // ── Balanceado ──
+    { id: 'xlr', g: 'Micrófono y línea balanceada', a: ['xlrf'], b: ['xlrm'], kind: BAL,
+      title: 'XLR hembra → XLR macho',
+      use: 'El cable de micrófono de siempre: del micrófono (o de una salida XLR) a la consola o la caja de escenario. Pin a pin.',
+      w: [['2', 0, '2', 'hot'], ['3', 0, '3', 'cold'], ['1', 0, '1', 'gnd']],
+      tips: ['La señal sale por los pines (macho) y entra por los huecos (hembra): el micrófono tiene macho, así que el cable lo recibe con su hembra y entra a la consola con su macho.'],
+      warn: [],
+      nj: ['Los 48 V de phantom viajan por los pines 2 y 3 respecto al pin 1. Si falta uno de los tres, un micrófono de condensador no enciende o hace ruido.',
+           'Si alguien cruzó 2 y 3 en un extremo, el cable invierte la polaridad: al mezclarlo con otro micrófono cercano suena hueco. Revísalo con un probador de cables.'] },
+    { id: 'trs-xlrm', g: 'Micrófono y línea balanceada', a: ['trs'], b: ['xlrm'], kind: BAL,
+      title: 'TRS → XLR macho',
+      use: 'Salida balanceada TRS (interfaz, teclado, procesador, reproductor profesional) hacia una entrada XLR de consola o caja de escenario.',
+      w: [['T', 0, '2', 'hot'], ['R', 0, '3', 'cold'], ['S', 0, '1', 'gnd']],
+      tips: ['Mantiene la señal balanceada, así que aguanta tiradas largas sin meter ruido.'],
+      warn: ['El conector TRS se usa igual para señales balanceadas (mono) y estéreo (audífonos). Revisa que la salida sea balanceada: si es de audífonos, usa un cable a 2 TS o 2 XLR.'],
+      nj: ['Punta = vivo, anillo = frío, manga = tierra. Es la convención de AES y la usan prácticamente todos los fabricantes.'] },
+    { id: 'xlrf-trs', g: 'Micrófono y línea balanceada', a: ['xlrf'], b: ['trs'], kind: BAL,
+      title: 'XLR hembra → TRS',
+      use: 'Salida XLR (consola, procesador, micrófono) hacia una entrada TRS balanceada (amplificador, procesador, interfaz, bocina activa).',
+      w: [['2', 0, 'T', 'hot'], ['3', 0, 'R', 'cold'], ['1', 0, 'S', 'gnd']],
+      tips: ['Es el mismo cable que TRS → XLR, solo cambia el género del XLR.'],
+      warn: ['Revisa que la entrada TRS sea balanceada. Si la entrada es TS (no balanceada), usa el cable XLR hembra → TS.'],
+      nj: ['Si conectas este cable a una entrada TS, el anillo queda sin tocar nada y el pin 3 queda al aire: la señal baja unos 6 dB y no se daña nada.'] },
+    { id: 'trs-trs', g: 'Micrófono y línea balanceada', a: ['trs'], b: ['trs'], kind: BAL,
+      title: 'TRS → TRS',
+      use: 'Línea balanceada entre equipos con entradas y salidas TRS: interfaz a monitores de estudio, procesador a amplificador, inserts balanceados.',
+      w: [['T', 0, 'T', 'hot'], ['R', 0, 'R', 'cold'], ['S', 0, 'S', 'gnd']],
+      tips: ['Pin a pin. También sirve como cable estéreo de audífonos (punta = izquierdo, anillo = derecho).'],
+      warn: [],
+      nj: ['Un cable TS conectado entre dos jacks TRS balanceados funciona, pero une el frío a tierra en ambos lados: pierdes el rechazo de ruido.'] },
+
+    // ── No balanceado ──
+    { id: 'ts', g: 'Instrumento y línea no balanceada', a: ['ts'], b: ['ts'], kind: UNB,
+      title: 'TS → TS (cable de instrumento)',
+      use: 'Guitarra, bajo o teclado hacia amplificador, pedal o caja directa.',
+      w: [['T', 0, 'T', 'hot'], ['S', 0, 'S', 'gnd']],
+      tips: ['Para mandar un instrumento lejos (por ejemplo, al snake), entra a una caja directa (DI) y de ahí sigue por XLR.'],
+      warn: ['Evita tiradas de más de 5–6 m: se pierden agudos y entra ruido.',
+             'Nunca lo uses como cable de bocina: es delgado y está hecho para señales débiles, no para la corriente de un amplificador.'],
+      nj: ['Cada metro de cable suma capacitancia (unos 100 pF/m en un cable común). Con la alta impedancia de una pastilla pasiva eso forma un filtro pasa-bajos: entre más largo, menos brillo.'] },
+    { id: 'ts-xlrm', g: 'Instrumento y línea no balanceada', a: ['ts'], b: ['xlrm'], kind: UNB,
+      title: 'TS → XLR macho',
+      use: 'Salida no balanceada (teclado, mixer de DJ, pedalera, reproductor) hacia una entrada XLR de consola o caja de escenario.',
+      w: [['T', 0, '2', 'hot'], ['S', 0, '1', 'gnd']],
+      j: [{ s: 'b', i: 0, p: ['3', '1'] }],
+      tips: ['Dentro del XLR, el pin 3 se une al pin 1 con un puente.'],
+      warn: ['El cable sigue siendo no balanceado aunque termine en XLR: mantenlo corto (menos de 5–6 m). Para distancias largas usa una caja directa.',
+             'Apaga los 48 V de phantom en ese canal.'],
+      nj: ['Versión pseudo-balanceada (mejor para tiradas medianas): usa cable de 2 conductores con malla. Vivo de punta a pin 2; frío de manga a pin 3; la malla va a la manga y al pin 1. La entrada balanceada ve los dos conductores y rechaza parte del ruido.'] },
+    { id: 'xlrf-ts', g: 'Instrumento y línea no balanceada', a: ['xlrf'], b: ['ts'], kind: UNB,
+      title: 'XLR hembra → TS',
+      use: 'Salida balanceada XLR (consola, procesador) hacia una entrada no balanceada: amplificador de guitarra, grabadora, entrada de línea doméstica.',
+      w: [['2', 0, 'T', 'hot'], ['3', 0, 'S', 'cold'], ['1', 0, 'S', 'gnd']],
+      tips: ['Pin 3 y pin 1 llegan juntos a la manga del TS.'],
+      warn: ['A partir de aquí la señal ya no es balanceada: la tirada debe ser corta.'],
+      nj: ['Algunas salidas electrónicamente balanceadas no toleran el pin 3 a tierra (distorsionan o se calientan). Si pasa, deja el pin 3 sin conectar: la señal baja unos 6 dB pero la salida trabaja tranquila.'] },
+    { id: 'trs-ts', g: 'Instrumento y línea no balanceada', a: ['trs'], b: ['ts'], kind: UNB,
+      title: 'TRS → TS',
+      use: 'Salida balanceada TRS hacia una entrada TS no balanceada.',
+      w: [['T', 0, 'T', 'hot'], ['R', 0, 'S', 'cold'], ['S', 0, 'S', 'gnd']],
+      tips: ['El anillo y la manga se unen en la manga del TS.'],
+      warn: ['La señal deja de ser balanceada: tirada corta.'],
+      nj: ['Igual que con XLR → TS: si la salida distorsiona con el anillo a tierra, deja el anillo sin conectar (−6 dB).'] },
+    { id: 'rca-ts', g: 'Instrumento y línea no balanceada', a: ['rca'], b: ['ts'], kind: UNB,
+      title: 'RCA → TS',
+      use: 'Reproductor, mixer de DJ o equipo doméstico hacia una entrada de línea TS.',
+      w: [['C', 0, 'T', 'hot'], ['M', 0, 'S', 'gnd']],
+      tips: ['El equipo doméstico (RCA) trabaja a −10 dBV, más bajo que el profesional (+4 dBu): sube un poco la ganancia del canal.'],
+      warn: ['Tirada corta: es no balanceado.'],
+      nj: ['La diferencia entre −10 dBV y +4 dBu es de unos 12 dB.'] },
+    { id: 'rca-xlrm', g: 'Instrumento y línea no balanceada', a: ['rca'], b: ['xlrm'], kind: UNB,
+      title: 'RCA → XLR macho',
+      use: 'Reproductor o mixer de DJ con salida RCA hacia una entrada XLR de consola o caja de escenario.',
+      w: [['C', 0, '2', 'hot'], ['M', 0, '1', 'gnd']],
+      j: [{ s: 'b', i: 0, p: ['3', '1'] }],
+      tips: ['Dentro del XLR, el pin 3 se une al pin 1.'],
+      warn: ['Apaga los 48 V de phantom en ese canal.', 'Tirada corta: sigue siendo no balanceado. Para distancias largas, usa una caja directa.'],
+      nj: ['También se puede armar pseudo-balanceado: centro a pin 2; camisa a pin 3 por el segundo conductor; malla a la camisa y al pin 1.'] },
+
+    // ── Computadora y celular ──
+    { id: 'mini-2ts', g: 'Computadora y celular', a: ['mini'], b: ['ts', 'ts'], bn: ['TS · izquierdo', 'TS · derecho'], kind: UNB,
+      title: 'Minijack 3.5 mm → 2× TS',
+      use: 'Celular, laptop o tablet hacia dos canales de la consola.',
+      w: [['T', 0, 'T', 'L'], ['R', 1, 'T', 'R'], ['S', 0, 'S', 'gnd'], ['S', 1, 'S', 'gnd']],
+      tips: ['Panea un canal a la izquierda y el otro a la derecha; si el sistema es mono, deja ambos al centro.'],
+      warn: ['Si escuchas zumbido cuando la laptop está conectada a la corriente, es un lazo de tierra: usa una caja directa estéreo o desconecta el cargador.'],
+      nj: ['La salida de audífonos está hecha para cargas de 16–300 Ω; una entrada de línea (10 kΩ o más) la deja trabajar sin esfuerzo. Pon el volumen del equipo alto (≈80 %) y ajusta con la ganancia de la consola.'] },
+    { id: 'mini-2rca', g: 'Computadora y celular', a: ['mini'], b: ['rca', 'rca'], bn: ['RCA blanco · izquierdo', 'RCA rojo · derecho'], kind: UNB,
+      title: 'Minijack 3.5 mm → 2× RCA',
+      use: 'Celular o laptop hacia un mixer de DJ, bocina doméstica o entrada RCA.',
+      w: [['T', 0, 'C', 'L'], ['R', 1, 'C', 'R'], ['S', 0, 'M', 'gnd'], ['S', 1, 'M', 'gnd']],
+      tips: ['Convención de colores: blanco = izquierdo, rojo = derecho.'],
+      warn: [],
+      nj: [] },
+    { id: 'mini-2xlrm', g: 'Computadora y celular', a: ['mini'], b: ['xlrm', 'xlrm'], bn: ['XLR macho · izquierdo', 'XLR macho · derecho'], kind: UNB,
+      title: 'Minijack 3.5 mm → 2× XLR macho',
+      use: 'Celular o laptop directo a dos entradas XLR de la consola o la caja de escenario.',
+      w: [['T', 0, '2', 'L'], ['R', 1, '2', 'R'], ['S', 0, '1', 'gnd'], ['S', 1, '1', 'gnd']],
+      j: [{ s: 'b', i: 0, p: ['3', '1'] }, { s: 'b', i: 1, p: ['3', '1'] }],
+      tips: ['En cada XLR, el pin 3 se une al pin 1.'],
+      warn: ['Apaga los 48 V de phantom en ambos canales.', 'Lo ideal es pasar por una caja directa estéreo: evita zumbidos y permite tiradas largas.'],
+      nj: [] },
+
+    // ── Divisores e inserts ──
+    { id: 'ts-2xlrm', oneway: true, g: 'Divisores (Y) e inserts', a: ['ts'], b: ['xlrm', 'xlrm'], bn: ['XLR macho · salida 1', 'XLR macho · salida 2'], kind: UNB,
+      title: 'TS → 2× XLR macho (Y)',
+      use: 'Divide una salida no balanceada hacia dos entradas; por ejemplo, un teclado hacia la consola de sala y la de monitores.',
+      w: [['T', 0, '2', 'hot'], ['T', 1, '2', 'hot'], ['S', 0, '1', 'gnd'], ['S', 1, '1', 'gnd']],
+      j: [{ s: 'b', i: 0, p: ['3', '1'] }, { s: 'b', i: 1, p: ['3', '1'] }],
+      tips: ['Dividir una salida hacia dos entradas está bien.'],
+      warn: ['Al revés no: no uses un Y para juntar dos salidas en una sola entrada. Las salidas se cargan entre sí y puede distorsionar o dañar el equipo. Para sumar a mono usa dos canales del mixer o resistencias.',
+             'Apaga los 48 V de phantom en las dos entradas.'],
+      nj: ['Para sumar L + R a mono de forma pasiva: una resistencia de 1 a 10 kΩ en serie en cada vivo antes de unirlos.',
+           'Al dividir, la salida ve las dos entradas en paralelo. Con entradas de línea (10 kΩ o más) no hay problema.'] },
+    { id: 'xlr-split', oneway: true, g: 'Divisores (Y) e inserts', a: ['xlrf'], b: ['xlrm', 'xlrm'], bn: ['XLR macho · consola 1', 'XLR macho · consola 2'], kind: BAL,
+      title: 'XLR hembra → 2× XLR macho (split)',
+      use: 'Divide un micrófono hacia dos consolas (por ejemplo, sala y monitores, o sala y grabación).',
+      w: [['2', 0, '2', 'hot'], ['3', 0, '3', 'cold'], ['1', 0, '1', 'gnd'], ['2', 1, '2', 'hot'], ['3', 1, '3', 'cold'], ['1', 1, '1', 'gnd']],
+      tips: ['Para tiradas cortas y una sola consola dando phantom, funciona bien.'],
+      warn: ['El phantom (48 V) debe venir de una sola consola. Apágalo en la otra.',
+             'Para dos consolas con tierras distintas (sala y monitores lejos), lo ideal es un split con transformador: aísla las tierras y evita zumbidos.'],
+      nj: ['Un split pasivo pone las dos entradas en paralelo: el micrófono ve la mitad de la impedancia de carga. Con preamplificadores modernos (1.5–3 kΩ cada uno) casi no se nota.'] },
+    { id: 'insert', g: 'Divisores (Y) e inserts', a: ['trs'], b: ['ts', 'ts'], bn: ['TS · envío', 'TS · retorno'], kind: UNB,
+      title: 'Cable de insert (TRS → 2× TS)',
+      use: 'Del insert de un canal de la consola hacia un compresor, ecualizador o efecto externo.',
+      w: [['T', 0, 'T', 'send'], ['R', 1, 'T', 'ret'], ['S', 0, 'S', 'gnd'], ['S', 1, 'S', 'gnd']],
+      tips: ['El TS de envío va a la entrada del equipo externo; el TS de retorno, a su salida.'],
+      warn: ['La mayoría de consolas usa punta = envío y anillo = retorno, pero algunas lo invierten. Revisa el manual: si no oyes nada, prueba intercambiando los TS.'],
+      nj: ['Muchos inserts permiten un truco: meter un TS solo hasta el primer clic toma una salida directa del canal sin cortar la señal.'] },
+
+    // ── Bocinas ──
+    { id: 'nl4', g: 'Bocinas (potencia)', a: ['nl4'], b: ['nl4'], kind: POW,
+      title: 'Speakon NL4 → NL4',
+      use: 'Del amplificador a la bocina pasiva.',
+      w: [['1+', 0, '1+', 'p1'], ['1-', 0, '1-', 'n1'], ['2+', 0, '2+', 'p2'], ['2-', 0, '2-', 'n2']],
+      tips: ['En una bocina de rango completo normalmente solo se usan 1+ y 1−. Los contactos 2+ y 2− sirven para bi-amplificar o llevar un segundo canal por el mismo cable.'],
+      warn: ['Usa cable de bocina: calibre grueso y sin malla. El calibre depende de la distancia y la impedancia (muy pronto, calculadora aquí mismo).'],
+      nj: ['Respeta la polaridad: si una bocina tiene + y − invertidos respecto a las demás, se cancelan los graves entre ellas.'] },
+    { id: 'nl4-ts', g: 'Bocinas (potencia)', a: ['nl4'], b: ['ts'], kind: POW,
+      title: 'Speakon NL4 → jack TS de bocina',
+      use: 'Amplificador con salida Speakon hacia una bocina con entrada de jack 1/4".',
+      w: [['1+', 0, 'T', 'p1'], ['1-', 0, 'S', 'n1']],
+      tips: ['Punta = positivo, manga = negativo.'],
+      warn: ['Usa cable de bocina, no de instrumento, aunque el conector se vea igual.',
+             'Nunca conectes un jack de bocina a una entrada de línea o de instrumento: la salida del amplificador puede dañar el equipo.'],
+      nj: ['El jack de 1/4" aguanta poca corriente comparado con un Speakon. Úsalo solo con potencias moderadas.'] },
+  ];
+
+  // ───────── Utilidades ─────────
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const keyOf = cs => cs.join(',');
+  const optOf = cs => cs.length === 2 ? '2' + cs[0] : cs[0];
+  const optName = v => (OPTS.find(o => o[0] === v) || [, v])[1];
+
+  // Busca la receta para A/B en cualquier sentido. Devuelve { r, flip }.
+  function find(av, bv) {
+    const a = keyOf(optConns(av)), b = keyOf(optConns(bv));
+    for (const r of R) {
+      if (keyOf(r.a) === a && keyOf(r.b) === b) return { r, flip: false };
+      // Los Y que dividen no se ofrecen al revés: eso sería juntar dos salidas en una entrada.
+      if (!r.oneway && keyOf(r.b) === a && keyOf(r.a) === b) return { r, flip: true };
+    }
+    return null;
+  }
+  const partners = av => OPTS.map(o => o[0]).filter(bv => find(av, bv));
+
+  // Normaliza una receta a { sides:[[conns],[conns]], names, wires:[{a:[i,p],b:[i,p],s}], jumps:[{side,i,p}] }
+  function model(r, flip) {
+    const wires = r.w.map(([pa, ib, pb, s]) => ({ a: [0, pa], b: [ib, pb], s }));
+    const jumps = (r.j || []).map(j => ({ side: j.s === 'a' ? 0 : 1, i: j.i, p: j.p }));
+    const names = [r.a.map((c, i) => (r.an && r.an[i]) || CONN[c].name), r.b.map((c, i) => (r.bn && r.bn[i]) || CONN[c].name)];
+    let m = { sides: [r.a, r.b], names, wires, jumps };
+    if (flip) m = { sides: [r.b, r.a], names: [names[1], names[0]], wires: wires.map(w => ({ a: w.b, b: w.a, s: w.s })), jumps: jumps.map(j => ({ ...j, side: 1 - j.side })) };
+    return m;
+  }
+
+  // Señales presentes en cada pin (por cables y puentes)
+  function pinSignals(m) {
+    const map = {};
+    const add = (side, i, p, s) => { const k = side + '|' + i + '|' + p; (map[k] = map[k] || []).includes(s) || map[k].push(s); };
+    m.wires.forEach(w => { add(0, w.a[0], w.a[1], w.s); add(1, w.b[0], w.b[1], w.s); });
+    m.jumps.forEach(j => {
+      const k0 = j.side + '|' + j.i + '|' + j.p[1];
+      const s = (map[k0] && map[k0][0]) || 'gnd';
+      add(j.side, j.i, j.p[0], s);
+    });
+    return map;
+  }
+  const roleText = (sigs, long) => {
+    if (!sigs || !sigs.length) return long ? 'Sin conectar' : '—';
+    if (sigs.length > 1 && sigs.includes('gnd') && sigs.includes('cold')) return long ? 'Tierra (+ frío)' : 'Tierra';
+    return sigs.map(s => SIG[s][long ? 0 : 1]).join(' + ');
+  };
+
+  // ───────── Dibujos de conectores (vista lateral, apuntando a la derecha) ─────────
+  function plug(type) {
+    switch (type) {
+      case 'ts': case 'trs': case 'mini': {
+        const k = type === 'mini' ? .78 : 1;
+        const segs = type === 'ts'
+          ? `<rect class="metal" x="58" y="-6" width="42" height="12"/><rect class="ins" x="88" y="-6" width="3" height="12"/><path class="metal" d="M91 -6h6l6 6-6 6h-6z"/>`
+          : `<rect class="metal" x="58" y="-6" width="30" height="12"/><rect class="ins" x="76" y="-6" width="3" height="12"/><rect class="ins" x="88" y="-6" width="3" height="12"/><path class="metal" d="M91 -6h6l6 6-6 6h-6z"/>`;
+        return `<g transform="scale(${k})"><rect class="body" x="0" y="-13" width="58" height="26" rx="7"/><rect class="metal" x="52" y="-9" width="8" height="18" rx="2"/>${segs}</g>`;
+      }
+      case 'xlrm':
+        return `<rect class="body" x="0" y="-15" width="62" height="30" rx="8"/><rect class="shell" x="62" y="-14" width="40" height="28" rx="3"/><rect class="metal" x="64" y="-8" width="34" height="3" rx="1.5"/><rect class="metal" x="64" y="5" width="34" height="3" rx="1.5"/>`;
+      case 'xlrf':
+        return `<rect class="body" x="0" y="-15" width="96" height="30" rx="8"/><rect class="metal" x="90" y="-15" width="8" height="30" rx="2"/><rect class="metal" x="58" y="-19" width="16" height="6" rx="2"/><circle class="ins" cx="94" cy="-6" r="2"/><circle class="ins" cx="94" cy="6" r="2"/>`;
+      case 'rca':
+        return `<rect class="body" x="0" y="-10" width="50" height="20" rx="6"/><rect class="metal" x="50" y="-8" width="24" height="16" rx="2"/><rect class="ins" x="62" y="-8" width="2" height="5"/><rect class="metal" x="62" y="-2" width="26" height="4" rx="2"/>`;
+      case 'nl4':
+        return `<rect class="body" x="0" y="-15" width="56" height="30" rx="10"/><rect class="metal" x="56" y="-19" width="12" height="38" rx="3"/><rect class="body" x="68" y="-14" width="24" height="28" rx="4"/><rect class="ins" x="86" y="-3" width="6" height="6"/>`;
+    }
+    return '';
+  }
+
+  // ───────── Render del diagrama ─────────
+  function svgFor(m, vertical) {
+    const sig = pinSignals(m);
+    const jumpPins = new Set(m.jumps.map(j => j.side + '|' + j.i + '|' + j.p[0]));
+    const term = {}; // posición de cada terminal
+    let out = '', W, H;
+
+    if (!vertical) {
+      W = 760;
+      const BW = 250, ROW = 44, HEAD = 92;
+      const bh = c => HEAD + CONN[c].pins.length * ROW + 10;
+      const colH = cs => cs.reduce((t, c) => t + bh(c), 0) + (cs.length - 1) * 22;
+      H = Math.max(colH(m.sides[0]), colH(m.sides[1])) + 8;
+      [0, 1].forEach(side => {
+        const x = side ? W - BW - 4 : 4;
+        let y = (H - colH(m.sides[side])) / 2;
+        m.sides[side].forEach((c, i) => {
+          const C = CONN[c], h = bh(c);
+          out += `<rect class="blk" x="${x}" y="${y}" width="${BW}" height="${h}" rx="12"/>`;
+          const pg = side ? `translate(${x + BW - 18} ${y + 36}) scale(-1.25 1.25)` : `translate(${x + 18} ${y + 36}) scale(1.25)`;
+          out += `<g transform="${pg}">${plug(C.draw)}</g>`;
+          out += `<text class="t-name" x="${side ? x + 30 : x + 18}" y="${y + 78}">${esc(m.names[side][i])}</text>`;
+          C.pins.forEach(([p, label], k) => {
+            const ry = y + HEAD + k * ROW;
+            const s = sig[side + '|' + i + '|' + p];
+            const col = s ? s[0] : null;
+            const tx = side ? x + 30 : x + 18;
+            out += `<line class="rowline" x1="${x + 10}" x2="${x + BW - 10}" y1="${ry}" y2="${ry}"/>`;
+            out += `<text class="t-pin${s ? '' : ' t-off'}" x="${tx}" y="${ry + 19}">${esc(label)}</text>`;
+            const role = jumpPins.has(side + '|' + i + '|' + p) && !m.wires.some(w => (side ? w.b : w.a)[0] === i && (side ? w.b : w.a)[1] === p)
+              ? 'Puente a ' + (C.pins.find(q => q[0] === m.jumps.find(j => j.side === side && j.i === i && j.p[0] === p).p[1])[1])
+              : roleText(s, true);
+            out += `<text class="t-role ${col ? 'f-' + col : 't-off'}" x="${tx}" y="${ry + 35}">${esc(role)}</text>`;
+            const dx = side ? x : x + BW;
+            term[side + '|' + i + '|' + p] = [dx, ry + ROW / 2 - 1];
+          });
+          y += h + 22;
+        });
+      });
+      // puentes (dentro del bloque, junto al borde)
+      m.jumps.forEach(j => {
+        const p1 = term[j.side + '|' + j.i + '|' + j.p[0]], p2 = term[j.side + '|' + j.i + '|' + j.p[1]];
+        const s = (sig[j.side + '|' + j.i + '|' + j.p[1]] || ['gnd'])[0];
+        const ix = j.side ? p1[0] + 14 : p1[0] - 14;
+        out += `<path class="jump s-${s}" d="M${p1[0]} ${p1[1]}H${ix}V${p2[1]}H${p2[0]}"/>`;
+      });
+      // cables
+      let wires = '', halos = '';
+      m.wires.forEach(w => {
+        const [x1, y1] = term['0|' + w.a[0] + '|' + w.a[1]], [x2, y2] = term['1|' + w.b[0] + '|' + w.b[1]];
+        const dx = (x2 - x1) * .5;
+        const d = `M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`;
+        halos += `<path class="halo" stroke-width="9" d="${d}"/>`;
+        wires += `<path class="wire s-${w.s}" d="${d}"/>`;
+      });
+      out += halos + wires;
+    } else {
+      W = 380;
+      const ROWH = 64, HEAD = 74, GAP = 120, PAD = 4;
+      const blockW = n => n === 2 ? (W - PAD * 2 - 12) / 2 : W - PAD * 2;
+      const topH = HEAD + ROWH;
+      H = topH * 2 + GAP + 6;
+      [0, 1].forEach(side => {
+        const cs = m.sides[side], bw = blockW(cs.length);
+        cs.forEach((c, i) => {
+          const C = CONN[c];
+          const x = PAD + i * (bw + 12);
+          const y = side ? topH + GAP : 2;
+          out += `<rect class="blk" x="${x}" y="${y}" width="${bw}" height="${topH}" rx="12"/>`;
+          const headY = side ? y + ROWH : y;
+          out += `<text class="t-name" style="font-size:${bw < 200 ? 15 : 18}px" x="${x + bw / 2}" y="${headY + 24}" text-anchor="middle">${esc(m.names[side][i])}</text>`;
+          const k = bw < 200 ? .62 : .8;
+          out += `<g transform="translate(${x + bw / 2 - 52 * k} ${headY + 50}) scale(${k})">${plug(C.draw)}</g>`;
+          const cw = bw / C.pins.length;
+          C.pins.forEach(([p, label], n) => {
+            const cx = x + cw * n + cw / 2;
+            const ry = side ? y : y + HEAD;
+            const s = sig[side + '|' + i + '|' + p];
+            if (n) out += `<line class="rowline" x1="${x + cw * n}" x2="${x + cw * n}" y1="${ry + 8}" y2="${ry + ROWH - 8}"/>`;
+            const short = label.replace('Punta (T)', 'Punta T').replace('Anillo (R)', 'Anillo R').replace('Manga (S)', 'Manga S');
+            const ty = side ? ry + 30 : ry + 22;
+            out += `<text class="t-pin${s ? '' : ' t-off'}" style="font-size:${cw < 60 ? 12.5 : 14}px" x="${cx}" y="${ty}" text-anchor="middle">${esc(short)}</text>`;
+            const isJumpOnly = jumpPins.has(side + '|' + i + '|' + p) && !m.wires.some(w => (side ? w.b : w.a)[0] === i && (side ? w.b : w.a)[1] === p);
+            out += `<text class="t-role ${s ? 'f-' + s[0] : 't-off'}" style="font-size:11px" x="${cx}" y="${ty + 16}" text-anchor="middle">${esc(isJumpOnly ? 'Puente' : roleText(s, false))}</text>`;
+            term[side + '|' + i + '|' + p] = [cx, side ? y : y + topH];
+          });
+        });
+      });
+      m.jumps.forEach(j => {
+        const p1 = term[j.side + '|' + j.i + '|' + j.p[0]], p2 = term[j.side + '|' + j.i + '|' + j.p[1]];
+        const s = (sig[j.side + '|' + j.i + '|' + j.p[1]] || ['gnd'])[0];
+        const iy = j.side ? p1[1] + 7 : p1[1] - 7;
+        out += `<path class="jump s-${s}" d="M${p1[0]} ${p1[1]}V${iy}H${p2[0]}V${p2[1]}"/>`;
+      });
+      let wires = '', halos = '';
+      m.wires.forEach(w => {
+        const [x1, y1] = term['0|' + w.a[0] + '|' + w.a[1]], [x2, y2] = term['1|' + w.b[0] + '|' + w.b[1]];
+        const dy = (y2 - y1) * .5;
+        const d = `M${x1} ${y1}C${x1} ${y1 + dy} ${x2} ${y2 - dy} ${x2} ${y2}`;
+        halos += `<path class="halo" stroke-width="9" d="${d}"/>`;
+        wires += `<path class="wire s-${w.s}" d="${d}"/>`;
+      });
+      out += halos + wires;
+    }
+    // terminales encima de todo
+    Object.entries(term).forEach(([k, [x, y]]) => {
+      const s = sig[k];
+      out += `<circle class="${s ? 'f-' + s[0] : 'off'}" cx="${x}" cy="${y}" r="5.5"/>`;
+    });
+    return `<svg class="dg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+  }
+
+  function connRows(m) {
+    const name = (side, i) => m.sides[side].length > 1 ? m.names[side][i] : CONN[m.sides[side][i]].short || CONN[m.sides[side][i]].name;
+    const lab = (side, i, p) => CONN[m.sides[side][i]].pins.find(q => q[0] === p)[1];
+    const rows = m.wires.map(w => `<tr><td><span class="sig f-${w.s}" style="background:var(--c-${w.s})"></span>${esc(lab(0, w.a[0], w.a[1]))}${m.sides[0].length > 1 ? ` <small>(${esc(name(0, w.a[0]))})</small>` : ''}</td><td>→</td><td>${esc(lab(1, w.b[0], w.b[1]))}${m.sides[1].length > 1 ? ` <small>(${esc(name(1, w.b[0]))})</small>` : ''}</td><td><small>${esc(SIG[w.s][0])}</small></td></tr>`);
+    m.jumps.forEach(j => rows.push(`<tr><td><span class="sig" style="background:var(--c-gnd)"></span>${esc(lab(j.side, j.i, j.p[0]))}</td><td>↔</td><td>${esc(lab(j.side, j.i, j.p[1]))}</td><td><small>Puente dentro de ${esc(name(j.side, j.i))}</small></td></tr>`));
+    return rows.join('');
+  }
+
+  const ICO = {
+    tip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    nj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  };
+
+  // ───────── Estado ─────────
+  const S = { a: 'trs', b: 'xlrm', ninja: false };
+  try { S.ninja = localStorage.getItem('fl_cables_ninja') === '1'; } catch (_) {}
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const [a, b] = h.split('-');
+    if (a && b && find(a, b)) { S.a = a; S.b = b; }
+  };
+  fromHash();
+
+  // Cables comunes
+  const groups = [...new Set(R.map(r => r.g))];
+  $('common').innerHTML = groups.map(g => `<div><h3>${esc(g)}</h3><div class="list">${R.filter(r => r.g === g).map(r => `<button data-r="${r.id}">${esc(r.title)}</button>`).join('')}</div></div>`).join('');
+  $('common').addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    const r = R.find(x => x.id === b.dataset.r);
+    S.a = optOf(r.a); S.b = optOf(r.b);
+    render(true);
+    if (innerWidth < 900) $('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('selA').innerHTML = OPTS.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+  $('selA').onchange = e => { S.a = e.target.value; const p = partners(S.a); if (!p.includes(S.b)) S.b = p[0]; render(true); };
+  $('selB').onchange = e => { S.b = e.target.value; render(true); };
+  $('swap').onclick = () => { [S.a, S.b] = [S.b, S.a]; render(true); };
+
+  $('modeSeg').addEventListener('click', e => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    S.ninja = b.dataset.m === 'ninja';
+    try { localStorage.setItem('fl_cables_ninja', S.ninja ? '1' : '0'); } catch (_) {}
+    render(false);
+  });
+
+  let lastVertical = null, current = null;
+  function render(pushHash) {
+    document.body.classList.toggle('ninja', S.ninja);
+    [...$('modeSeg').children].forEach(b => b.classList.toggle('on', (b.dataset.m === 'ninja') === S.ninja));
+    $('selA').value = S.a;
+    $('selB').innerHTML = partners(S.a).map(v => `<option value="${v}">${esc(optName(v))}</option>`).join('');
+    $('selB').value = S.b;
+    const f = find(S.a, S.b);
+    current = f;
+    const { r, flip } = f;
+    const m = model(r, flip);
+    document.querySelectorAll('#common [data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === r.id));
+    $('dTitle').textContent = flip ? `${optName(S.a)} → ${optName(S.b)}` : r.title;
+    $('dUse').textContent = r.use;
+    $('dBadges').innerHTML = `<span class="badge ${r.kind === BAL ? 'bal' : r.kind === POW ? 'pow' : 'unbal'}">${esc(r.kind)}</span>` +
+      (m.sides.some(s => s.length > 1) ? '<span class="badge">Cable Y</span>' : '') +
+      (m.jumps.length ? '<span class="badge">Lleva puente</span>' : '');
+    const vertical = $('diagram').clientWidth < 560;
+    lastVertical = vertical;
+    $('diagram').innerHTML = svgFor(m, vertical);
+    $('diagram').setAttribute('aria-label', 'Diagrama de conexión ' + $('dTitle').textContent);
+    const used = [...new Set(m.wires.map(w => w.s))];
+    $('legend').innerHTML = used.map(s => `<span><i style="background:var(--c-${s})"></i>${esc(SIG[s][0])}</span>`).join('');
+    $('conns').innerHTML = connRows(m);
+    $('notes').innerHTML =
+      r.warn.map(t => `<div class="note warn">${ICO.warn}<div>${esc(t)}</div></div>`).join('') +
+      r.tips.map(t => `<div class="note tip">${ICO.tip}<div>${esc(t)}</div></div>`).join('') +
+      r.nj.map(t => `<div class="note nj">${ICO.nj}<div><span class="nj-tag">NINJA</span>${esc(t)}</div></div>`).join('');
+    if (pushHash) history.replaceState(null, '', '#' + S.a + '-' + S.b);
+  }
+  render(false);
+  addEventListener('hashchange', () => { fromHash(); render(false); });
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (($('diagram').clientWidth < 560) !== lastVertical) render(false); }, 120); });
+
+  $('copyLink').onclick = async e => {
+    const span = e.currentTarget.querySelector('span');
+    const url = 'https://faderlab.mx/cables/#' + S.a + '-' + S.b;
+    try { await navigator.clipboard.writeText(url); span.textContent = 'Enlace copiado'; }
+    catch (_) { span.textContent = url; }
+    setTimeout(() => span.textContent = 'Copiar enlace a este cable', 1800);
+  };
+
+  // Acordeón: todos los cables en hojas claras
+  $('printAll').onclick = () => {
+    $('sheet').innerHTML = `<h1>FaderLab · Guía de cables</h1><p class="sub">faderlab.mx/cables · Los números de pin vienen grabados en cada conector.</p>` +
+      '<div class="p-wrap">' + R.map(r => {
+        const m = model(r, false);
+        return `<div class="p-item"><h2>${esc(r.title)} · <span style="font-weight:500">${esc(r.kind)}</span></h2><p>${esc(r.use)}</p>${svgFor(m, false)}` +
+          (r.warn.length ? `<ul>${r.warn.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + `</div>`;
+      }).join('') + '</div>';
+    setTimeout(() => window.print(), 50);
+  };
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
