@@ -1,0 +1,185 @@
+# Biblioteca de equipos · progreso
+
+Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cada consumo sale de una ficha técnica o un manual del fabricante. Si no hay dato leído en una fuente, el modelo no entra y se anota aquí como pendiente.
+
+## Bloques
+
+| Bloque | Estado | Fecha | Modelos |
+|---|---|---|---|
+| 1 · Integración + amplificadores | ✅ Hecho | 2026-11-19 | 90 |
+| 2 · Bocinas activas, consolas, RF | ✅ Hecho | 2026-11-20 | 195 |
+| 3 · Iluminación | ✅ Hecho | 2026-11-21 | 192 |
+| 4 · Video y otros | ✅ Hecho | 2026-11-22 | 177 |
+| Mantenimiento 1 | ✅ Hecho | 2026-11-24 | 40 |
+| Mantenimiento semanal | ⏳ Siguiente | — | — |
+
+## Marcas hechas (bloque 1)
+
+| Marca | Modelos | Fuentes |
+|---|---|---|
+| Powersoft | 19 | powersoft.com; X4, X4L, X8 y T602 de PDF de distribuidores |
+| QSC | 21 | qsc.com / qsys.com / qscaudio.com |
+| Yamaha | 13 | yamaha.com (manuales y hojas de disipación) |
+| Crown | 9 | adn.harmanpro.com |
+| d&b audiotechnik | 9 | dbaudio.com |
+| L-Acoustics | 7 | copias del manual oficial en sitios de distribuidores y rentadoras (l-acoustics.com redirige a la portada) |
+| Crest Audio | 4 | peaveycommercialaudio.com |
+| Lab.gruppen | 8 | copias del manual en sitios de manuales (manualmachine.com, manuals.plus), aprobado por Carlos el 2026-11-19 |
+| **Total** | **90** | |
+
+## Marcas hechas (bloque 2)
+
+| Marca | Modelos | Fuentes |
+|---|---|---|
+| Yamaha (bocinas) | 27 | yamaha.com; 7 de copias (fullcompass, manualmachine, etc.) |
+| QSC (bocinas) | 22 | qsc.com; algunas copias. Sólo publica 1/8 → w3 estimado |
+| dBTechnologies | 24 | manuales en dbtechnologies.com (1/8 y 1/3 de ficha) |
+| Electro-Voice | 9 | electrovoice.com |
+| JBL | 5 | copias de fichas (jblpro.com dio error) |
+| Mackie | 5 | mackie.com (consumo sin condición, tomado como 1/8) |
+| Martin Audio | 1 | martin-audio.com |
+| Yamaha (consolas/Rio) | 15 | yamaha.com; QL y DM7 de copias |
+| Allen & Heath | 20 | casi todas copias de distribuidores; A&H publica "W max" |
+| DiGiCo | 19 | digico.biz + nota técnica TN70 "UPS Power Use" |
+| Midas | 4 | copias (manualslib, manuals.plus) |
+| Behringer | 2 | copias |
+| Soundcraft | 1 | copia |
+| Shure | 26 | pubs.shure.com y copias de fichas |
+| Sennheiser | 15 | docs.cloud.sennheiser.com y copias |
+| **Total** | **195** | |
+
+## Marcas hechas (bloque 3)
+
+| Marca | Modelos | Fuentes |
+|---|---|---|
+| Chauvet Professional | 21 | PDF oficiales (W y A por voltaje; FP = W / VA) |
+| Martin (iluminación) | 16 | todas copias (martin.com rechaza la descarga): Full Compass, 4Wall, distribuidores |
+| Robe | 15 | Product Guide 2022 oficial (sin FP → estimado); Robin 600 LEDWash de copia del manual |
+| Ayrton | 14 | páginas de producto y catálogo 2019 oficiales |
+| Elation | 14 | páginas oficiales («Max Power Consumption», FP estimado) |
+| Chauvet DJ | 13 | PDF oficiales (incluye Hurricane, Geyser y Nimbus) |
+| ETC | 18 | etcconnect.com y artículos de soporte; S4 LED S3 de copia |
+| Clay Paky | 12 | fichas oficiales en VA (w = VA × FP estimado); 4 de copias |
+| MA Lighting | 10 | help.malighting.com (sólo VA → w = VA, FP 1.0 estimado) |
+| GLP | 9 | glp.de (sin FP) y copias |
+| Vari-Lite | 8 | vari-lite.com y copias |
+| Antari 8 · MDG 4 · Look Solutions 3 | 15 | catálogo Antari 2024, mdgfog.com, copias de Look |
+| High End Systems | 7 | etcconnect.com / copias |
+| Genéricos chinos | 20 | fichas de Big Dipper, Beyond, Stairville, Eurolite, MJ, Aolait, Monster, Showven, TourPro, etc.; 11 de copias/distribuidor |
+| **Total** | **192** | 54 con `copia:1` |
+
+## Marcas hechas (bloque 4)
+
+| Marca | Modelos | Fuentes |
+|---|---|---|
+| Absen (LED) | 12 | todas copias (absen.com no publica tabla): Full Compass, 4Wall |
+| ROE Visual (LED) | 11 | fichas oficiales roevisual.com |
+| Unilumin (LED) | 6 | PDF oficiales; URM III 03 de copia (Logando) |
+| INFiLED (LED) | 7 | infiled.com |
+| Leyard / Planar CarbonLight (LED) | 7 | planar.com / Leyard Europe |
+| Epson (proyectores) | 16 | files.support.epson.com (tablas eléctricas por modo) |
+| Panasonic (proyectores) | 18 | docs.connect.panasonic.com; PT-RQ22K y PT-DZ21K2 de copia (Full Compass) |
+| Barco | 14 | 9 proyectores (assets.barco.com, manuales; F80 de copia) + 5 Event Master/ImagePRO |
+| Christie (proyectores) | 6 | christiedigital.com; Crimson WU31 de copia |
+| Blackmagic Design | 14 | blackmagicdesign.com/techspecs (ATEM, HyperDeck, Videohub) |
+| Roland | 7 | proav.roland.com |
+| Analog Way | 3 | analogway.com; Aquilon RS4/RS2 de copia (Rentex) |
+| NovaStar | 13 | oss.novastar.tech (MCTRL, VX, H, COEX) |
+| Brompton Technology | 6 | bromptontech.com (sólo amperes → W calculado) |
+| Columbus McKinnon (CM Lodestar) | 14 | flyer D8+ en cmco.com; clásicos del manual CM-ET (copia) |
+| Chainmaster 5 · Verlinde 7 · GIS 6 · Liftket 4 · Movecat 1 | 23 | todas copias de distribuidores/rentadoras y ManualsLib |
+| **Total** | **177** | 49 con `copia:1` |
+
+Criterios del bloque 4:
+- LED: `w` = máximo por m² (si la ficha da por gabinete, se divide entre el área y se dice en nota); `w_prom` = promedio si viene. Ninguna ficha da FP → 0.95 estimado.
+- Proyectores: `w` = máximo / modo Normal; `w_prom` = modo Eco/típico. Si a 100–120 V baja el brillo o es sólo servicio, se usa el dato a 200–240 V con `v:'2'`.
+- Polipastos: trifásicos (`v:'3'`, `m:1`); W = √3 × V × A × FP con el dato a 230 V 60 Hz cuando existe; si sólo hay kW del motor, `w` = kW de salida (subestima la entrada real) y lo dice la nota.
+
+## Mantenimiento 1 (2026-11-24)
+
+| Grupo | Marca | Modelos |
+|---|---|---|
+| Consolas, mezcladoras rack y stageboxes | Behringer 10 (X32 Compact/Producer/Rack, Wing Compact/Rack, S16, S32, SD16, SD8, XR18) · Midas 5 (M32R, M32R Live, DL16, DL251, HD96-24) | 15 |
+| Bocinas activas | Electro-Voice 4 (EVERSE 12, EVOLVE 50M, ETX-10P, ETX-12P) · Mackie 3 (Thump212XT, Thump215XT, SRT215) | 7 |
+| Iluminación | Chauvet Professional 7 · Chauvet DJ 1 · Elation 2 · ADJ 1 | 11 |
+| Control y video | MA Lighting 3 (grandMA2 ultra-light, RPU, fader wing) · Barco 2 (S3-4K Jr, E2 Jr) · Blackmagic 1 · Roland 1 | 7 |
+| **Total** | | **40** (15 con `copia:1`) |
+
+### Verificados con fuente pero NO agregados (para la siguiente corrida)
+Ya tienen dato leído y URL (están en el reporte del PR del 2026-11-24); entran en la próxima corrida si hacen falta:
+- Behringer XR16 / XR12 (30 W); Midas MR18 (30 W), PRO X (219 W a 115 V), PRO2C (185 W).
+- Electro-Voice EVERSE 8 (0.8 A, 1/8), EVOLVE 30M (1.5 A, 1/8); SRT210/212, DRM212/215 (110 W sin condición); JBL PRX ONE (300 W de placa).
+- Chauvet Pro Rogue R2 Beam (413 W), R2E Spot (481 W), epix Strip IP (35 W, va con el Drive); Chauvet DJ SlimPAR Q12 BT (49 W, FP 0.58), SlimPAR T12 BT (43 W), Intimidator Beam Q60 (86 W), GigBAR Move (81 W), Freedom Par Q9 (31 W); Elation KL Panel (295 W), Platinum Spot 5R (350 W), Platinum Beam 5R (305 W), SixPar 200 (150 W); ADJ Focus Spot 4Z (256 W, copia), Mega HEX Par (30 W), Vizi Hybrid 16RX (537 W, ver raros).
+- MA onPC command wing / fader wing MA2 (40 VA), MA NPU (150 VA), MA VPU light/plus (200/400 VA); Barco S3-4K Jr Gen 2 y E2 Lite (826 W); Blackmagic ATEM 4 M/E Constellation HD (147 W «estimated» del fabricante), ATEM SDI / Pro ISO / Extreme ISO (18/36/36 W), HyperDeck Studio HD Mini (50 W), Streaming Encoder HD/4K (21/25 W); Roland V-02HD MK II (12.6 W), V-1SDI (25 W), V-80HD (51 W, raro), V-40HD (31.2 W DC), VR-50HD MK II (67 W), XS-62S (31 W); Analog Way Picturall Quad (200 W), Quad Mark II (300 W), Pro (450 W / 600 W redundante).
+
+### Mantenimiento · sin dato o sólo máximo
+- **RCF** (ART 9xx, SUB 8004-AS, EVOX, HDL 6/10/20/30-A): fichas y manuales sólo dan W pico, fusible o corriente «long term» (HDL 6-A/30-A: 3.15–3.2 A a 230 V, 6.3 A a 115 V). Sin típico → no entran.
+- **JBL** PRX912/915/918XLF, EON710/712/715/718S, IRX112BT: sólo potencia de salida o «AC input 100–230 V». SRX906LA/910LA y subs SRX918S/928S: corriente «Continuous» a máxima salida (SRX906LA 1.3 A, SRX910LA 1.9 A, SRX918S 4.0 A, SRX928S 4.8 A a 120 V) → sólo máximo, esperan criterio de Carlos.
+- **Electro-Voice ZLX-12P/15P G2**: la ficha dice «Current rating is 1/8 power» pero no trae los amperes (errata).
+- **Mackie SRT218S**: sin ficha. **Thump115S/118S** (75 W, el mismo valor que las bocinas) y **DRM18S** (110 W): dato oficial pero sospechoso para subs; no entran hasta confirmar.
+- **Midas PRO2 (CC), PRO1, DL15x/DL231**: sin W en lo leído. **Barco EC-210/EC-50**: sin W. **Analog Way Aquilon C/C+**: datasheets en dwn01.analogway.com (permiso no respondido).
+- Fuentes que no se pudieron abrir esta corrida: behringer.com (permiso), assets.centryngroup.com (Elation/ADJ, permiso), chauvetprofessional.com/product/… (permiso), barco.com/manuals R5905948 (client_error), proav.roland.com/…/specifications (permiso).
+
+## Pendientes
+
+### Bloque 4 · video y otros
+- **LED:** Absen JP Pro/JP V2, PL Plus V2X, PL5.9/6.9 exterior (sin ficha con consumo); Unilumin URM III 2.6/2.9/4.8 (tabla del PDF oficial revuelta), UpanelS, Upad III 5.9 exterior; INFiLED ER (descontinuada), Xmk3/Titan X (sin leer); ROE CB5L MKII, Black Quartz, Vanish V8/V8S, BP2 v1, BP3/BP5 (PDF en roevisual.com sin leer); Leyard CLO5.2 (mismo dato que CLO3.9).
+- **Proyectores:** Barco UDX-U59 (no está en el manual UDX); Epson EB-PU2010 (sin ficha propia); Panasonic PT-RZ790/RZ690 (página cortada).
+- **Procesadores:** Barco «E3» (no existe en Event Master; confirmar modelo), S3-4K Jr / E2 Jr / E2 Lite (dato en apéndices del manual R5905948, fácil de agregar); Colorlight X16/Z6 (ficha da error, sólo .zip de distribuidor); Analog Way Picturall (sin ficha); ATEM Constellation 1 M/E HD (36 W) y 4 M/E HD (147 W estimado) y Roland V-1HD+ (25.2 W), V-02HD MK II (12.6 W): vistos, no agregados.
+- **Motores:** CM Lodestar C (corriente ambigua en tabla), Lodestar D8+ B/C/RT (dato disponible, poco rentados); CM Prostar (manual con corrientes incoherentes); Chainmaster Rigging Lift y D8+ Ultra (sólo tiendas); Liftket D8+/C1 de entretenimiento (sin corriente); Movecat VMK (fichas en 0); Verlinde SR25. Ninguna ficha da corriente a 208 V.
+- **Controladores de motores:** Motion Labs, CM, Kinesys, Liftket, Moveket: sus fichas no dan consumo propio; ninguno agregado.
+- **Para revisar:** Verlinde SR (tabla de ManualsLib revuelta, pareo amperes↔modelo inferido); Movecat VMC 250-40 (ficha 1.79 kW nominal vs 3.1 kW calculado con 5.3 A); Chainmaster SK030/76U y SB030/10 (corrientes que no cuadran con √3); Christie Boxer 4K30 (calculado con 19 A × 220 V × 0.85); Epson Pro L1100U (página dice «Pro L100U»); Panasonic PT-RZ970 (3.5 A incoherente con 1050 W); Leyard CLI2.6-F y CLO (1200 W/m², el doble del resto); Unilumin Upad III/IV (W asignados por orden de columnas); Brompton (W = A a 100 V × 100 V × 0.95).
+
+
+### Bloque 3 · iluminación
+- **Sin dato o sin leer:** Martin Atomic 3000 de lámpara (no hay dato para la versión 120 V), Martin ELP, MAC Encore Wash; High End SolaFrame 750 (etcconnect DownloadAsset con robots), SolaSpot; Vari-Lite VL4000 BeamWash (manual redirige a portada); GLP KNV (la PSU no da potencia), JDC2 no IP, X4 Bar 10 oficial «tba»; Clay Paky Skylos, Sharpy nuevo (2025, la web sólo da lámpara); Ayrton Cobra original (leaflet en ampco-flashlight sin revisar); Elation Artiste DaVinci (1300 W en la web vs 470 W en ficha FIL), Proteus Hybrid original, Paladin, KL Panel, Platinum Spot 5R; Chauvet Ovation E-910FC, epix Strip, Rogue R1 Beam y R2 Spot originales, SlimPAR Q12; ETC Response gateways; grandMA2 ultra-light/replay/fader wing (dato visto en help.malighting.com, fácil de agregar).
+- **Genéricos:** beam 295 10R (sin ficha con consumo), 3 en 1 230 W LED, spot 150 W, estrobo 1000 W Amixled y humo 1500 W «sin marca» (fichas sin fabricante, no entran).
+- **Para revisar:** VL3500 Wash (calculado con 12 A × 200 V, el máximo del rango), VL4000 Spot (FP 0.85 estimado, quizá tenga PFC), Perseo (800 W actual vs 900 W catálogo 2019).
+
+
+### Bloque 2 · sólo dato máximo (no entran hasta que Carlos decida el criterio)
+- **Meyer Sound (20):** LEOPARD, 900-LFC, 1100-LFC, PANTHER, 2100-LFC, 750-LFC, LINA, ULTRA-X40/X42, X20/22/23, X80/82, UPQ-D1, 700-HP, UPA-1P, UPJ-1P, MJF-212A, MICA, MILO 120, MINA, 650-P, UMS-1P. Las fichas sólo dan idle / continuo >10 s / burst <1 s / pico, a 115 y 230 V. PANTHER, 2100-LFC, ULTRA-X80 y 1100-LFC son sólo 200–240 V (v:'2').
+- **Martin Audio CDD-LIVE 8/12/15, SXP118:** "Nominal power consumption 550 W", igual al "550W Max" de BlacklineX XP12; parece máximo. BlacklineX XP12 (550 W máx.) y XP118 (1000 W máx.).
+- **RCF HDL 30-A, HDL 6-A, HDL 26-A:** sólo corriente "long term" 3.15–3.2 A a 230 V / 6.3 A a 115 V (coincide con el fusible).
+- **Behringer B212D/B215D (600 W máx.), B208D/B210D (300 W máx.); JBL PRX800W ("Full Power" 450/600 W); JBL SRX910LA (idle/continuo/pico); dBTechnologies DVA T8/T12 (placa 1320/3680 W, parece límite del powerCON).**
+
+### Bloque 2 · sin dato o sin leer
+- Bocinas: RCF ART 9xx, HDL 10-A/20-A/50-A, SUB 8004/8006/9004-AS, SUB 705-AS II, NX, TT+; dBT SUB 928, DVA T4, ES 503 (campos vacíos); JBL PRX915/918XLF/ONE, EON700, IRX, SRX906LA; EV ZLX G2 (sin cifra), ETX-12P, EVOLVE, EVERSE; Mackie Thump115S/118S, SRT, DRM; Yamaha DHR12M, DBR12 (tabla ambigua), DXL1K; QSC LS218, LS112; Meyer LYON, LEO-M, 500-HP, MJF-210, CQ-1/2, MILO; Martin XP15 (PDF falló).
+- Consolas: Yamaha DM7 Compact, TF-Rack, Tio1608-D2, toda la familia Rivage PM (dato en manual.yamaha.com, bloqueado); A&H S3000, DM64, CDM64, AR2412, Qu-16/24, SQ ahm; DiGiCo SD12-96; Midas HD96-24, M32R, DL16, DL251, PRO (manuales sin W); Behringer X32 Compact/Producer/Rack, Wing Compact/Rack, S16/S32/SD16/SD8, XR18 (copias en manualslib localizadas, sin leer); Soundcraft Vi (Vi1000 sin dato), Ui24R.
+- RF: Shure UA844+SWB (sin consumo propio), SBC220, SBC450; Sennheiser ASA 214, Spectera.
+
+### Amplificadores
+- **Lab.gruppen PLM 20000Q, FP 10000Q/14000/7000/6400, IPD 2400/1200**: sin dato legible ni en copias (la tabla de FP sale revuelta; IPD 2400 sólo placa cortada; PLM 20000Q placa «2400/2950W» sin condición). Fuente oficial: cdn.mediavalet.com (error), cdn-media.empowertribe.com (autorización), service-tcgroup.tcelectronic.com (robots).
+- **Crown I-Tech 12000HD / 9000HD / 5000HD / 4x3500HD y VRack**: las hojas oficiales "Power Draw & Thermal" (adn.harmanpro.com) salen revueltas al leerlas; no se puede asignar 1/8 y 1/3. Reintentar con otra versión del PDF.
+- **Crown MA-12000i, MA-5002VZ, XLS 1502/2502**: sin tabla de consumo en manual/ficha (la de MA-5002VZ usa ciclos de trabajo y sale revuelta).
+- **Crest Pro 8200, CPX 900/1500/2600, CKi, CPX 1/2/3**: sin ficha oficial legible; CPX 1 se contradice; CPX 2/3 con columnas revueltas. Pro 9200 (2200/5000 W) y CPX 3800 (1185/2975 W) sólo en sitios espejo de manuales.
+- **Yamaha PC9501N / PC6501N**: las hojas redirigen a data.yamaha.com, que no se pudo leer. PX: falta el dato a 1/3 (heatspec dio error).
+- **L-Acoustics LA-RAK II**: el manual no da consumo por rack (son 3 × LA12X, uno por fase).
+- **QSC PLD a 120 V**: sólo hay hoja a 100 V (se usó con FP 0.95).
+- Omitidos a propósito: Crest Ci 20x8 / Ci 30x4 (instalación 70 V, no se rentan).
+
+## Reglas acordadas con Carlos
+- 2026-11-19: se aceptan copias del manual del fabricante en sitios de manuales o espejos cuando la fuente oficial no se puede leer. Esos modelos llevan `copia:1` (en Ninja dice «copia de terceros») y la página muestra un aviso en letra chica.
+
+## Fuentes bloqueadas
+- l-acoustics.com/documentation (redirige a la portada) y su blob de Azure (PDF ilegible).
+- powersoft.com/api/media/file/… y powersoft.com/files/2019/… (permiso no respondido).
+- cdn.mediavalet.com (Lab.gruppen, error de servidor), cdn-media.empowertribe.com (autorización), service-tcgroup.tcelectronic.com (robots).
+- data.yamaha.com, manual.yamaha.com (permiso no respondido).
+- peaveycommercialaudio.com/wp-content/uploads/2026/01/… (Crest Pro 200, permiso).
+- manualshive.com (anti-bots).
+- jblpro.com (error), m.musictribe.com (robots), rcf.it (descargas devuelven HTML), sennheiser.com/globalassets (redirige a optimizely), pubs.shure.com/guide (permiso), soundhouse.co.jp (robots), datasheets binarios de electrovoice.com (robots).
+
+## Fuentes bloqueadas (bloque 3)
+- martin.com (client_error en productos y site_elements), cdn.aws.robe.cz (permiso no respondido), etcconnect.com/WorkArea/DownloadAsset (robots), vari-lite.com/b-dam (redirige a portada), www2.glp.de (portada) y catálogo GLP 2026 (falla), antari.com/products (permiso), en.acme.com.cn (portada), thomann (permiso).
+
+## Fuentes bloqueadas (bloque 4)
+- absen.com (productos sin tabla de especificaciones), roevisual.com Full Spectrum brochure (client_error), barco.com/manuals R5906112 UDX-4K32 y R5919334 (client_error), christiedigital.com/globalassets Griffyn 4K35 (client_error), rentex.com (varios PDF redirigen a portada), support.colorlightinside.com (client_error), dwn01.analogway.com (permiso no respondido), manualshive.com (anti-bots).
+
+## Corridas
+- 2026-11-19 · Bloque 1: integración del buscador en la app + 82 amplificadores.
+- 2026-11-19 · Ajuste: 8 Lab.gruppen de copias de manuales (aprobado), campo `copia` y aviso de fuentes en la página.
+- 2026-11-20 · Bloque 2: 195 modelos (93 bocinas/subs/line arrays activos, 62 consolas/stageboxes/racks, 41 RF e in-ears). Meyer y 4 Martin Audio fuera por tener sólo máximos.
+- 2026-11-21 · Bloque 3: 192 modelos de iluminación (cabezas, wash, beams, PAR, barras, blinders, estrobos, elipsoidales, consolas, humo y hazers, genéricos chinos). sw.js → v8.
+- 2026-11-22 · Bloque 4: 177 modelos (43 pantallas LED por m², 49 proyectores, 48 procesadores/switchers/controladoras, 37 polipastos). sw.js → v9. Siguen las corridas de mantenimiento.
+- 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
