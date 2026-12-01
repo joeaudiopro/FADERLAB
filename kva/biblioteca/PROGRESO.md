@@ -11,6 +11,7 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | 3 · Iluminación | ✅ Hecho | 2026-11-21 | 192 |
 | 4 · Video y otros | ✅ Hecho | 2026-11-22 | 177 |
 | Mantenimiento 1 | ✅ Hecho | 2026-11-24 | 40 |
+| Mantenimiento 2 | ✅ Hecho | 2026-12-01 | 40 |
 | Mantenimiento semanal | ⏳ Siguiente | — | — |
 
 ## Marcas hechas (bloque 1)
@@ -105,12 +106,11 @@ Criterios del bloque 4:
 | Control y video | MA Lighting 3 (grandMA2 ultra-light, RPU, fader wing) · Barco 2 (S3-4K Jr, E2 Jr) · Blackmagic 1 · Roland 1 | 7 |
 | **Total** | | **40** (15 con `copia:1`) |
 
-### Verificados con fuente pero NO agregados (para la siguiente corrida)
-Ya tienen dato leído y URL (están en el reporte del PR del 2026-11-24); entran en la próxima corrida si hacen falta:
-- Behringer XR16 / XR12 (30 W); Midas MR18 (30 W), PRO X (219 W a 115 V), PRO2C (185 W).
-- Electro-Voice EVERSE 8 (0.8 A, 1/8), EVOLVE 30M (1.5 A, 1/8); SRT210/212, DRM212/215 (110 W sin condición); JBL PRX ONE (300 W de placa).
-- Chauvet Pro Rogue R2 Beam (413 W), R2E Spot (481 W), epix Strip IP (35 W, va con el Drive); Chauvet DJ SlimPAR Q12 BT (49 W, FP 0.58), SlimPAR T12 BT (43 W), Intimidator Beam Q60 (86 W), GigBAR Move (81 W), Freedom Par Q9 (31 W); Elation KL Panel (295 W), Platinum Spot 5R (350 W), Platinum Beam 5R (305 W), SixPar 200 (150 W); ADJ Focus Spot 4Z (256 W, copia), Mega HEX Par (30 W), Vizi Hybrid 16RX (537 W, ver raros).
-- MA onPC command wing / fader wing MA2 (40 VA), MA NPU (150 VA), MA VPU light/plus (200/400 VA); Barco S3-4K Jr Gen 2 y E2 Lite (826 W); Blackmagic ATEM 4 M/E Constellation HD (147 W «estimated» del fabricante), ATEM SDI / Pro ISO / Extreme ISO (18/36/36 W), HyperDeck Studio HD Mini (50 W), Streaming Encoder HD/4K (21/25 W); Roland V-02HD MK II (12.6 W), V-1SDI (25 W), V-80HD (51 W, raro), V-40HD (31.2 W DC), VR-50HD MK II (67 W), XS-62S (31 W); Analog Way Picturall Quad (200 W), Quad Mark II (300 W), Pro (450 W / 600 W redundante).
+### Verificados con fuente pero NO agregados
+Los de la lista del mantenimiento 1 entraron casi todos en el mantenimiento 2. Siguen fuera:
+- Midas PRO X, PRO2C (los documentos leídos no traen W); Electro-Voice ETX; Mackie SRT210 (mismo dato que SRT212, entra si hace falta).
+- Chauvet DJ SlimPAR T12 BT (43 W), Intimidator Spot 160 ILS (83 W), GigBAR 2 (68 W, copia farnell); Elation SixBar 1000 (145 W), Platinum Spot 5R original (manual ambiguo); ADJ Mega HEX Par (30 W).
+- MA VPU light (200 VA), onPC fader wing MA2 (40 VA); Blackmagic ATEM SDI (18 W), Streaming Encoder HD/4K (21/25 W); Roland XS-62S (31 W, copia Markertek); Analog Way Picturall Quad original (200 W); Soundcraft Ui12 (25 W), Signature 16 (80 VA); Mackie DRM12A (175 W). Tienen URL en el reporte del PR del 2026-12-01.
 
 ### Mantenimiento · sin dato o sólo máximo
 - **RCF** (ART 9xx, SUB 8004-AS, EVOX, HDL 6/10/20/30-A): fichas y manuales sólo dan W pico, fusible o corriente «long term» (HDL 6-A/30-A: 3.15–3.2 A a 230 V, 6.3 A a 115 V). Sin típico → no entran.
@@ -119,6 +119,19 @@ Ya tienen dato leído y URL (están en el reporte del PR del 2026-11-24); entran
 - **Mackie SRT218S**: sin ficha. **Thump115S/118S** (75 W, el mismo valor que las bocinas) y **DRM18S** (110 W): dato oficial pero sospechoso para subs; no entran hasta confirmar.
 - **Midas PRO2 (CC), PRO1, DL15x/DL231**: sin W en lo leído. **Barco EC-210/EC-50**: sin W. **Analog Way Aquilon C/C+**: datasheets en dwn01.analogway.com (permiso no respondido).
 - Fuentes que no se pudieron abrir esta corrida: behringer.com (permiso), assets.centryngroup.com (Elation/ADJ, permiso), chauvetprofessional.com/product/… (permiso), barco.com/manuals R5905948 (client_error), proav.roland.com/…/specifications (permiso).
+
+## Mantenimiento 2 (2026-12-01)
+
+| Grupo | Marca | Modelos |
+|---|---|---|
+| Consolas y mezcladoras | Behringer 2 (XR16, XR12) · Midas 1 (MR18) · Allen & Heath 3 (Qu-16, Qu-24, CQ-18T) · Soundcraft 4 (Ui24R, Ui16, Signature 12 MTK, Signature 22 MTK) | 10 |
+| Bocinas activas | Electro-Voice 2 (EVERSE 8, EVOLVE 30M) · Mackie 3 (SRT212, DRM212, DRM215) | 5 |
+| Iluminación | Chauvet Professional 2 · Chauvet DJ 5 · Elation 3 · ADJ 2 | 12 |
+| Control de iluminación | MA Lighting 4 (NPU, VPU plus, onPC command wing MA2, grandMA3 onPC command wing XT) | 4 |
+| Video | Barco 2 (E2 Lite, S3-4K Jr Gen 2) · Blackmagic 3 · Roland 2 · Analog Way 2 (Picturall Quad Mark II, Picturall Pro) | 9 |
+| **Total** | | **40** (11 con `copia:1`) |
+
+Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin condición, parece máximo → no entra); Mackie DRM18S (110 W, el mismo de las bocinas, sospechoso para un 18" → no entra); Roland VR-50HD MK II (67 W / 2.8 A no cuadra con su eliminador de 9–16 V → no entra); Midas PRO X / PRO2C (sin W en datasheet ni manual); Picturall Pro Mark II (sólo copia ret.de o ficha en francés, sin leer).
 
 ## Pendientes
 
@@ -183,3 +196,4 @@ Ya tienen dato leído y URL (están en el reporte del PR del 2026-11-24); entran
 - 2026-11-21 · Bloque 3: 192 modelos de iluminación (cabezas, wash, beams, PAR, barras, blinders, estrobos, elipsoidales, consolas, humo y hazers, genéricos chinos). sw.js → v8.
 - 2026-11-22 · Bloque 4: 177 modelos (43 pantallas LED por m², 49 proyectores, 48 procesadores/switchers/controladoras, 37 polipastos). sw.js → v9. Siguen las corridas de mantenimiento.
 - 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
+- 2026-12-01 · Mantenimiento 2: 40 modelos (10 consolas/mezcladoras, 5 bocinas, 12 luminarias, 4 MA, 9 de video). Biblioteca: 734. sw.js → v11. PR #9 ya estaba fusionado; se abrió PR nuevo.
