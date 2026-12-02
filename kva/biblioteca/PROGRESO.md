@@ -133,6 +133,10 @@ Los de la lista del mantenimiento 1 entraron casi todos en el mantenimiento 2. S
 
 Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin condición, parece máximo → no entra); Mackie DRM18S (110 W, el mismo de las bocinas, sospechoso para un 18" → no entra); Roland VR-50HD MK II (67 W / 2.8 A no cuadra con su eliminador de 9–16 V → no entra); Midas PRO X / PRO2C (sin W en datasheet ni manual); Picturall Pro Mark II (sólo copia ret.de o ficha en francés, sin leer).
 
+## Agregado a pedido (2026-12-02)
+- Elation Protron 3K Color (890 W, página oficial; la ficha 2016 dice 800 W) y Protron Eclypse (843 W). Carlos notó que faltaba el Protron.
+- Pendiente: Protron 3K blanco. La ficha en Full Compass dice 800 W, pero no queda claro si es del blanco o del Color (Full Compass anuncia el blanco como 900 W). No entra hasta tener ficha clara.
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
@@ -197,3 +201,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-11-22 · Bloque 4: 177 modelos (43 pantallas LED por m², 49 proyectores, 48 procesadores/switchers/controladoras, 37 polipastos). sw.js → v9. Siguen las corridas de mantenimiento.
 - 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
 - 2026-12-01 · Mantenimiento 2: 40 modelos (10 consolas/mezcladoras, 5 bocinas, 12 luminarias, 4 MA, 9 de video). Biblioteca: 734. sw.js → v11. PR #9 ya estaba fusionado; se abrió PR nuevo.
+- 2026-12-02 · A pedido de Carlos: Elation Protron 3K Color y Protron Eclypse. Biblioteca: 736. sw.js → v12.

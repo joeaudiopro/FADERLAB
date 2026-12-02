@@ -839,4 +839,7 @@ window.FL_MODELOS = [
   { marca:'Roland', modelo:'V-1SDI', cat:'video', tipo:'Switcher/procesador de video', w:25, pf:0.9, pf_est:true, nl:1, fuente:'https://proav.roland.com/global/products/v-1sdi/', nota:'Ficha: "Current Draw 2.1 A; Power Consumption 25 W". Eliminador AC' },
   { marca:'Analog Way', modelo:'Picturall Quad Mark II', cat:'video', tipo:'Media server', w:300, pf:0.95, pf_est:true, nl:1, fuente:'https://mail.analogway.com/files/uploads/produit/download/picturall-quad-mark2-datasheet-en.pdf', nota:'Ficha (MSQ04-MKII-R1): "Max consumption: 300 W"' },
   { marca:'Analog Way', modelo:'Picturall Pro', cat:'video', tipo:'Media server', w:450, pf:0.95, pf_est:true, nl:1, fuente:'https://mail.analogway.com/files/uploads/produit/download/picturall-pro-datasheet-en.pdf', nota:'Ficha: MSP16-R1 "Max consumption: 450 W"; con fuente redundante (R2) 600 W' },
+  // ───────── Elation Protron (agregado a pedido, 2026-12-02) ─────────
+  { marca:'Elation', modelo:'Protron 3K Color', cat:'luz', tipo:'Estrobo', w:890, pf:0.95, pf_est:true, nl:1, fuente:'https://elationlighting.eu/protron-3k-color', nota:'Página oficial: "890W 6.65A Max Power Consumption" en Power Save High (340 W / 2.8 A en Low); la descripción y la ficha 2016 dicen 800 W. Se usa el mayor' },
+  { marca:'Elation', modelo:'Protron Eclypse', cat:'luz', tipo:'Estrobo', w:843, pf:0.95, pf_est:true, nl:1, fuente:'https://www.elationlighting.com/protron-eclypse', nota:'Página oficial: "843W Max Power Consumption", AC 100-240 V. Estrobo/blinder IPX4. Descontinuado' },
 ];
