@@ -137,6 +137,13 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - Elation Protron 3K Color (890 W, página oficial; la ficha 2016 dice 800 W) y Protron Eclypse (843 W). Carlos notó que faltaba el Protron.
 - Pendiente: Protron 3K blanco. La ficha en Full Compass dice 800 W, pero no queda claro si es del blanco o del Color (Full Compass anuncia el blanco como 900 W). No entra hasta tener ficha clara.
 
+## Agregado a pedido (2026-12-02, segunda tanda)
+- Luminarias (8): Elation SixBar 1000 y Colour 5 Profile; Robe picklePATT, PATT 2013, PATT 2017 y pixelPATT; Chauvet ÉPIX Tile 2.0 y ÉPIX Drive 642 (copias manualslib).
+- Computadoras y red (17, categoría Otros): Apple Mac mini, Mac Studio (consumo medido) y MacBook (cargador); Lenovo ThinkPad P1 Gen 8 y HP ZBook Fury 16 G11 (cargador); Netgear M4250, Cisco SG350 y APC Smart-UPS 1500 (sólo pérdida propia).
+- Media servers (6, Video): disguise vx 4, vx 2, gx 3, gx 2c y rx II; PIXERA two.
+- Genéricos nuevos en Otros (pedidos por Carlos): «Laptop de operación» 100 W y «Computadora de escritorio / workstation» 300 W.
+- Fuera: Robe onePATT (240 W, igual que los de 7 chips, dudoso); Luminex GigaCore 26i (PDF de distribuidor sin fabricante claro); Green Hippo (sólo VA de fuente); Dell Precision (sólo capacidad de fuente).
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
@@ -202,3 +209,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
 - 2026-12-01 · Mantenimiento 2: 40 modelos (10 consolas/mezcladoras, 5 bocinas, 12 luminarias, 4 MA, 9 de video). Biblioteca: 734. sw.js → v11. PR #9 ya estaba fusionado; se abrió PR nuevo.
 - 2026-12-02 · A pedido de Carlos: Elation Protron 3K Color y Protron Eclypse. Biblioteca: 736. sw.js → v12.
+- 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v13.
