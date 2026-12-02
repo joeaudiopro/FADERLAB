@@ -390,7 +390,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       <p><b>4. Lugar.</b> El motor pierde potencia con la altura y el calor (aprox. 1.2% por cada 100 m arriba de 1,000 m y 0.4% por °C arriba de 30 °C). En CDMX eso es cerca de 15% menos planta. La curva exacta depende del fabricante.</p>
       <p><b>5. Margen.</b> Una planta no debe trabajar arriba de ~80% continuo: deja aire para picos de los amplificadores, arranques y el calor. <code>kVA planta = demanda ÷ (0.8 × factor del lugar)</code>.</p>
       <p><b>6. Fases.</b> En trifásico 220/127 V cada fase da <code>A = kVA × 1000 ÷ (3 × 127)</code>. Si las fases quedan desbalanceadas, la fase más cargada manda: la calculadora reparte los equipos para emparejarlas y, si aun así una se pasa, sube la planta.</p>
-      <p><b>7. 127 V o 220 V.</b> En México los equipos de 127 V van entre una fase y el neutro; los de 220 V (como muchos aires acondicionados) van entre dos fases. El mismo equipo a 220 V jala menos amperes (<code>A = VA ÷ 220</code>), pero los jala de dos fases a la vez. La calculadora lo cuenta así, del lado seguro.</p>
+      <p><b>7. 127 V o 220 V.</b> En México los equipos de 127 V van entre una fase y el neutro; los de 220 V (como muchos aires acondicionados) van entre dos fases. El mismo equipo a 220 V jala menos amperes (<code>A = VA ÷ 220</code>), pero los jala de dos fases a la vez. Como las fases van desfasadas 120°, las corrientes no se suman como números simples sino como vectores: con todo bien repartido, 220 V y 127 V terminan cargando la planta casi igual; lo que cambia es que 220 V usa cables más delgados para el mismo equipo.</p>
       <p><b>Ojo:</b> esto es una guía de planeación, no sustituye al electricista responsable ni la ficha técnica real de cada equipo y de la planta.</p>
     </div>
   </details>
@@ -575,7 +575,8 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     for (const c of CATS) res.cats[c.id] = { P:0, VA:0, Pd:0, VAd:0, n:0 };
     for (let k = 0; k < NP; k++) res.phases.push({ VA:0, by:{ audio:0, video:0, luz:0, otros:0 } });
 
-    const units = [];
+    const units = [], asg = [], load = res.phases.map(() => 0);
+    const share = sys.vln / sys.vll;                       // peso aproximado de 220 V en cada fase, sólo para decidir el reparto
     for (const it of S.items) {
       const q = Math.max(0, it.q || 0), w = Math.max(0, effW(it)), pf = clamp(it.pf || .9, .3, 1);
       if (!(q > 0 && w > 0)) continue;
@@ -586,39 +587,59 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       res.inst += P; res.instVA += VA; res.P += Pd; res.VA += VAd; res.n++;
       if (it.nl) res.nlP += Pd;
       if (it.m) res.motors.push({ n:it.n, kva: w / pf / 1000 });
-      // Fases: todo se lleva a "VA equivalentes por fase" (amperes de esa fase × voltaje fase-neutro).
+      // Fases. Cada carga se anota como asignación y al final las corrientes se suman como vectores
+      // (fasores desfasados 120°), que es como se suman de verdad en un sistema trifásico.
       const v = it.v || '1';
-      const add = (k, va) => { res.phases[k].VA += va; res.phases[k].by[it.cat] += va; };
       if (v === '2') res.has220 = true;
-      if (NP === 1) { add(0, VAd); if (v !== '1') res.badV = true; }
-      else if (v === '3') res.phases.forEach((p, k) => add(k, VAd / 3));
+      if (NP === 1) { asg.push({ t:'ln', k:0, va:VAd, cat:it.cat }); if (v !== '1') res.badV = true; }
+      else if (v === '3') asg.push({ t:'3f', va:VAd, cat:it.cat });
       else {
-        // Un equipo de 220 V jala A = VA ÷ 220 por CADA una de sus dos fases.
-        const share = v === '2' ? sys.vln / sys.vll : 1;
         const fix = S.ninja ? it.ph : 'A';
-        if (v === '1' && /^L[123]$/.test(fix)) add(+fix[1] - 1, VAd);
-        else if (v === '2' && PAIRS[fix]) PAIRS[fix].forEach(k => add(k, VAd * share));
+        if (v === '1' && /^L[123]$/.test(fix)) { const k = +fix[1] - 1; asg.push({ t:'ln', k, va:VAd, cat:it.cat }); load[k] += VAd; }
+        else if (v === '2' && PAIRS[fix]) { const [a, b] = PAIRS[fix]; asg.push({ t:'ll', a, b, va:VAd, cat:it.cat }); load[a] += VAd * share; load[b] += VAd * share; }
         else {
           // Reparto automático: cada equipo es una unidad; muchos m² de LED se parten en trozos.
           const count = Math.min(Math.ceil(q), 300), per = VAd / q, chunk = q / count;
-          for (let k = 0; k < count; k++) { const qq = Math.min(chunk, q - k * chunk); units.push({ va: per * qq * share, cat: it.cat, two: v === '2' }); }
+          for (let k = 0; k < count; k++) { const qq = Math.min(chunk, q - k * chunk); units.push({ va: per * qq, cat: it.cat, two: v === '2' }); }
         }
       }
     }
     // Balanceo: del más grande al más chico. 127 V va a la fase más libre; 220 V al par de fases más libre.
-    units.sort((a, b) => b.va * (b.two ? 2 : 1) - a.va * (a.two ? 2 : 1));
+    units.sort((a, b) => b.va - a.va);
     for (const u of units) {
-      const P = res.phases;
       if (u.two) {
         let best = null;
-        for (const pr of Object.values(PAIRS)) if (!best || P[pr[0]].VA + P[pr[1]].VA < P[best[0]].VA + P[best[1]].VA) best = pr;
-        best.forEach(k => { P[k].VA += u.va; P[k].by[u.cat] += u.va; });
+        for (const pr of Object.values(PAIRS)) if (!best || load[pr[0]] + load[pr[1]] < load[best[0]] + load[best[1]]) best = pr;
+        asg.push({ t:'ll', a:best[0], b:best[1], va:u.va, cat:u.cat });
+        load[best[0]] += u.va * share; load[best[1]] += u.va * share;
       } else {
-        let best = P[0];
-        for (const p of P) if (p.VA < best.VA) best = p;
-        best.VA += u.va; best.by[u.cat] += u.va;
+        let k = 0;
+        for (let j = 1; j < NP; j++) if (load[j] < load[k]) k = j;
+        asg.push({ t:'ln', k, va:u.va, cat:u.cat });
+        load[k] += u.va;
       }
     }
+    // Suma vectorial de corrientes por línea. Ángulos de L1, L2, L3: 0°, −120°, +120°.
+    const ANG = [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+    const I = res.phases.map(() => [0, 0]);              // [real, imaginario] por línea
+    const mag = res.phases.map(() => ({ audio:0, video:0, luz:0, otros:0 }));
+    const addI = (k, amp, ang, cat, sign = 1) => { I[k][0] += sign * amp * Math.cos(ang); I[k][1] += sign * amp * Math.sin(ang); mag[k][cat] += amp; };
+    for (const g of asg) {
+      if (g.t === 'ln') addI(g.k, g.va / sys.vln, ANG[g.k], g.cat);
+      else if (g.t === '3f') for (let k = 0; k < NP; k++) addI(k, g.va / (Math.sqrt(3) * sys.vll), ANG[k], g.cat);
+      else {
+        // Carga entre dos fases: la corriente sigue a Vab (Va − Vb), sale por una línea y regresa por la otra.
+        const re = Math.cos(ANG[g.a]) - Math.cos(ANG[g.b]), im = Math.sin(ANG[g.a]) - Math.sin(ANG[g.b]);
+        const ang = Math.atan2(im, re), amp = g.va / sys.vll;
+        addI(g.a, amp, ang, g.cat); addI(g.b, amp, ang, g.cat, -1);
+      }
+    }
+    res.phases.forEach((p, k) => {
+      const amps = Math.hypot(I[k][0], I[k][1]);
+      p.VA = amps * sys.vln;                              // "VA equivalentes" = amperes reales × voltaje fase-neutro
+      const sum = Object.values(mag[k]).reduce((a, b) => a + b, 0);
+      for (const c of CATS) p.by[c.id] = sum > 0 ? mag[k][c.id] / sum * p.VA : 0;   // reparto de colores en la barra
+    });
 
     const maxPh = Math.max(...res.phases.map(p => p.VA));
     const avgPh = res.phases.reduce((s, p) => s + p.VA, 0) / NP;

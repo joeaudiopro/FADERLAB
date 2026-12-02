@@ -209,4 +209,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-11-24 · Mantenimiento 1: 40 modelos (15 consolas/stageboxes Behringer y Midas, 7 bocinas EV/Mackie, 11 luminarias Chauvet/Elation/ADJ, 7 de control y video). Biblioteca: 694. sw.js → v10.
 - 2026-12-01 · Mantenimiento 2: 40 modelos (10 consolas/mezcladoras, 5 bocinas, 12 luminarias, 4 MA, 9 de video). Biblioteca: 734. sw.js → v11. PR #9 ya estaba fusionado; se abrió PR nuevo.
 - 2026-12-02 · A pedido de Carlos: Elation Protron 3K Color y Protron Eclypse. Biblioteca: 736. sw.js → v12.
-- 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v13.
+- 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v14 (main ya iba en v12 por la suma vectorial de fases).
