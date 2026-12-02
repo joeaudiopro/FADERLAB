@@ -145,6 +145,22 @@ body:not(.ninja) .note.nj{display:none}
 
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .soon{margin-top:14px;font-size:14px;color:var(--muted)}
+.di-btn{display:flex;width:fit-content;max-width:100%;text-align:left;margin-top:8px;min-height:34px;font-size:14px;padding:5px 10px;border-color:currentColor;background:transparent;color:inherit}
+.note.warn .di-btn{color:#ffb0a8}
+.note.tip .di-btn{color:var(--green)}
+.di-btn[aria-expanded="true"]{background:rgba(255,255,255,.06)}
+.di-btn .chev{transition:transform .15s}
+.di-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.di-panel{margin-top:10px;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}
+.di-panel svg{display:block;width:100%;height:auto}
+.di-panel ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--text)}
+.di-panel li{margin:3px 0}
+.di-panel .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.di-panel .links a{font-size:13px;font-weight:600;color:var(--tally);text-decoration:none;border:1px solid rgba(255,176,32,.4);border-radius:8px;padding:5px 9px}
+.dg .t-box{fill:var(--d-text);font-family:var(--f-digits);font-weight:600;font-size:17px}
+.dg .t-lab{fill:var(--d-muted);font-family:var(--f-ui);font-size:12px;font-weight:500}
+.dg .t-jack{fill:var(--d-text);font-family:var(--f-ui);font-size:12px;font-weight:600}
+.dg .di-box{fill:var(--d-blk);stroke:var(--tally);stroke-width:2}
 .soon b{color:var(--text)}
 footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
 
@@ -344,7 +360,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       title: 'TS → TS (cable de instrumento)',
       use: 'Guitarra, bajo o teclado hacia amplificador, pedal o caja directa.',
       w: [['T', 0, 'T', 'hot'], ['S', 0, 'S', 'gnd']],
-      tips: ['Para mandar un instrumento lejos (por ejemplo, al snake), entra a una caja directa (DI) y de ahí sigue por XLR.'],
+      tips: [{ t: 'Para mandar un instrumento lejos (por ejemplo, al snake), entra a una caja directa (DI) y de ahí sigue por XLR.', di: 'ts' }],
       warn: ['Evita tiradas de más de 5–6 m: se pierden agudos y entra ruido.',
              'Nunca lo uses como cable de bocina: es delgado y está hecho para señales débiles, no para la corriente de un amplificador.'],
       nj: ['Cada metro de cable suma capacitancia (unos 100 pF/m en un cable común). Con la alta impedancia de una pastilla pasiva eso forma un filtro pasa-bajos: entre más largo, menos brillo.'] },
@@ -354,7 +370,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       w: [['T', 0, '2', 'hot'], ['S', 0, '1', 'gnd']],
       j: [{ s: 'b', i: 0, p: ['3', '1'] }],
       tips: ['Dentro del XLR, el pin 3 se une al pin 1 con un puente.'],
-      warn: ['El cable sigue siendo no balanceado aunque termine en XLR: mantenlo corto (menos de 5–6 m). Para distancias largas usa una caja directa.',
+      warn: [{ t: 'El cable sigue siendo no balanceado aunque termine en XLR: mantenlo corto (menos de 5–6 m). Para distancias largas usa una caja directa.', di: 'ts' },
              'Apaga los 48 V de phantom en ese canal.'],
       nj: ['Versión pseudo-balanceada (mejor para tiradas medianas): usa cable de 2 conductores con malla. Vivo de punta a pin 2; frío de manga a pin 3; la malla va a la manga y al pin 1. La entrada balanceada ve los dos conductores y rechaza parte del ruido.'] },
     { id: 'xlrf-ts', g: 'Instrumento y línea no balanceada', a: ['xlrf'], b: ['ts'], kind: UNB,
@@ -384,7 +400,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       w: [['C', 0, '2', 'hot'], ['M', 0, '1', 'gnd']],
       j: [{ s: 'b', i: 0, p: ['3', '1'] }],
       tips: ['Dentro del XLR, el pin 3 se une al pin 1.'],
-      warn: ['Apaga los 48 V de phantom en ese canal.', 'Tirada corta: sigue siendo no balanceado. Para distancias largas, usa una caja directa.'],
+      warn: ['Apaga los 48 V de phantom en ese canal.', { t: 'Tirada corta: sigue siendo no balanceado. Para distancias largas, usa una caja directa.', di: 'rca' }],
       nj: ['También se puede armar pseudo-balanceado: centro a pin 2; camisa a pin 3 por el segundo conductor; malla a la camisa y al pin 1.'] },
 
     // ── Computadora y celular ──
@@ -393,7 +409,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       use: 'Celular, laptop o tablet hacia dos canales de la consola.',
       w: [['T', 0, 'T', 'L'], ['R', 1, 'T', 'R'], ['S', 0, 'S', 'gnd'], ['S', 1, 'S', 'gnd']],
       tips: ['Panea un canal a la izquierda y el otro a la derecha; si el sistema es mono, deja ambos al centro.'],
-      warn: ['Si escuchas zumbido cuando la laptop está conectada a la corriente, es un lazo de tierra: usa una caja directa estéreo o desconecta el cargador.'],
+      warn: [{ t: 'Si escuchas zumbido cuando la laptop está conectada a la corriente, es un lazo de tierra: usa una caja directa estéreo o desconecta el cargador.', di: 'mini' }],
       nj: ['La salida de audífonos está hecha para cargas de 16–300 Ω; una entrada de línea (10 kΩ o más) la deja trabajar sin esfuerzo. Pon el volumen del equipo alto (≈80 %) y ajusta con la ganancia de la consola.'] },
     { id: 'mini-2rca', g: 'Computadora y celular', a: ['mini'], b: ['rca', 'rca'], bn: ['RCA blanco · izquierdo', 'RCA rojo · derecho'], kind: UNB,
       title: 'Minijack 3.5 mm → 2× RCA',
@@ -408,8 +424,19 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       w: [['T', 0, '2', 'L'], ['R', 1, '2', 'R'], ['S', 0, '1', 'gnd'], ['S', 1, '1', 'gnd']],
       j: [{ s: 'b', i: 0, p: ['3', '1'] }, { s: 'b', i: 1, p: ['3', '1'] }],
       tips: ['En cada XLR, el pin 3 se une al pin 1.'],
-      warn: ['Apaga los 48 V de phantom en ambos canales.', 'Lo ideal es pasar por una caja directa estéreo: evita zumbidos y permite tiradas largas.'],
+      warn: ['Apaga los 48 V de phantom en ambos canales.', { t: 'Lo ideal es pasar por una caja directa estéreo: evita zumbidos y permite tiradas largas.', di: 'mini' }],
       nj: [] },
+
+    { id: 'trs-2xlrm', g: 'Computadora y celular', a: ['trs'], b: ['xlrm', 'xlrm'], bn: ['XLR macho · izquierdo', 'XLR macho · derecho'], kind: UNB,
+      title: 'TRS estéreo → 2× XLR macho',
+      use: 'Salida estéreo de 1/4" (audífonos de un teclado, mixer de DJ, laptop con adaptador) hacia dos entradas XLR de la consola o la caja de escenario.',
+      w: [['T', 0, '2', 'L'], ['R', 1, '2', 'R'], ['S', 0, '1', 'gnd'], ['S', 1, '1', 'gnd']],
+      j: [{ s: 'b', i: 0, p: ['3', '1'] }, { s: 'b', i: 1, p: ['3', '1'] }],
+      tips: ['En cada XLR, el pin 3 se une al pin 1.'],
+      warn: ['Este cable es para salidas estéreo (de audífonos). Si la salida TRS es balanceada mono, usa el cable TRS → XLR macho.',
+             'Apaga los 48 V de phantom en ambos canales.',
+             { t: 'Lo ideal es pasar por una caja directa estéreo: evita zumbidos y permite tiradas largas.', di: 'trs' }],
+      nj: ['Punta = izquierdo, anillo = derecho, manga = tierra común. Al ser no balanceado, cada XLR lleva su pin 3 a tierra.'] },
 
     // ── Divisores e inserts ──
     { id: 'ts-2xlrm', oneway: true, g: 'Divisores (Y) e inserts', a: ['ts'], b: ['xlrm', 'xlrm'], bn: ['XLR macho · salida 1', 'XLR macho · salida 2'], kind: UNB,
@@ -711,6 +738,107 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     nj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
   };
 
+
+  // ───────── Diagrama "cómo conectarlo con caja directa" ─────────
+  const DI = {
+    mini: { st: true, src: ['Celular', 'o laptop'], plug: 'mini', c1: 'Minijack → 2× TS', link: ['mini-2ts', 'Cable minijack → 2× TS'] },
+    trs:  { st: true, src: ['Teclado o mixer', '(salida estéreo)'], plug: 'trs', c1: 'TRS estéreo → 2× TS' },
+    ts:   { st: false, src: ['Instrumento', 'o teclado'], plug: 'ts', c1: 'TS → TS', link: ['ts', 'Cable TS → TS'] },
+    rca:  { st: false, src: ['Reproductor', 'o mixer DJ'], plug: 'rca', c1: 'RCA → TS', link: ['rca-ts', 'Cable RCA → TS'] },
+  };
+  const noteText = n => typeof n === 'string' ? n : n.t;
+  function noteHTML(kind, n) {
+    const t = noteText(n), di = typeof n === 'string' ? null : n.di;
+    const btn = di ? `<button class="di-btn" data-di="${di}" aria-expanded="false">Ver cómo conectarlo con caja directa <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="di-panel" hidden></div>` : '';
+    return `<div class="note ${kind}">${ICO[kind]}<div>${esc(t)}${btn}</div></div>`;
+  }
+
+  function diSVG(kind, vertical) {
+    const D = DI[kind], st = D.st;
+    const chans = st ? [['L', 'izquierdo', 'L'], ['R', 'derecho', 'R']] : [['hot', '', '']];
+    let o = '';
+    const dot = (x, y, s) => `<circle class="f-${s}" cx="${x}" cy="${y}" r="5"/>`;
+    const wire = (d, s) => `<path class="halo" stroke-width="9" d="${d}"/><path class="wire s-${s}" d="${d}"/>`;
+    if (!vertical) {
+      const W = 760, H = 204, cy = 104;
+      const ys = st ? [cy - 28, cy + 28] : [cy];
+      // equipo
+      o += `<rect class="blk" x="2" y="${cy - 52}" width="138" height="104" rx="12"/>`;
+      o += `<text class="t-box" x="71" y="${cy - 24}" text-anchor="middle">${esc(D.src[0])}</text><text class="t-lab" x="71" y="${cy - 6}" text-anchor="middle">${esc(D.src[1])}</text>`;
+      o += `<g transform="translate(22 ${cy + 26}) scale(.9)">${plug(D.plug, () => st ? null : 'hot')}</g>`;
+      // caja directa
+      o += `<rect class="di-box" x="290" y="${cy - 78}" width="196" height="156" rx="12"/>`;
+      o += `<text class="t-box" x="388" y="${cy - 54}" text-anchor="middle">Caja directa${st ? ' estéreo' : ''}</text>`;
+      ys.forEach((y, n) => {
+        const [s, , L] = chans[n];
+        o += `<text class="t-jack" x="302" y="${y + 4}">IN${L ? ' ' + L : ''} (TS)</text>`;
+        o += `<text class="t-jack" x="474" y="${y + 4}" text-anchor="end">OUT${L ? ' ' + L : ''} (XLR)</text>`;
+      });
+      o += `<rect class="ins" x="350" y="${cy + 54}" width="22" height="11" rx="5.5"/><circle class="metal" cx="356" cy="${cy + 59.5}" r="4"/><text class="t-lab" x="378" y="${cy + 64}">GND LIFT</text>`;
+      // consola
+      o += `<rect class="blk" x="620" y="${cy - 78}" width="138" height="156" rx="12"/>`;
+      o += `<text class="t-box" x="689" y="${cy - 54}" text-anchor="middle">Consola</text>`;
+      ys.forEach((y, n) => o += `<text class="t-jack" x="${st ? 690 : 690}" y="${y + 4}" text-anchor="middle">Canal ${n + 1}${chans[n][2] ? ' · ' + chans[n][2] : ''}</text>`);
+      // cable corto
+      if (st) {
+        ys.forEach((y, n) => { const s = chans[n][0], off = n ? 3 : -3; o += wire(`M140 ${cy + off}H185C235 ${cy + off} 240 ${y} 290 ${y}`, s); });
+      } else o += wire(`M140 ${cy}H290`, 'hot');
+      o += `<text class="t-lab" x="215" y="${cy - 62}" text-anchor="middle">Cable corto (1–2 m)</text><text class="t-jack" x="215" y="${cy - 46}" text-anchor="middle">${esc(D.c1)}</text>`;
+      // XLR largo
+      ys.forEach((y, n) => o += wire(`M486 ${y}H620`, chans[n][0]));
+      o += `<text class="t-lab" x="553" y="${cy - 62}" text-anchor="middle">XLR balanceado</text><text class="t-jack" x="553" y="${cy - 46}" text-anchor="middle">puede ir lejos</text>`;
+      ys.forEach((y, n) => { o += dot(140, st ? cy + (n ? 3 : -3) : cy, chans[n][0]) + dot(290, y, chans[n][0]) + dot(486, y, chans[n][0]) + dot(620, y, chans[n][0]); });
+      return `<svg class="dg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${o}</svg>`;
+    }
+    const W = 380, cx = 190, xs = st ? [cx - 60, cx + 60] : [cx];
+    const s1 = 4, s2 = 186, s3 = 400, H = 520;
+    o += `<rect class="blk" x="60" y="${s1}" width="260" height="96" rx="12"/>`;
+    o += `<text class="t-box" x="${cx}" y="${s1 + 26}" text-anchor="middle">${esc(D.src.join(' '))}</text>`;
+    o += `<g transform="translate(${cx - 46} ${s1 + 58}) scale(.9)">${plug(D.plug, () => st ? null : 'hot')}</g>`;
+    o += `<rect class="di-box" x="30" y="${s2}" width="320" height="150" rx="12"/>`;
+    o += `<text class="t-box" x="${cx}" y="${s2 + 70}" text-anchor="middle">Caja directa${st ? ' estéreo' : ''}</text>`;
+    xs.forEach((x, n) => {
+      const L = chans[n][2];
+      o += `<text class="t-jack" x="${x}" y="${s2 + 24}" text-anchor="middle">IN${L ? ' ' + L : ''} (TS)</text>`;
+      o += `<text class="t-jack" x="${x}" y="${s2 + 136}" text-anchor="middle">OUT${L ? ' ' + L : ''} (XLR)</text>`;
+    });
+    o += `<rect class="ins" x="${cx - 44}" y="${s2 + 84}" width="22" height="11" rx="5.5"/><circle class="metal" cx="${cx - 38}" cy="${s2 + 89.5}" r="4"/><text class="t-lab" x="${cx - 16}" y="${s2 + 94}">GND LIFT</text>`;
+    o += `<rect class="blk" x="60" y="${s3}" width="260" height="112" rx="12"/>`;
+    xs.forEach((x, n) => o += `<text class="t-jack" x="${x}" y="${s3 + 28}" text-anchor="middle">Canal ${n + 1}${chans[n][2] ? ' · ' + chans[n][2] : ''}</text>`);
+    o += `<text class="t-box" x="${cx}" y="${s3 + 76}" text-anchor="middle">Consola</text>`;
+    const y0 = s1 + 96;
+    if (st) xs.forEach((x, n) => { const s = chans[n][0], off = n ? 3 : -3; o += wire(`M${cx + off} ${y0}V${y0 + 22}C${cx + off} ${y0 + 56} ${x} ${s2 - 40} ${x} ${s2}`, s); });
+    else o += wire(`M${cx} ${y0}V${s2}`, 'hot');
+    o += `<text class="t-lab" x="${st ? cx + 14 : cx + 14}" y="${y0 + 26}">Cable corto (1–2 m)</text><text class="t-jack" x="${cx + 14}" y="${y0 + 42}">${esc(D.c1)}</text>`;
+    xs.forEach((x, n) => o += wire(`M${x} ${s2 + 150}V${s3}`, chans[n][0]));
+    o += st ? `<text class="t-lab" x="${cx}" y="${s2 + 178}" text-anchor="middle">XLR balanceado</text><text class="t-jack" x="${cx}" y="${s2 + 194}" text-anchor="middle">puede ir lejos</text>`
+           : `<text class="t-lab" x="${cx + 14}" y="${s2 + 178}">XLR balanceado</text><text class="t-jack" x="${cx + 14}" y="${s2 + 194}">puede ir lejos</text>`;
+    xs.forEach((x, n) => { const s = chans[n][0]; o += dot(st ? cx + (n ? 3 : -3) : cx, y0, s) + dot(x, s2, s) + dot(x, s2 + 150, s) + dot(x, s3, s); });
+    return `<svg class="dg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${o}</svg>`;
+  }
+
+  function diPanel(kind, vertical) {
+    const D = DI[kind];
+    const li = [
+      'Del equipo a la caja: cable corto (1–2 m). Hasta aquí la señal todavía es no balanceada.',
+      'De la caja a la consola: cable XLR balanceado. Puede ir lejos, hasta el snake o la caja de escenario.',
+      D.st ? 'Sirve una caja directa estéreo o dos cajas mono, una por lado.' : null,
+      `Si la caja es activa, necesita phantom: enciende los 48 V en ${D.st ? 'esos canales' : 'ese canal'}. Si es pasiva, no lo necesita y no le hace daño.`,
+      '¿Zumbido? Activa el GND LIFT de la caja: corta el lazo de tierra.',
+    ].filter(Boolean);
+    const links = [D.link, ['xlr', 'Cable XLR hembra → XLR macho']].filter(Boolean).map(([h, t]) => `<a href="#${optOf(R.find(r => r.id === h).a)}-${optOf(R.find(r => r.id === h).b)}">${esc(t)} →</a>`).join('');
+    return diSVG(kind, vertical) + `<ul>${li.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="links">${links}</div>`;
+  }
+
+  $('notes').addEventListener('click', e => {
+    const b = e.target.closest('.di-btn'); if (!b) return;
+    const panel = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (open) { panel.hidden = true; return; }
+    panel.innerHTML = diPanel(b.dataset.di, $('notes').clientWidth < 600);
+    panel.hidden = false;
+  });
+
   // ───────── Estado ─────────
   const S = { a: 'trs', b: 'xlrm', ninja: false };
   try { S.ninja = localStorage.getItem('fl_cables_ninja') === '1'; } catch (_) {}
@@ -769,8 +897,8 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     $('legend').innerHTML = used.map(s => `<span><i style="background:var(--c-${s})"></i>${esc(SIG[s][0])}</span>`).join('');
     $('conns').innerHTML = connRows(m);
     $('notes').innerHTML =
-      r.warn.map(t => `<div class="note warn">${ICO.warn}<div>${esc(t)}</div></div>`).join('') +
-      r.tips.map(t => `<div class="note tip">${ICO.tip}<div>${esc(t)}</div></div>`).join('') +
+      r.warn.map(n => noteHTML('warn', n)).join('') +
+      r.tips.map(n => noteHTML('tip', n)).join('') +
       r.nj.map(t => `<div class="note nj">${ICO.nj}<div><span class="nj-tag">NINJA</span>${esc(t)}</div></div>`).join('');
     if (pushHash) history.replaceState(null, '', '#' + S.a + '-' + S.b);
   }
@@ -793,7 +921,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       '<div class="p-wrap">' + R.map(r => {
         const m = model(r, false);
         return `<div class="p-item"><h2>${esc(r.title)} · <span style="font-weight:500">${esc(r.kind)}</span></h2><p>${esc(r.use)}</p>${svgFor(m, false)}` +
-          (r.warn.length ? `<ul>${r.warn.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + `</div>`;
+          (r.warn.length ? `<ul>${r.warn.map(n => `<li>${esc(noteText(n))}</li>`).join('')}</ul>` : '') + `</div>`;
       }).join('') + '</div>';
     setTimeout(() => window.print(), 50);
   };
