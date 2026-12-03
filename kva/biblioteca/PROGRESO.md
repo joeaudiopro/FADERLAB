@@ -144,6 +144,11 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - Genéricos nuevos en Otros (pedidos por Carlos): «Laptop de operación» 100 W y «Computadora de escritorio / workstation» 300 W.
 - Fuera: Robe onePATT (240 W, igual que los de 7 chips, dudoso); Luminex GigaCore 26i (PDF de distribuidor sin fabricante claro); Green Hippo (sólo VA de fuente); Dell Precision (sólo capacidad de fuente).
 
+## Bose Professional (a pedido, 2026-12-03)
+- 12 modelos: L1 Pro8, L1 Pro16, Sub1, Sub2, S1 Pro+ (corriente de placa del manual como w8, 1/3 topado a la placa) y amplificadores PowerMatch PM8500N/PM4500N/PM8250/PM4250 y PowerShare PS604D/PS404D/PS602 (1/8 y 1/3 = salida + disipación de la tabla térmica).
+- Fuera, sólo máximo: L1 Pro32 (5 A de placa, más que su amplificador), F1 Model 812 y F1 Subwoofer ("200 W max" con amplificador de 1000 W), L1 Model II / Model 1S (500 W de placa), L1 Compact (200 W max).
+- Sin dato: S1 Pro original (manual sin leer), ToneMatch T4S (se alimenta de la L1) y T8S (fuente externa sin dato), PS604A (ficha en Full Compass sin leer). ShowMatch es pasivo.
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
@@ -210,3 +215,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-12-01 · Mantenimiento 2: 40 modelos (10 consolas/mezcladoras, 5 bocinas, 12 luminarias, 4 MA, 9 de video). Biblioteca: 734. sw.js → v11. PR #9 ya estaba fusionado; se abrió PR nuevo.
 - 2026-12-02 · A pedido de Carlos: Elation Protron 3K Color y Protron Eclypse. Biblioteca: 736. sw.js → v12.
 - 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v14 (main ya iba en v12 por la suma vectorial de fases).
+- 2026-12-03 · A pedido de Carlos: 12 modelos Bose Professional. Biblioteca: 779. sw.js → v15.
