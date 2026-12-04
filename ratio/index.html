@@ -146,6 +146,10 @@ details[open] summary .chev{transform:rotate(180deg)}
 .pw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .pw-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .pw-h h3{font-family:var(--f-digits);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.wunit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.wunit span{font-size:12px;color:var(--muted)}
+.wunit .seg{min-width:190px}
+.wunit .seg button{min-height:30px;font-size:13px;white-space:nowrap}
 .pw-tag{font-size:11px;font-weight:600;color:var(--tally);border:1px solid rgba(255,176,32,.5);background:var(--tally-dim);border-radius:99px;padding:2px 8px}
 .pw-row{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .pw-row .seg button{white-space:nowrap}
@@ -276,10 +280,14 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
           <div class="pw">
             <div class="pw-h"><h3>Peso y energía</h3><span class="pw-tag">Aproximado</span></div>
             <div class="led-presets" id="pwPresets"></div>
+            <div class="wunit">
+              <span>Consumo como viene en la etiqueta:</span>
+              <div class="seg" id="wunit"><button data-u="panel">W por panel</button><button data-u="m2">W por m²</button></div>
+            </div>
             <div class="led-grid">
               <label>Peso panel (kg)<input id="kg" inputmode="decimal" autocomplete="off"></label>
-              <label>Consumo máx (W)<input id="wmax" inputmode="decimal" autocomplete="off"></label>
-              <label>Consumo prom (W)<input id="wavg" inputmode="decimal" autocomplete="off"></label>
+              <label><span id="wmaxLbl">Consumo máx (W)</span><input id="wmax" inputmode="decimal" autocomplete="off"></label>
+              <label><span id="wavgLbl">Consumo prom (W)</span><input id="wavg" inputmode="decimal" autocomplete="off"></label>
             </div>
             <div class="bri nj">
               <div class="bri-h"><span>Brillo de la pantalla</span><b id="briVal">100 %</b></div>
@@ -407,7 +415,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
   };
   // Valores por defecto del LED; se mezclan con lo guardado para que versiones viejas no pierdan campos nuevos.
   const LED_DEF = { mw:500, mh:500, p:3.91, open:false,
-    prof:'int', kg:8, wmax:190, wavg:85, mount:'hang', hmax:20, smax:12, bkg:9, pts:null, volt:'127', brk:20, bri:100, idle:10 };
+    prof:'int', kg:8, wmax:190, wavg:85, mount:'hang', hmax:20, smax:12, bkg:9, pts:null, volt:'127', brk:20, bri:100, idle:10, wunit:'panel' };
   try { Object.assign(S, JSON.parse(localStorage.getItem('fl-ratio') || '{}')); } catch (_) {}
   S.led = Object.assign({}, LED_DEF, S.led || {});
   S.ninja = !!S.ninja;
@@ -554,9 +562,13 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
   }
 
   // campos numéricos de peso/energía: escribir a mano quita el perfil activo
+  // m² de un módulo; los consumos se guardan siempre por panel y se muestran en la unidad elegida
+  const modArea = () => (S.led.mw / 1000) * (S.led.mh / 1000);
+  const wFactor = () => S.led.wunit === 'm2' ? 1 / modArea() : 1;   // por panel → unidad mostrada
   [['kg','kg'], ['wmax','wmax'], ['wavg','wavg'], ['bkg','bkg']].forEach(([id, key]) => {
     $(id).addEventListener('input', () => {
-      const v = parse($(id).value);
+      let v = parse($(id).value);
+      if (v >= 0 && (key === 'wmax' || key === 'wavg')) v = v / wFactor();
       if (v >= 0) { S.led[key] = v; S.led.prof = null; render({ skip:[id] }); save(); }
     });
     $(id).addEventListener('blur', () => render());
@@ -571,6 +583,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     S.led.pts = v > 0 ? v : null; render({ skip:['pts'] }); save();
   });
   ['maxCol', 'pts'].forEach(id => $(id).addEventListener('blur', () => render()));
+  $('wunit').addEventListener('click', e => { const u = e.target.closest('button')?.dataset.u; if (u) { S.led.wunit = u; render(); save(); } });
   $('mount').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.m; if (m) { S.led.mount = m; render(); save(); } });
   $('volt').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) { S.led.volt = v; render(); save(); } });
   $('brk').addEventListener('click', e => { const b = e.target.closest('button')?.dataset.b; if (b) { S.led.brk = +b; render(); save(); } });
@@ -742,7 +755,11 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     const d = S.led, skip = document.activeElement ? [document.activeElement.id] : [];
     const setv = (id, v) => { if (!skip.includes(id)) $(id).value = v; };
     renderMine();
-    setv('kg', fmt(d.kg, 1)); setv('wmax', fmt(d.wmax, 0)); setv('wavg', fmt(d.wavg, 0)); setv('bkg', fmt(d.bkg, 1));
+    const wf = wFactor(), wdp = d.wunit === 'm2' ? 0 : 1;
+    setv('kg', fmt(d.kg, 1)); setv('wmax', fmt(d.wmax * wf, wdp)); setv('wavg', fmt(d.wavg * wf, wdp)); setv('bkg', fmt(d.bkg, 1));
+    [...$('wunit').children].forEach(b => b.classList.toggle('on', b.dataset.u === d.wunit));
+    const ul = d.wunit === 'm2' ? 'W/m²' : 'W';
+    $('wmaxLbl').textContent = `Consumo máx (${ul})`; $('wavgLbl').textContent = `Consumo prom (${ul})`;
     const hang = d.mount === 'hang';
     setv('maxCol', (hang ? d.hmax : d.smax) || '');
     $('maxLbl').textContent = hang ? 'Máx. colgados' : 'Máx. apilados';
@@ -963,7 +980,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     if (E) {
       const prof = S.led.prof ? (PW_PROFILES[S.led.prof]?.label || S.led.prof.replace(/^mine:/, '')) : 'Datos capturados a mano';
       h += `<div class="cols"><div class="blk"><h2>Energía</h2><table>
-        ${row('Panel', `${escH(prof)} · ${fmt(S.led.wmax, 0)}/${fmt(S.led.wavg, 0)} W`)}
+        ${row('Panel', `${escH(prof)} · ${fmt(S.led.wmax, 0)}/${fmt(S.led.wavg, 0)} W por panel`)}
         ${E.dim ? row(`Brillo`, `${S.led.bri} % · base en negro ${fmt(S.led.idle, 1)} %`) : ''}
         ${row('Potencia' + (E.dim ? ` al ${S.led.bri} %` : ''), E.dim ? `${fmtN(E.realMax / 1000, 1)} kW máx · ${fmtN(E.realAvg / 1000, 1)} prom` : `${fmtN(E.Pmax / 1000, 1)} kW máx · ${fmtN(E.Pavg / 1000, 1)} prom · ${fmtN(E.kva, 1)} kVA`)}
         ${row((E.tri ? 'Corriente máx por fase' : 'Corriente máx') + (E.dim ? ` al ${S.led.bri} %` : ''), `${fmtN(E.dim ? E.Areal : E.A, 1)} A ${E.tri ? '(127 V, trifásico)' : `a ${E.V} V`}`)}
