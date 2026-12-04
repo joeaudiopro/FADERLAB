@@ -164,6 +164,47 @@ body:not(.ninja) .note.nj{display:none}
 .soon b{color:var(--text)}
 footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
 
+
+/* Calculadora de pérdidas */
+.calc{margin-top:18px}
+.calc .row-h{align-items:flex-start;margin-bottom:16px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;gap:14px}
+.fld{display:grid;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fld .hint{font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.fld .hint a{color:var(--tally)}
+.inrow{display:flex;gap:10px;align-items:center}
+.inrow input[type=range]{flex:1;accent-color:var(--tally);min-width:0}
+.inrow select{flex:1}
+.num{display:inline-flex;align-items:center;gap:6px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text);font-weight:600}
+.num input{width:72px;font:inherit;font-family:var(--f-digits);font-size:20px;color:var(--text);background:var(--chrome-2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:42px;text-align:right}
+.num.wide input{width:110px}
+.seg.mini button{padding:4px 10px;font-size:13px}
+.fld .seg button{font-size:14px;letter-spacing:0;text-transform:none}
+body:not(.ninja) .nj-only{display:none}
+body.ninja .nn-only{display:none}
+.nj-only{color:var(--ninja)}
+.result{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-family:var(--f-digits);font-weight:700;font-size:54px;line-height:1}
+.big span{color:var(--muted);font-size:15px}
+.light{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-top:6px}
+.light i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.ok{color:var(--green)} .ok i{background:var(--green)}
+.mid{color:var(--tally)} .mid i{background:var(--tally)}
+.bad{color:var(--red)} .bad i{background:var(--red)}
+.bar{height:12px;border-radius:6px;background:var(--chrome-2);overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.bar > div{height:100%;border-radius:6px;transition:width .2s}
+.bar-lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:14px;font-size:15px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;text-align:right}
+.kv.nj dt,.kv.nj dd{color:var(--ninja)}
+body:not(.ninja) .kv.nj{display:none}
+.rec{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--chrome-2);border:1px solid var(--line);font-size:15px}
+.rec b{color:var(--tally)}
+.why{margin-top:10px;font-size:13px;color:var(--muted)}
+
 /* Diagrama SVG: colores por clase para poder imprimir en claro */
 .dg .blk{fill:var(--d-blk);stroke:var(--d-line);stroke-width:1.5}
 .dg .t-name{fill:var(--d-text);font-family:var(--f-digits);font-weight:600;font-size:19px;letter-spacing:.02em}
@@ -274,10 +315,78 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
             Imprimir acordeón (todos los cables)
           </button>
         </div>
-        <p class="soon">Los XLR se dibujan vistos de frente. Al soldar los ves por detrás y quedan al revés: guíate por los números grabados en el conector. <b>Muy pronto en esta guía:</b> calculadora de pérdida en cable de bocina, caída de voltaje en extensiones y reglas de oro del cableado.</p>
+        <p class="soon">Los XLR se dibujan vistos de frente. Al soldar los ves por detrás y quedan al revés: guíate por los números grabados en el conector. ¿Cable de bocina o extensión larga? <a href="#calculadora" style="color:var(--tally)">Calcula la pérdida por distancia</a>. <b>Muy pronto:</b> reglas de oro del cableado.</p>
       </section>
     </div>
   </div>
+
+
+  <section class="card calc" id="calculadora">
+    <div class="row-h">
+      <div>
+        <h2 class="d-title" style="margin-bottom:4px">Pérdida por distancia</h2>
+        <p class="d-use" style="margin:0">Cuánto pierdes según el largo y el calibre del cable.</p>
+      </div>
+      <div class="seg" id="calcTabs" role="tablist" aria-label="Tipo de cable">
+        <button data-t="spk" class="on" role="tab">Cable de bocina</button><button data-t="ac" role="tab">Extensión de corriente</button>
+      </div>
+    </div>
+
+    <!-- Bocina -->
+    <div class="calc-pane" data-pane="spk">
+      <div class="calc-grid">
+        <div class="fields">
+          <label class="fld">Largo del cable
+            <div class="inrow"><input type="range" id="spkLen" min="1" max="150" step="1" value="30"><span class="num"><input type="number" id="spkLenN" min="1" max="500" value="30" inputmode="numeric"> m</span></div>
+          </label>
+          <div class="fld">Calibre
+            <div class="inrow">
+              <select id="spkGauge" aria-label="Calibre del cable de bocina"></select>
+              <div class="seg mini" id="spkUnit"><button data-u="mm" class="on">mm²</button><button data-u="awg">AWG</button></div>
+            </div>
+          </div>
+          <div class="fld">Impedancia de la bocina
+            <div class="seg" id="spkZ"><button data-z="16">16 Ω</button><button data-z="8" class="on">8 Ω</button><button data-z="4">4 Ω</button><button data-z="2">2 Ω</button></div>
+          </div>
+          <div class="fld nj-only">Bocinas en paralelo en este cable
+            <div class="seg" id="spkPar"><button data-n="1" class="on">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+          </div>
+          <label class="fld nj-only">Potencia del amplificador a esa carga
+            <div class="inrow"><span class="num wide"><input type="number" id="spkW" min="0" step="50" value="1000" inputmode="numeric"> W</span></div>
+          </label>
+        </div>
+        <div class="result" id="spkOut"></div>
+      </div>
+    </div>
+
+    <!-- Corriente -->
+    <div class="calc-pane" data-pane="ac" hidden>
+      <div class="calc-grid">
+        <div class="fields">
+          <label class="fld">Largo de la extensión
+            <div class="inrow"><input type="range" id="acLen" min="1" max="100" step="1" value="25"><span class="num"><input type="number" id="acLenN" min="1" max="300" value="25" inputmode="numeric"> m</span></div>
+          </label>
+          <div class="fld">Voltaje
+            <div class="seg" id="acV"><button data-v="127" class="on">127 V</button><button data-v="220">220 V</button></div>
+          </div>
+          <div class="fld">Consumo de lo que conectas
+            <div class="inrow">
+              <span class="num wide"><input type="number" id="acLoad" min="0" step="1" value="10" inputmode="decimal"> <span id="acLoadU">A</span></span>
+              <div class="seg mini" id="acMode"><button data-m="A" class="on">Amperes</button><button data-m="W">Watts</button></div>
+            </div>
+            <small class="hint">¿No sabes cuánto consume tu equipo? Súmalo en la <a href="/kva">calculadora KVA</a>.</small>
+          </div>
+          <div class="fld">Calibre (cable de uso rudo)
+            <select id="acGauge" aria-label="Calibre de la extensión"></select>
+          </div>
+          <label class="fld nj-only">Factor de potencia (solo si capturas watts)
+            <div class="inrow"><span class="num wide"><input type="number" id="acPF" min="0.5" max="1" step="0.05" value="1"></span></div>
+          </label>
+        </div>
+        <div class="result" id="acOut"></div>
+      </div>
+    </div>
+  </section>
 
   <footer>FaderLab · Herramientas para técnicos de escenario · faderlab.mx/cables</footer>
 </div>
@@ -471,7 +580,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       use: 'Del amplificador a la bocina pasiva.',
       w: [['1+', 0, '1+', 'p1'], ['1-', 0, '1-', 'n1'], ['2+', 0, '2+', 'p2'], ['2-', 0, '2-', 'n2']],
       tips: ['En una bocina de rango completo normalmente solo se usan 1+ y 1−. Los contactos 2+ y 2− sirven para bi-amplificar o llevar un segundo canal por el mismo cable.'],
-      warn: ['Usa cable de bocina: calibre grueso y sin malla. El calibre depende de la distancia y la impedancia (muy pronto, calculadora aquí mismo).'],
+      warn: ['Usa cable de bocina: calibre grueso y sin malla. El calibre depende de la distancia y la impedancia: calcúlalo en la calculadora al final de la página.'],
       nj: ['Respeta la polaridad: si una bocina tiene + y − invertidos respecto a las demás, se cancelan los graves entre ellas.'] },
     { id: 'nl4-ts', g: 'Bocinas (potencia)', a: ['nl4'], b: ['ts'], kind: POW,
       title: 'Speakon NL4 → jack TS de bocina',
@@ -925,6 +1034,141 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       }).join('') + '</div>';
     setTimeout(() => window.print(), 50);
   };
+
+
+  // ───────── Calculadora de pérdida por distancia ─────────
+  // Cobre a 20 °C: 0.0172 Ω·mm²/m. El cable lleva ida y vuelta, por eso 2 × largo.
+  const RHO = 0.0172;
+  const MM = [[0.75, '0.75 mm²'], [1, '1 mm²'], [1.5, '1.5 mm²'], [2.5, '2.5 mm²'], [4, '4 mm²'], [6, '6 mm²'], [10, '10 mm²']];
+  const AWG = [[18, 0.823], [16, 1.31], [14, 2.08], [12, 3.31], [10, 5.26], [8, 8.37], [6, 13.3]];
+  // Capacidad de referencia de cordón flexible de 2 conductores (uso rudo), a 30 °C
+  const AMP = { 18: 10, 16: 13, 14: 18, 12: 25, 10: 30, 8: 40, 6: 55 };
+  const fmt = (n, d = 1) => n.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const C = {
+    t: 'spk',
+    spk: { len: 30, unit: 'mm', g: 2.5, z: 8, par: 1, w: 1000 },
+    ac: { len: 25, v: 127, mode: 'A', load: 10, g: 12, pf: 1 },
+  };
+  try { Object.assign(C, JSON.parse(localStorage.getItem('fl_cables_calc') || '{}')); } catch (_) {}
+  const save = () => { try { localStorage.setItem('fl_cables_calc', JSON.stringify(C)); } catch (_) {} };
+
+  const segSet = (id, attr, val) => [...$(id).children].forEach(b => b.classList.toggle('on', b.dataset[attr] == val));
+  const light = (cls, txt) => `<div class="light ${cls}"><i></i>${esc(txt)}</div>`;
+
+  function spkGaugeOptions() {
+    const S = C.spk;
+    const list = S.unit === 'mm' ? MM.map(([a, l]) => [a, l + ` (≈${awgOf(a)} AWG)`]) : AWG.map(([n, a]) => [a, `${n} AWG (${fmt(a, 2)} mm²)`]);
+    $('spkGauge').innerHTML = list.map(([a, l]) => `<option value="${a}">${esc(l)}</option>`).join('');
+    // conserva el calibre más cercano al cambiar de unidad
+    const best = list.reduce((b, o) => Math.abs(o[0] - S.g) < Math.abs(b[0] - S.g) ? o : b, list[0]);
+    S.g = best[0]; $('spkGauge').value = String(best[0]);
+  }
+  function awgOf(mm2) { return AWG.reduce((b, o) => Math.abs(o[1] - mm2) < Math.abs(b[1] - mm2) ? o : b)[0]; }
+
+  function calcSpk() {
+    const S = C.spk;
+    const Z = S.z / S.par, A = +S.g, L = S.len;
+    const Rc = 2 * L * RHO / A;
+    const ratio = Z / (Z + Rc);
+    const dB = 20 * Math.log10(ratio);
+    const pct = ratio * ratio * 100;
+    const df = Z / Rc;
+    const loss = -dB;
+    const cls = loss <= 0.5 ? 'ok' : loss <= 1 ? 'mid' : 'bad';
+    const msg = loss <= 0.5 ? 'Bien: la pérdida casi no se nota' : loss <= 1 ? 'Aceptable, pero ya se pierde potencia' : 'Demasiada pérdida: sube el calibre o acorta el cable';
+    // calibre mínimo para perder ≤ 0.5 dB
+    const k = 1 / Math.pow(10, -0.5 / 20) - 1;          // Rc máx = k·Z
+    const Amin = 2 * L * RHO / (k * Z);
+    const list = S.unit === 'mm' ? MM.map(([a, l]) => [a, l]) : AWG.map(([n, a]) => [a, n + ' AWG']);
+    const rec = list.find(([a]) => a >= Amin);
+    const k1 = 1 / Math.pow(10, -1 / 20) - 1, rec1 = list.find(([a]) => a >= 2 * L * RHO / (k1 * Z));
+    const alt = rec1 && rec && rec1[0] < rec[0] && rec1[0] > A ? ` Si aceptas hasta 1 dB, alcanza con <b>${esc(rec1[1])}</b>.` : '';
+    const recTxt = rec
+      ? (rec[0] <= A ? `Tu calibre está bien. El mínimo para no perder más de 0.5 dB a esta distancia es <b>${esc(rec[1])}</b>.`
+                     : `Para no perder más de 0.5 dB usa al menos <b>${esc(rec[1])}</b>.${alt}`)
+      : `Ni el calibre más grueso de la lista alcanza para 0.5 dB a esta distancia. Acerca el amplificador a la bocina, usa bocinas de mayor impedancia o bocinas activas.`;
+    const wIn = S.w * pct / 100, wCable = S.w * (Rc / (Z + Rc)) * ratio; // P_cable = I²Rc, con P_amp nominal a Z
+    $('spkOut').innerHTML =
+      `<div class="big"><b class="${cls}">−${fmt(loss, 2)} dB</b><span>de pérdida en ${fmt(L, 0)} m</span></div>` +
+      light(cls, msg) +
+      `<div class="bar"><div class="${cls}" style="width:${Math.max(2, pct)}%;background:currentColor"></div></div>` +
+      `<div class="bar-lab"><span>Potencia que llega a la bocina</span><b class="${cls}">${fmt(pct, 0)} %</b></div>` +
+      `<div class="rec">${recTxt}</div>` +
+      `<dl class="kv nj"><dt>Resistencia del cable (ida y vuelta)</dt><dd>${fmt(Rc, 3)} Ω</dd>` +
+      `<dt>Carga vista por el cable</dt><dd>${fmt(Z, Z % 1 ? 2 : 0)} Ω</dd>` +
+      `<dt>Factor de amortiguamiento (por el cable)</dt><dd class="${df >= 20 ? '' : 'bad'}">${fmt(df, 0)}</dd>` +
+      (S.w > 0 ? `<dt>De ${fmt(S.w, 0)} W: llegan a la bocina</dt><dd>${fmt(wIn, 0)} W</dd><dt>Se queman en el cable</dt><dd>${fmt(wCable, 0)} W</dd>` : '') + `</dl>` +
+      `<p class="why">El cálculo usa cobre a 20 °C y cuenta ida y vuelta del cable. La impedancia real de una bocina baja en algunas frecuencias, así que conviene dejar margen.<span class="nn-only"> En modo Ninja puedes poner varias bocinas en paralelo en el mismo cable y ver los watts que se pierden.</span></p>` +
+      `<p class="why nj-only" style="text-transform:none;letter-spacing:0">Factor de amortiguamiento: qué tanto controla el amplificador el cono. Por debajo de 20 los graves se vuelven menos definidos.</p>`;
+  }
+
+  function acGaugeOptions() {
+    $('acGauge').innerHTML = AWG.map(([n, a]) => `<option value="${n}">Calibre ${n} AWG (${fmt(a, 2)} mm²) · hasta ${AMP[n]} A</option>`).join('');
+    $('acGauge').value = String(C.ac.g);
+  }
+  function calcAC() {
+    const S = C.ac;
+    const A = AWG.find(o => o[0] == S.g)[1];
+    const I = S.mode === 'A' ? +S.load : +S.load / (S.v * (+S.pf || 1));
+    const Vd = 2 * S.len * I * RHO / A;
+    const pct = Vd / S.v * 100;
+    const Vend = S.v - Vd;
+    const over = I > AMP[S.g];
+    const cls = over || pct > 5 ? 'bad' : pct > 3 ? 'mid' : 'ok';
+    const msg = over ? `El cable es muy delgado para ${fmt(I, 1)} A: se calienta` : pct <= 3 ? 'Bien: la caída está dentro del 3 %' : pct <= 5 ? 'En el límite: la caída pasa del 3 %' : 'Demasiada caída: los equipos pueden fallar o reiniciarse';
+    const okG = AWG.find(([n, a]) => (2 * S.len * I * RHO / a) / S.v * 100 <= 3 && I <= AMP[n]);
+    const recTxt = okG
+      ? (okG[0] === +S.g || (okG[1] <= A && !over && pct <= 3) ? `Tu calibre está bien. El mínimo para este consumo y distancia es <b>calibre ${okG[0]}</b>.`
+                     : `Para quedar en 3 % o menos y sin calentar el cable, usa al menos <b>calibre ${okG[0]}</b>.`)
+      : 'Ni el calibre 6 alcanza a esta distancia con este consumo: acerca el tablero, divide la carga en varias líneas o sube a 220 V.';
+    const loss = I * Vd;
+    $('acOut').innerHTML =
+      `<div class="big"><b class="${cls}">${fmt(Vend, 1)} V</b><span>llegan al equipo (de ${S.v} V)</span></div>` +
+      light(cls, msg) +
+      `<div class="bar"><div class="${cls}" style="width:${Math.min(100, pct / 10 * 100)}%;background:currentColor"></div></div>` +
+      `<div class="bar-lab"><span>Caída de voltaje: ${fmt(Vd, 1)} V</span><b class="${cls}">${fmt(pct, 1)} %</b></div>` +
+      `<div class="rec">${recTxt}</div>` +
+      `<dl class="kv"><dt>Corriente</dt><dd>${fmt(I, 1)} A</dd><dt>Capacidad del cable</dt><dd class="${over ? 'bad' : ''}">${AMP[S.g]} A</dd></dl>` +
+      `<dl class="kv nj"><dt>Resistencia (fase + neutro)</dt><dd>${fmt(2 * S.len * RHO / A, 3)} Ω</dd><dt>Watts que se pierden en la extensión</dt><dd>${fmt(loss, 0)} W</dd></dl>` +
+      `<p class="why">Semáforo: hasta 3 % bien, de 3 a 5 % en el límite, más de 5 % mal. La capacidad es de referencia para cordón de uso rudo de 2 conductores a 30 °C; una extensión enrollada se calienta más: desenróllala por completo.</p>`;
+  }
+
+  function syncCalc() {
+    document.querySelectorAll('.calc-pane').forEach(p => p.hidden = p.dataset.pane !== C.t);
+    segSet('calcTabs', 't', C.t);
+    const S = C.spk, A = C.ac;
+    $('spkLen').value = Math.min(150, S.len); $('spkLenN').value = S.len;
+    segSet('spkUnit', 'u', S.unit); segSet('spkZ', 'z', S.z); segSet('spkPar', 'n', S.par);
+    $('spkW').value = S.w;
+    $('acLen').value = Math.min(100, A.len); $('acLenN').value = A.len;
+    segSet('acV', 'v', A.v); segSet('acMode', 'm', A.mode);
+    $('acLoad').value = A.load; $('acLoadU').textContent = A.mode; $('acPF').value = A.pf;
+    calcSpk(); calcAC(); save();
+  }
+
+  $('calcTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { C.t = b.dataset.t; syncCalc(); } });
+  const bindLen = (r, n, obj) => {
+    $(r).addEventListener('input', e => { obj.len = +e.target.value; syncCalc(); });
+    $(n).addEventListener('input', e => { const v = +e.target.value; if (v > 0) { obj.len = v; syncCalc(); } });
+  };
+  bindLen('spkLen', 'spkLenN', C.spk); bindLen('acLen', 'acLenN', C.ac);
+  $('spkUnit').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { C.spk.unit = b.dataset.u; spkGaugeOptions(); syncCalc(); } });
+  $('spkGauge').addEventListener('change', e => { C.spk.g = +e.target.value; syncCalc(); });
+  $('spkZ').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { C.spk.z = +b.dataset.z; syncCalc(); } });
+  $('spkPar').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { C.spk.par = +b.dataset.n; syncCalc(); } });
+  $('spkW').addEventListener('input', e => { C.spk.w = Math.max(0, +e.target.value || 0); calcSpk(); save(); });
+  $('acV').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { C.ac.v = +b.dataset.v; syncCalc(); } });
+  $('acMode').addEventListener('click', e => {
+    const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === C.ac.mode) return;
+    const I = C.ac.mode === 'A' ? C.ac.load : C.ac.load / (C.ac.v * (C.ac.pf || 1));
+    C.ac.mode = b.dataset.m;
+    C.ac.load = C.ac.mode === 'A' ? Math.round(I * 10) / 10 : Math.round(I * C.ac.v * (C.ac.pf || 1));
+    syncCalc();
+  });
+  $('acLoad').addEventListener('input', e => { C.ac.load = Math.max(0, +e.target.value || 0); calcAC(); save(); });
+  $('acGauge').addEventListener('change', e => { C.ac.g = +e.target.value; syncCalc(); });
+  $('acPF').addEventListener('input', e => { const v = +e.target.value; if (v >= .5 && v <= 1) { C.ac.pf = v; calcAC(); save(); } });
+  spkGaugeOptions(); acGaugeOptions(); syncCalc();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
