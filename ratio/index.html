@@ -46,6 +46,20 @@ header h1{font-family:var(--f-digits);font-weight:600;font-size:clamp(28px,4vw,4
 header h1 span{color:var(--tally)}
 header a{font-family:var(--f-digits);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 header a:hover{color:var(--text)}
+header{align-items:center}
+.h-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#modeSeg{min-width:160px}
+#modeSeg button[data-m="ninja"].on{background:#b07cff;color:#140a22}
+body:not(.ninja) .nj{display:none !important}
+.bri{margin:12px 0 4px;padding:12px;border:1px solid rgba(176,124,255,.45);background:rgba(176,124,255,.08);border-radius:12px}
+.bri-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.bri-h span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9a8ff;font-weight:600}
+.bri-h b{font-family:var(--f-digits);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.bri input[type=range]{width:100%;min-height:0;padding:0;accent-color:#b07cff;background:transparent;border:0}
+.bri-row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end;margin-top:8px}
+.bri-row p{margin:0;font-size:12px;color:var(--muted)}
+.bri-row label{display:grid;gap:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bri-row input{width:100%;min-width:0;font-size:20px}
 
 .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -129,17 +143,79 @@ details[open] summary .chev{transform:rotate(180deg)}
 .led-note.warn{color:var(--tally)}
 .led-fit{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .led-fit button{font-size:13px;min-height:34px}
+.pw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pw-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pw-h h3{font-family:var(--f-digits);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.wunit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.wunit span{font-size:12px;color:var(--muted)}
+.wunit .seg{min-width:190px}
+.wunit .seg button{min-height:30px;font-size:13px;white-space:nowrap}
+.pw-tag{font-size:11px;font-weight:600;color:var(--tally);border:1px solid rgba(255,176,32,.5);background:var(--tally-dim);border-radius:99px;padding:2px 8px}
+.pw-row{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.pw-row .seg button{white-space:nowrap}
+.pw .led-grid + .led-grid{margin-top:8px}
+.pw .led-out{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:0;text-transform:none;font-family:var(--f-ui);font-weight:500;white-space:normal}
+.chip-mine{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.chip-mine button{border:0;border-radius:0;min-height:34px;font-size:13px;padding:4px 10px}
+.chip-mine button + button{border-left:1px solid var(--line);color:var(--muted);padding:4px 9px}
+.chip-mine button.ask{color:#ff6b5c}
+.pw-save{display:flex;gap:6px;margin-top:10px}
+.pw-save input{flex:1;min-width:0;font-family:var(--f-ui);font-size:15px;font-weight:500}
+.pw-save[hidden]{display:none}
+.led-note.bad{color:#ff6b5c}
+.bri-warn{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border:1px solid #ff4d3d;background:rgba(255,77,61,.12);border-radius:12px;font-size:14px;line-height:1.4;color:#ffd2cc}
+.bri-warn[hidden]{display:none}
+.bri-warn svg{flex:none;width:20px;height:20px;color:#ff6b5c;margin-top:1px}
+.bri-warn b{color:#fff}
+.pw-link{font-size:13px;font-weight:600;color:var(--tally);text-decoration:none;align-self:center;margin-left:auto}
+.pw-disc{font-size:12px;color:#6b717b;margin:12px 0 0}
+.hide{display:none!important}
 
-@media (max-width:440px){.stat b{font-size:17px}.stat{padding:8px}.dim{grid-template-columns:72px 1fr 34px;gap:8px}.dim input{font-size:30px}}
+@media (max-width:440px){.stat b{font-size:17px}.stat{padding:8px}.dim{grid-template-columns:76px 1fr 30px;gap:8px}.dim label{font-size:13px;letter-spacing:.05em}.dim input{font-size:30px}}
 .stat b{white-space:nowrap}
 footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
+.pv-btns{display:flex;gap:8px}
+.ev{width:100%;margin-top:10px;font-family:var(--f-ui);font-size:15px;font-weight:500}
+
+/* Hoja para imprimir / PDF (mismo estilo que /kva) */
+#sheet{display:none}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#111}
+  .wrap{display:none}
+  #sheet{display:block;font-family:var(--f-ui);font-size:10pt;color:#111}
+  #sheet h1{font-family:var(--f-digits);font-size:20pt;margin:0 0 2px}
+  #sheet h2{font-family:var(--f-digits);font-size:11.5pt;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 2px;color:#111;break-after:avoid}
+  #sheet .blk{break-inside:avoid}
+  #sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  #sheet .sub{color:#555;margin:0 0 10px;font-size:9.5pt}
+  #sheet .box{border:2px solid #111;border-radius:8px;padding:8px 12px;display:inline-block;margin:0 8px 8px 0;vertical-align:top}
+  #sheet .box b{font-family:var(--f-digits);font-size:19pt;display:block;line-height:1.05}
+  #sheet .box small{font-size:8.5pt;text-transform:uppercase;letter-spacing:.1em;color:#555}
+  #sheet .draw{border:1px solid #ccc;border-radius:8px;padding:6px;margin:6px 0 4px;break-inside:avoid}
+  #sheet .draw svg{display:block;width:100%;height:auto}
+  #sheet table{width:100%;border-collapse:collapse;margin:4px 0 8px;break-inside:avoid}
+  #sheet th,#sheet td{border-bottom:1px solid #ccc;padding:3px 5px;text-align:left;font-size:9pt}
+  #sheet td.r{text-align:right;font-variant-numeric:tabular-nums}
+  #sheet td:first-child{color:#555;width:34%}
+  #sheet ul{padding-left:18px;margin:4px 0}
+  #sheet li{margin-bottom:2px;font-size:9pt}
+  #sheet li.bad{font-weight:600}
+  #sheet .foot{margin-top:16px;color:#777;font-size:8.5pt}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Relación de <span>aspecto</span></h1>
-    <a href="/">← Herramientas</a>
+    <div class="h-right">
+      <div class="seg" id="modeSeg" role="group" aria-label="Nivel">
+        <button data-m="normal">Normal</button><button data-m="ninja">Ninja</button>
+      </div>
+      <a href="/">← Herramientas</a>
+    </div>
   </header>
 
   <div class="grid">
@@ -200,6 +276,64 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
           <div class="led-fit">
             <button id="ledApply">Usar medida real de los módulos</button>
           </div>
+
+          <div class="pw">
+            <div class="pw-h"><h3>Peso y energía</h3><span class="pw-tag">Aproximado</span></div>
+            <div class="led-presets" id="pwPresets"></div>
+            <div class="wunit">
+              <span>Consumo como viene en la etiqueta:</span>
+              <div class="seg" id="wunit"><button data-u="panel">W por panel</button><button data-u="m2">W por m²</button></div>
+            </div>
+            <div class="led-grid">
+              <label>Peso panel (kg)<input id="kg" inputmode="decimal" autocomplete="off"></label>
+              <label><span id="wmaxLbl">Consumo máx (W)</span><input id="wmax" inputmode="decimal" autocomplete="off"></label>
+              <label><span id="wavgLbl">Consumo prom (W)</span><input id="wavg" inputmode="decimal" autocomplete="off"></label>
+            </div>
+            <div class="bri nj">
+              <div class="bri-h"><span>Brillo de la pantalla</span><b id="briVal">100 %</b></div>
+              <input type="range" id="bri" min="10" max="100" step="5" aria-label="Brillo de la pantalla">
+              <div class="bri-row">
+                <p>Ajusta potencia, corriente, calor y energía. Los circuitos se quedan al 100 % por seguridad.</p>
+                <label>Base en negro (%)<input id="idle" inputmode="decimal" autocomplete="off" title="Consumo con la pantalla en negro, como % del máximo (fuentes, tarjetas, ventiladores)"></label>
+              </div>
+            </div>
+            <div class="pw-row">
+              <div class="seg" id="mount"><button data-m="hang">Colgada</button><button data-m="stack">Apilada</button></div>
+            </div>
+            <div class="led-grid">
+              <label><span id="maxLbl">Máx. colgados</span><input id="maxCol" inputmode="numeric" autocomplete="off" placeholder="—" title="Máximo de paneles por columna según la ficha del fabricante"></label>
+              <label class="hang-only" title="Se cuenta 1 bumper cada 1 m de ancho aprox.">Bumper (kg)<input id="bkg" inputmode="decimal" autocomplete="off"></label>
+              <label class="hang-only">Motores<input id="pts" inputmode="numeric" autocomplete="off" placeholder="auto"></label>
+            </div>
+            <div class="pw-row">
+              <div class="seg" id="volt"><button data-v="127">127 V</button><button data-v="3f">Trifásico 220/127</button><button data-v="220">220 V</button></div>
+              <div class="seg" id="brk"><button data-b="15">15 A</button><button data-b="20">20 A</button><button data-b="30">30 A</button></div>
+            </div>
+            <div class="bri-warn" id="briWarn" hidden role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <div id="briWarnTxt"></div>
+            </div>
+            <div class="led-out">
+              <div class="stat"><small>Potencia</small><b id="pPow">—</b><span class="sub" id="pPowSub"></span></div>
+              <div class="stat"><small id="pAmpLbl">Corriente máx</small><b id="pAmp">—</b><span class="sub" id="pAmpSub"></span></div>
+              <div class="stat"><small id="pCircLbl">Circuitos</small><b id="pCirc">—</b><span class="sub" id="pCircSub"></span></div>
+              <div class="stat"><small>Peso total</small><b id="pKg">—</b><span class="sub" id="pKgSub"></span></div>
+              <div class="stat"><small id="pPtLbl">Por motor</small><b id="pPt">—</b><span class="sub" id="pPtSub"></span></div>
+              <div class="stat"><small>Calor (promedio)</small><b id="pBtu">—</b><span class="sub" id="pBtuSub">Para el aire acondicionado</span></div>
+              <div class="stat nj"><small>Energía</small><b id="pKwh">—</b><span class="sub" id="pKwhSub"></span></div>
+            </div>
+            <div id="pwNotes"></div>
+            <div class="led-fit">
+              <button id="pwSaveBtn">Guardar este panel</button>
+              <a class="pw-link" href="/kva/">Calcular la planta en KVA →</a>
+            </div>
+            <form class="pw-save" id="pwSave" hidden>
+              <input id="pwName" maxlength="40" placeholder="Nombre (ej. Panel 3.9 bodega)" aria-label="Nombre del panel" autocomplete="off">
+              <button type="submit">Guardar</button>
+              <button type="button" id="pwCancel">Cancelar</button>
+            </form>
+            <p class="pw-disc">Valores aproximados para planear. La carga y el peso reales los confirma la ficha del fabricante y el rigger. Factor de potencia 0.95; circuitos al 80 % de su capacidad.</p>
+          </div>
         </div>
       </details>
     </div>
@@ -212,16 +346,24 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       <div id="stage"><svg id="svg" aria-label="Vista previa de la pantalla"></svg></div>
       <div class="pv-bar">
         <div class="big" id="pvBig">—</div>
+        <div class="pv-btns">
+        <button id="print" title="Imprimir o guardar como PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          <span>Imprimir / PDF</span>
+        </button>
         <button id="copy" title="Copiar medidas">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
           <span>Copiar</span>
         </button>
+        </div>
       </div>
+      <input class="ev" id="ev" placeholder="Nombre del evento (sale en el PDF)" autocomplete="off" maxlength="80">
     </section>
   </div>
 
   <footer>FaderLab · Herramientas para producción de eventos</footer>
 </div>
+<div id="sheet"></div>
 
 <script>
 (() => {
@@ -249,6 +391,19 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     {mw:600, mh:337.5,p:1.875,label:'600×337.5 · 16:9 P1.9'},
   ];
 
+  // Perfiles genéricos de peso y energía, por m² de pantalla. Se escalan al tamaño del módulo.
+  // Interior: referencia en paneles de renta 500×500 (≈8 kg, ≈190/85 W). Exterior: brillo alto, IP65.
+  const PW_PROFILES = {
+    int: { label:'Genérico interior', kgm2:32, wmaxm2:760,  wavgm2:340, hangM:10, stackM:6, bkg:9 },
+    ext: { label:'Genérico exterior', kgm2:40, wmaxm2:1100, wavgm2:450, hangM:10, stackM:5, bkg:12 },
+  };
+  const FP = 0.95;          // mismo factor que usa /kva para pantallas LED
+  const VOLT = { '127':127, '3f':127, '220':220 };
+  const MINE_KEY = 'fl-ratio-paneles';
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem(MINE_KEY) || '[]'); if (!Array.isArray(mine)) mine = []; } catch (_) {}
+  const saveMine = () => { try { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); } catch (_) {} };
+
   // ---------- Estado (internamente en metros) ----------
   const S = {
     rw:16, rh:9,
@@ -256,9 +411,14 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     base:'w',          // campo que se respeta: 'w' | 'h' | 'd'
     baseM:6,           // valor del campo base en metros
     person:true,
-    led:{mw:500, mh:500, p:3.91, open:false},
+    led:{},
   };
+  // Valores por defecto del LED; se mezclan con lo guardado para que versiones viejas no pierdan campos nuevos.
+  const LED_DEF = { mw:500, mh:500, p:3.91, open:false,
+    prof:'int', kg:8, wmax:190, wavg:85, mount:'hang', hmax:20, smax:12, bkg:9, pts:null, volt:'127', brk:20, bri:100, idle:10, wunit:'panel' };
   try { Object.assign(S, JSON.parse(localStorage.getItem('fl-ratio') || '{}')); } catch (_) {}
+  S.led = Object.assign({}, LED_DEF, S.led || {});
+  S.ninja = !!S.ninja;
   const save = () => { try { localStorage.setItem('fl-ratio', JSON.stringify(S)); } catch (_) {} };
 
   // ---------- Utilidades ----------
@@ -348,16 +508,143 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
   LED_PRESETS.forEach(p => {
     const b = document.createElement('button');
     b.textContent = p.label;
-    b.onclick = () => { S.led.mw = p.mw; S.led.mh = p.mh; S.led.p = p.p; render(); save(); };
+    b.onclick = () => { S.led.mw = p.mw; S.led.mh = p.mh; S.led.p = p.p; applyProfile(); render(); save(); };
     $('ledPresets').appendChild(b);
   });
   [['mw', 'mw'], ['mh', 'mh'], ['pitch', 'p']].forEach(([id, key]) => {
     $(id).addEventListener('input', () => {
       const v = parse($(id).value);
-      if (v > 0) { S.led[key] = v; render({ skip: [id] }); save(); }
+      if (v > 0) { S.led[key] = v; if (key !== 'p') applyProfile(); render({ skip: [id] }); save(); }
     });
     $(id).addEventListener('blur', () => render());
   });
+
+  // ---------- Peso y energía ----------
+  function applyProfile() {
+    const P = PW_PROFILES[S.led.prof]; if (!P) return;
+    const a = (S.led.mw / 1000) * (S.led.mh / 1000);
+    S.led.kg = +(P.kgm2 * a).toFixed(1);
+    S.led.wmax = Math.round(P.wmaxm2 * a);
+    S.led.wavg = Math.round(P.wavgm2 * a);
+    S.led.hmax = Math.max(1, Math.floor(P.hangM / (S.led.mh / 1000)));
+    S.led.smax = Math.max(1, Math.floor(P.stackM / (S.led.mh / 1000)));
+    S.led.bkg = P.bkg;
+  }
+
+  function renderMine() {
+    const box = $('pwPresets');
+    box.innerHTML = '';
+    Object.entries(PW_PROFILES).forEach(([k, P]) => {
+      const b = document.createElement('button');
+      b.textContent = P.label;
+      b.classList.toggle('on', S.led.prof === k);
+      b.onclick = () => { S.led.prof = k; applyProfile(); render(); save(); };
+      box.appendChild(b);
+    });
+    mine.forEach((m, i) => {
+      const w = document.createElement('span'); w.className = 'chip-mine';
+      const b = document.createElement('button');
+      b.textContent = '★ ' + m.name;
+      b.title = `${m.mw}×${m.mh} mm · P${m.p} · ${m.kg} kg · ${m.wmax}/${m.wavg} W`;
+      b.classList.toggle('on', S.led.prof === 'mine:' + m.name);
+      b.onclick = () => {
+        Object.assign(S.led, { mw:m.mw, mh:m.mh, p:m.p, kg:m.kg, wmax:m.wmax, wavg:m.wavg, hmax:m.hmax, smax:m.smax, bkg:m.bkg, prof:'mine:' + m.name });
+        render(); save();
+      };
+      const x = document.createElement('button');
+      x.textContent = '×'; x.setAttribute('aria-label', 'Borrar ' + m.name); x.title = 'Borrar';
+      x.onclick = () => {
+        if (!x.classList.contains('ask')) { x.classList.add('ask'); x.textContent = '¿Borrar?'; setTimeout(() => { x.classList.remove('ask'); x.textContent = '×'; }, 2500); return; }
+        mine.splice(i, 1); saveMine(); if (S.led.prof === 'mine:' + m.name) S.led.prof = null; render(); save();
+      };
+      w.append(b, x); box.appendChild(w);
+    });
+  }
+
+  // campos numéricos de peso/energía: escribir a mano quita el perfil activo
+  // m² de un módulo; los consumos se guardan siempre por panel y se muestran en la unidad elegida
+  const modArea = () => (S.led.mw / 1000) * (S.led.mh / 1000);
+  const wFactor = () => S.led.wunit === 'm2' ? 1 / modArea() : 1;   // por panel → unidad mostrada
+  [['kg','kg'], ['wmax','wmax'], ['wavg','wavg'], ['bkg','bkg']].forEach(([id, key]) => {
+    $(id).addEventListener('input', () => {
+      let v = parse($(id).value);
+      if (v >= 0 && (key === 'wmax' || key === 'wavg')) v = v / wFactor();
+      if (v >= 0) { S.led[key] = v; S.led.prof = null; render({ skip:[id] }); save(); }
+    });
+    $(id).addEventListener('blur', () => render());
+  });
+  $('maxCol').addEventListener('input', () => {
+    const v = Math.floor(parse($('maxCol').value));
+    S.led[S.led.mount === 'hang' ? 'hmax' : 'smax'] = v > 0 ? v : null;
+    S.led.prof = null; render({ skip:['maxCol'] }); save();
+  });
+  $('pts').addEventListener('input', () => {
+    const v = Math.floor(parse($('pts').value));
+    S.led.pts = v > 0 ? v : null; render({ skip:['pts'] }); save();
+  });
+  ['maxCol', 'pts'].forEach(id => $(id).addEventListener('blur', () => render()));
+  $('wunit').addEventListener('click', e => { const u = e.target.closest('button')?.dataset.u; if (u) { S.led.wunit = u; render(); save(); } });
+  $('mount').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.m; if (m) { S.led.mount = m; render(); save(); } });
+  $('volt').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) { S.led.volt = v; render(); save(); } });
+  $('brk').addEventListener('click', e => { const b = e.target.closest('button')?.dataset.b; if (b) { S.led.brk = +b; render(); save(); } });
+
+  // Modo Normal / Ninja (mismo switch que /kva)
+  function applyMode() {
+    document.body.classList.toggle('ninja', S.ninja);
+    [...$('modeSeg').children].forEach(b => b.classList.toggle('on', (b.dataset.m === 'ninja') === S.ninja));
+  }
+  $('modeSeg').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.m; if (!m) return; S.ninja = m === 'ninja'; applyMode(); render(); save(); });
+  applyMode();
+  $('bri').addEventListener('input', () => { S.led.bri = +$('bri').value; render(); save(); });
+  $('idle').addEventListener('input', () => {
+    const v = parse($('idle').value);
+    if (v >= 0 && v <= 50) { S.led.idle = v; render({ skip:['idle'] }); save(); }
+  });
+  $('idle').addEventListener('blur', () => render());
+
+  $('pwSaveBtn').onclick = () => { $('pwSave').hidden = false; $('pwName').value = ''; $('pwName').focus(); };
+  $('pwCancel').onclick = () => { $('pwSave').hidden = true; };
+  $('pwSave').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('pwName').value.trim().slice(0, 40);
+    if (!name) { $('pwName').focus(); return; }
+    const L = S.led;
+    const rec = { name, mw:L.mw, mh:L.mh, p:L.p, kg:L.kg, wmax:L.wmax, wavg:L.wavg, hmax:L.hmax, smax:L.smax, bkg:L.bkg };
+    const i = mine.findIndex(m => m.name.toLowerCase() === name.toLowerCase());
+    if (i >= 0) mine[i] = rec; else mine.push(rec);
+    saveMine(); S.led.prof = 'mine:' + name; $('pwSave').hidden = true; render(); save();
+  });
+
+  const clampN = (v, a, b) => Math.min(b, Math.max(a, +v || 0));
+  function pwCalc(L) {
+    if (!L) return null;
+    const n = L.cols * L.rows, d = S.led;
+    const V = VOLT[d.volt], brk = d.brk;
+    const Pmax = n * d.wmax, Pavg = n * d.wavg;
+    const tri = d.volt === '3f';
+    const Atot = Pmax / (V * FP);
+    const A = tri ? Atot / 3 : Atot;                       // en trifásico: por fase, con los circuitos repartidos parejo
+    const perCirc = d.wmax > 0 ? Math.floor(brk * 0.8 * V * FP / d.wmax) : 0;
+    const circ = perCirc > 0 ? Math.ceil(n / perCirc) : 0;
+    const hang = d.mount === 'hang';
+    const kgPanels = n * d.kg;
+    const nB = hang ? Math.ceil(L.W - 1e-6) : 0;          // ≈1 bumper por metro de ancho
+    const kgB = nB * d.bkg;
+    const kgAcc = hang ? (kgPanels + kgB) * 0.10 : 0;      // cadenas, grilletes, cable: +10 %
+    const kgTot = kgPanels + kgB + kgAcc;
+    const ptsAuto = Math.max(2, Math.ceil(L.W / 2) + 1);
+    const pts = hang ? (d.pts || ptsAuto) : 0;
+    const maxCol = hang ? d.hmax : d.smax;
+    // Brillo (solo Ninja): consumo ≈ base en negro + (ficha − base) × brillo. Corriente y circuitos NO cambian.
+    const bri = S.ninja ? clampN(d.bri, 10, 100) / 100 : 1;
+    const idle = S.ninja ? clampN(d.idle, 0, 50) / 100 : 0;
+    const base = n * d.wmax * idle;
+    const realMax = base + Math.max(0, Pmax - base) * bri;
+    const realAvg = Math.min(realMax, base + Math.max(0, Pavg - base) * bri);
+    return { n, V, brk, tri, Pmax, Pavg, A, perCirc, circ, kgPanels, nB, kgB, kgAcc, kgTot, pts, ptsAuto, hang, maxCol,
+             kva: Pmax / FP / 1000, btu: realAvg * 3.412, bri, idle, realMax, realAvg, kwh: realAvg / 1000,
+             Areal: realMax / (V * FP) / (tri ? 3 : 1), dim: S.ninja && bri < 1 };
+  }
 
   function ledCalc() {
     const { w, h } = dimsM();
@@ -386,7 +673,15 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     const { w, h, d } = dimsM(), u = S.unit, f = UNITS[u];
     let txt = `Pantalla ${nameRatio(ratio())}: ${fmtN(w / f, DEC[u] + 1)} × ${fmtN(h / f, DEC[u] + 1)} ${u} (diagonal ${fmtN(d / f, DEC[u] + 1)} ${u} / ${fmtN(d / 0.0254, 1)} in)`;
     const L = S.led.open && ledCalc();
-    if (L) txt += `\nLED ${S.led.mw}×${S.led.mh} mm P${S.led.p}: ${L.cols}×${L.rows} módulos = ${fmtN(L.W, 2)} × ${fmtN(L.H, 2)} m · ${L.pxW}×${L.pxH} px`;
+    if (L) {
+      txt += `\nLED ${S.led.mw}×${S.led.mh} mm P${S.led.p}: ${L.cols}×${L.rows} módulos = ${fmtN(L.W, 2)} × ${fmtN(L.H, 2)} m · ${L.pxW}×${L.pxH} px`;
+      const E = pwCalc(L);
+      if (E) {
+        txt += `\nEnergía al 100 % (aprox.): ${fmtN(E.Pmax / 1000, 1)} kW máx / ${fmtN(E.Pavg / 1000, 1)} kW prom · ${fmtN(E.A, 1)} A${E.tri ? ' por fase' : ''} a ${E.V} V · ${E.circ} circuitos de ${E.brk} A`;
+        if (E.dim) txt += `\nAl ${S.led.bri} % de brillo: ${fmtN(E.realMax / 1000, 1)} kW máx / ${fmtN(E.realAvg / 1000, 1)} kW prom · ${fmtN(E.Areal, 1)} A${E.tri ? ' por fase' : ''} · ${fmtN(E.kwh, 1)} kWh por hora (dimensionar con los valores al 100 %)`;
+        txt += `\nPeso (aprox.): ${fmtN(E.kgTot, 0)} kg${E.hang ? ` colgada · ${fmtN(E.kgTot / E.pts, 0)} kg por motor (${E.pts} motores)` : ' apilada'}`;
+      }
+    }
     const span = $('copy').querySelector('span');
     try { await navigator.clipboard.writeText(txt); span.textContent = 'Copiado'; }
     catch (_) { span.textContent = 'No se pudo'; }
@@ -452,7 +747,71 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
       $('lNote').textContent = '';
     }
 
+    renderPw(L);
     draw(D, S.led.open ? L : null);
+  }
+
+  function renderPw(L) {
+    const d = S.led, skip = document.activeElement ? [document.activeElement.id] : [];
+    const setv = (id, v) => { if (!skip.includes(id)) $(id).value = v; };
+    renderMine();
+    const wf = wFactor(), wdp = d.wunit === 'm2' ? 0 : 1;
+    setv('kg', fmt(d.kg, 1)); setv('wmax', fmt(d.wmax * wf, wdp)); setv('wavg', fmt(d.wavg * wf, wdp)); setv('bkg', fmt(d.bkg, 1));
+    [...$('wunit').children].forEach(b => b.classList.toggle('on', b.dataset.u === d.wunit));
+    const ul = d.wunit === 'm2' ? 'W/m²' : 'W';
+    $('wmaxLbl').textContent = `Consumo máx (${ul})`; $('wavgLbl').textContent = `Consumo prom (${ul})`;
+    const hang = d.mount === 'hang';
+    setv('maxCol', (hang ? d.hmax : d.smax) || '');
+    $('maxLbl').textContent = hang ? 'Máx. colgados' : 'Máx. apilados';
+    document.querySelectorAll('.hang-only').forEach(x => x.classList.toggle('hide', !hang));
+    [...$('mount').children].forEach(b => b.classList.toggle('on', b.dataset.m === d.mount));
+    [...$('volt').children].forEach(b => b.classList.toggle('on', b.dataset.v === d.volt));
+    [...$('brk').children].forEach(b => b.classList.toggle('on', +b.dataset.b === d.brk));
+    $('pPtLbl').parentElement.classList.toggle('hide', !hang);
+
+    if (!skip.includes('bri')) $('bri').value = d.bri;
+    $('briVal').textContent = `${d.bri} %`;
+    setv('idle', fmt(d.idle, 1));
+    const E = pwCalc(L);
+    const ids = ['pPow','pAmp','pCirc','pKg','pPt','pBtu','pKwh'];
+    if (!E) { ids.forEach(i => $(i).textContent = '—'); $('pwNotes').innerHTML = ''; $('briWarn').hidden = true; setv('pts', ''); return; }
+    setv('pts', d.pts || '');
+    $('pts').placeholder = 'auto · ' + E.ptsAuto;
+
+    const at = E.dim ? ` · al ${d.bri} %` : '';
+    $('pPow').textContent = `${fmtN((E.dim ? E.realMax : E.Pmax) / 1000, 1)} kW`;
+    $('pPowSub').textContent = E.dim
+      ? `máx al ${d.bri} % · ${fmtN(E.realAvg / 1000, 1)} kW promedio`
+      : `máx · ${fmtN(E.Pavg / 1000, 1)} kW promedio · ${fmtN(E.kva, 1)} kVA`;
+    $('pAmpLbl').textContent = E.tri ? 'Corriente máx por fase' : 'Corriente máx';
+    $('pAmp').textContent = `${fmtN(E.dim ? E.Areal : E.A, 1)} A`;
+    $('pAmpSub').textContent = (E.tri ? `en 127 V, repartida en 3 fases` : `a ${E.V} V`) + at;
+    $('pCircLbl').textContent = `Circuitos de ${E.brk} A` + (E.dim ? ' · al 100 %' : '');
+    $('briWarn').hidden = !E.dim;
+    if (E.dim) $('briWarnTxt').innerHTML = `Cálculos al <b>${d.bri} % de brillo</b>. Con la pantalla al 100 % consume <b>${fmtN(E.Pmax / 1000, 1)} kW</b>, jala <b>${fmtN(E.A, 1)} A${E.tri ? ' por fase' : ` a ${E.V} V`}</b> y pide <b>${fmtN(E.kva, 1)} kVA</b>. Dimensiona breakers, cables y planta con los valores al 100 %: el brillo se puede subir o puede salir un video en blanco.`;
+    $('pCirc').textContent = E.circ ? String(E.circ) : '—';
+    $('pCircSub').textContent = E.perCirc ? `hasta ${E.perCirc} paneles por circuito (a ${E.V} V)` : '';
+    $('pKg').textContent = `${fmtN(E.kgTot, 0)} kg`;
+    $('pKgSub').textContent = E.hang
+      ? `paneles ${fmtN(E.kgPanels, 0)} + ${E.nB} bumpers ${fmtN(E.kgB, 0)} + accesorios ${fmtN(E.kgAcc, 0)}`
+      : `${E.n} paneles, sobre el piso`;
+    if (E.hang) {
+      $('pPt').textContent = `${fmtN(E.kgTot / E.pts, 0)} kg`;
+      $('pPtSub').textContent = `${E.pts} motores, reparto parejo`;
+    }
+    $('pBtu').textContent = `${fmtN(E.btu / 1000, 1)} k BTU/h`;
+    $('pBtuSub').textContent = S.ninja ? `al ${d.bri} % de brillo, para el aire acondicionado` : 'Para el aire acondicionado';
+    if (S.ninja) {
+      $('pKwh').textContent = `${fmtN(E.kwh, 1)} kWh`;
+      $('pKwhSub').textContent = `por hora · ${fmtN(E.kwh * 10, 0)} kWh en 10 h`;
+    }
+
+    const N = [];
+    if (E.maxCol && L.rows > E.maxCol) N.push(['bad', `Llevas ${L.rows} paneles por columna y el máximo ${E.hang ? 'colgado' : 'apilado'} es ${E.maxCol}. Revisa la ficha del fabricante o cambia el montaje.`]);
+    if (d.wmax > 0 && !E.perCirc) N.push(['bad', `Un solo panel pasa del 80 % de un circuito de ${E.brk} A a ${E.V} V. Revisa el consumo o usa un circuito mayor.`]);
+    if (d.volt === '127' && E.A > 50) N.push(['warn', `Son ${fmtN(E.A, 0)} A en 127 V: para este tamaño conviene trifásico.`]);
+    if (E.hang) N.push(['', `Revisa en la ficha cuántos paneles se pueden encadenar con powerCON y la carga máxima de cada bumper y motor.`]);
+    $('pwNotes').innerHTML = N.map(([c, t]) => `<p class="led-note ${c}">${t}</p>`).join('');
   }
 
   // ---------- Dibujo ----------
@@ -548,6 +907,103 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     // piso
     el('line', { x1: 8, y1: floor + .5, x2: VW - 8, y2: floor + .5, stroke: '#2e323a', 'stroke-width': 1 });
   }
+
+  // ---------- Reporte para imprimir / PDF ----------
+  const escH = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('ev').value = S.ev || '';
+  $('ev').addEventListener('input', () => { S.ev = $('ev').value; save(); });
+
+  // Dibujo a escala en blanco y negro para papel
+  function sheetSvg(D, L) {
+    const W = L ? L.W : D.w, H = L ? L.H : D.h;
+    if (!(W > 0 && H > 0)) return '';
+    const VW = 680, VH = 205, PH = 1.75, PW = 0.55;
+    const gap = Math.max(W * 0.06, 0.4);
+    const sceneW = W + gap + PW, sceneH = Math.max(H, PH);
+    const pl = 64, pr = 20, pt = 34, pb = 14;
+    const sc = Math.min((VW - pl - pr) / sceneW, (VH - pt - pb) / sceneH);
+    const ox = pl + ((VW - pl - pr) - sceneW * sc) / 2, floor = pt + ((VH - pt - pb) + sceneH * sc) / 2;
+    const sx = ox, sw = W * sc, sh = H * sc, sy = floor - sh;
+    const u = S.unit, f = UNITS[u], dp = DEC[u] + 1;
+    const T = (x, y, t, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="15" font-weight="600" fill="#111" ${extra}>${t}</text>`;
+    let g = '';
+    if (L && L.cols * L.rows <= 2500) {
+      for (let c = 1; c < L.cols; c++) { const x = sx + sw * c / L.cols; g += `<line x1="${x}" y1="${sy}" x2="${x}" y2="${sy + sh}" stroke="#bbb" stroke-width=".7"/>`; }
+      for (let r = 1; r < L.rows; r++) { const y = sy + sh * r / L.rows; g += `<line x1="${sx}" y1="${y}" x2="${sx + sw}" y2="${y}" stroke="#bbb" stroke-width=".7"/>`; }
+    }
+    const ty = sy - 16, lx = sx - 16;
+    const px = sx + sw + gap * sc, pw = PW * sc, ph = PH * sc, py = floor - ph, hr = ph * 0.065;
+    return `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#f4f4f4" stroke="#111" stroke-width="1.6"/>${g}
+      <line x1="${sx}" y1="${ty}" x2="${sx + sw}" y2="${ty}" stroke="#555"/><line x1="${sx}" y1="${ty - 5}" x2="${sx}" y2="${ty + 5}" stroke="#555"/><line x1="${sx + sw}" y1="${ty - 5}" x2="${sx + sw}" y2="${ty + 5}" stroke="#555"/>
+      ${T(sx + sw / 2, ty - 6, fmtN(W / f, dp) + ' ' + u)}
+      <line x1="${lx}" y1="${sy}" x2="${lx}" y2="${sy + sh}" stroke="#555"/><line x1="${lx - 5}" y1="${sy}" x2="${lx + 5}" y2="${sy}" stroke="#555"/><line x1="${lx - 5}" y1="${sy + sh}" x2="${lx + 5}" y2="${sy + sh}" stroke="#555"/>
+      ${T(lx - 8, sy + sh / 2, fmtN(H / f, dp) + ' ' + u, `transform="rotate(-90 ${lx - 8} ${sy + sh / 2})"`)}
+      ${L && sw > 70 && sh > 34 ? T(sx + sw / 2, sy + sh / 2 + 6, `${L.cols} × ${L.rows}`, 'fill="#777" font-size="22"') : ''}
+      <g fill="#999"><circle cx="${px + pw / 2}" cy="${py + hr}" r="${hr}"/><rect x="${px + pw * .18}" y="${py + hr * 2.25}" width="${pw * .64}" height="${ph * .42}" rx="${Math.min(pw * .2, 10)}"/><rect x="${px + pw * .24}" y="${py + hr * 2.25 + ph * .38}" width="${pw * .23}" height="${ph * .62 - hr * 2.25}" rx="${pw * .08}"/><rect x="${px + pw * .53}" y="${py + hr * 2.25 + ph * .38}" width="${pw * .23}" height="${ph * .62 - hr * 2.25}" rx="${pw * .08}"/></g>
+      ${ph > 40 ? `<text x="${px + pw / 2}" y="${py - 5}" text-anchor="middle" font-family="Barlow, sans-serif" font-size="10" fill="#777">1.75 m</text>` : ''}
+      <line x1="8" y1="${floor}" x2="${VW - 8}" y2="${floor}" stroke="#ccc"/>
+    </svg>`;
+  }
+
+  function buildSheet() {
+    const D = dimsM(), u = S.unit, f = UNITS[u], dp = DEC[u] + 1, r = ratio();
+    const L = S.led.open ? ledCalc() : null;
+    const E = L ? pwCalc(L) : null;
+    const d = new Date().toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' });
+    const row = (k, v) => `<tr><td>${k}</td><td class="r">${v}</td></tr>`;
+    const area = D.w * D.h;
+    let h = `
+      <h1>${escH(S.ev || (L ? 'Pantalla LED' : 'Pantalla'))}</h1>
+      <p class="sub">${d} · Relación ${nameRatio(r)} · faderlab.mx/ratio</p>
+      <div class="box"><small>${L ? 'Medida pedida' : 'Medida'}</small><b>${fmtN(D.w / f, dp)} × ${fmtN(D.h / f, dp)} ${u}</b><small>ancho × alto</small></div>
+      <div class="box"><small>Diagonal</small><b>${fmtN(D.d / f, dp)} ${u}</b><small>${fmtN(D.d / 0.0254, 1)} in</small></div>`;
+    if (L) h += `<div class="box"><small>Medida real LED</small><b>${fmtN(L.W / f, dp)} × ${fmtN(L.H / f, dp)} ${u}</b><small>${L.cols} × ${L.rows} = ${L.n || L.cols * L.rows} módulos</small></div>`;
+    h += `<div class="draw">${sheetSvg(D, L)}</div>`;
+    h += `<div class="cols"><div class="blk"><h2>Pantalla</h2><table>
+      ${row('Relación de aspecto', `${nameRatio(r)} (${r >= 1 ? fmt(r, 3) + ':1' : '1:' + fmt(1 / r, 3)})`)}
+      ${row('Ancho × alto', `${fmtN(D.w / f, dp)} × ${fmtN(D.h / f, dp)} ${u}`)}
+      ${row('Diagonal', `${fmtN(D.d / f, dp)} ${u} · ${fmtN(D.d / 0.0254, 1)} in`)}
+      ${row('Área', u === 'ft' || u === 'in' ? fmtN(area / 0.092903, 1) + ' ft²' : fmtN(area, 2) + ' m²')}
+    </table></div>`;
+    if (L) {
+      const dev = (L.r - r) / r * 100;
+      h += `<div class="blk"><h2>Módulos LED</h2><table>
+        ${row('Módulo', `${fmt(S.led.mw, 1)} × ${fmt(S.led.mh, 1)} mm · pitch ${fmt(S.led.p, 3)} mm`)}
+        ${row('Módulos', `${L.cols} columnas × ${L.rows} filas = ${L.cols * L.rows}`)}
+        ${row('Medida real', `${fmtN(L.W / f, dp)} × ${fmtN(L.H / f, dp)} ${u}`)}
+        ${row('Resolución', `${L.pxW} × ${L.pxH} px`)}
+        ${row('Relación real', `${L.r >= 1 ? fmt(L.r, 3) + ':1' : '1:' + fmt(1 / L.r, 3)}${Math.abs(dev) < 1 ? ' (cuadra)' : ` (${dev > 0 ? '+' : ''}${fmt(dev, 1)} % vs ${nameRatio(r)})`}`)}
+      </table></div>`;
+    }
+    h += `</div>`;
+    if (E) {
+      const prof = S.led.prof ? (PW_PROFILES[S.led.prof]?.label || S.led.prof.replace(/^mine:/, '')) : 'Datos capturados a mano';
+      h += `<div class="cols"><div class="blk"><h2>Energía</h2><table>
+        ${row('Panel', `${escH(prof)} · ${fmt(S.led.wmax, 0)}/${fmt(S.led.wavg, 0)} W por panel`)}
+        ${E.dim ? row(`Brillo`, `${S.led.bri} % · base en negro ${fmt(S.led.idle, 1)} %`) : ''}
+        ${row('Potencia' + (E.dim ? ` al ${S.led.bri} %` : ''), E.dim ? `${fmtN(E.realMax / 1000, 1)} kW máx · ${fmtN(E.realAvg / 1000, 1)} prom` : `${fmtN(E.Pmax / 1000, 1)} kW máx · ${fmtN(E.Pavg / 1000, 1)} prom · ${fmtN(E.kva, 1)} kVA`)}
+        ${row((E.tri ? 'Corriente máx por fase' : 'Corriente máx') + (E.dim ? ` al ${S.led.bri} %` : ''), `${fmtN(E.dim ? E.Areal : E.A, 1)} A ${E.tri ? '(127 V, trifásico)' : `a ${E.V} V`}`)}
+        ${E.dim ? row('<b>Al 100 % de brillo</b>', `<b>${fmtN(E.Pmax / 1000, 1)} kW · ${fmtN(E.A, 1)} A · ${fmtN(E.kva, 1)} kVA</b>`) : ''}
+        ${row(`Circuitos de ${E.brk} A` + (E.dim ? ' (al 100 %)' : ''), E.circ ? `${E.circ} · hasta ${E.perCirc} paneles por circuito` : '—')}
+        ${S.ninja ? row('Energía', `${fmtN(E.kwh, 1)} kWh por hora`) : ''}
+        ${row('Calor promedio', `${Math.round(E.btu).toLocaleString('es-MX')} BTU/h`)}
+      </table></div>
+      <div class="blk"><h2>Peso · ${E.hang ? 'colgada' : 'apilada'}</h2><table>
+        ${row('Paneles', `${E.n} × ${fmt(S.led.kg, 1)} kg = ${fmtN(E.kgPanels, 0)} kg`)}
+        ${E.hang ? row('Bumpers', `${E.nB} × ${fmt(S.led.bkg, 1)} kg = ${fmtN(E.kgB, 0)} kg`) + row('Accesorios (+10 %)', `${fmtN(E.kgAcc, 0)} kg`) : ''}
+        ${row('Peso total', `<b>${fmtN(E.kgTot, 0)} kg</b>`)}
+        ${E.hang ? row('Por motor', `${fmtN(E.kgTot / E.pts, 0)} kg · ${E.pts} motores, reparto parejo`) : ''}
+        ${E.maxCol ? row(`Máx. ${E.hang ? 'colgados' : 'apilados'} por columna`, `${E.maxCol} (usas ${L.rows})`) : ''}
+      </table></div></div>`;
+      const notes = (E.dim ? `<li class="bad">${$('briWarnTxt').innerHTML}</li>` : '') + [...document.querySelectorAll('#pwNotes .led-note')].map(n => `<li class="${n.classList.contains('bad') ? 'bad' : ''}">${n.innerHTML}</li>`).join('');
+      if (notes) h += `<ul class="blk">${notes}</ul>`;
+    }
+    h += `<p class="foot">Valores aproximados para planear${E ? ': factor de potencia 0.95, circuitos al 80 % de su capacidad' : ''}. Confirma con la ficha técnica del fabricante${E ? ', el rigger y el electricista responsable' : ''}. Hecho con faderlab.mx/ratio.</p>`;
+    $('sheet').innerHTML = h;
+  }
+  $('print').onclick = () => { render(); buildSheet(); window.print(); };
+  window.addEventListener('beforeprint', buildSheet);
 
   new ResizeObserver(() => draw(dimsM(), S.led.open ? ledCalc() : null)).observe($('stage'));
   render();
