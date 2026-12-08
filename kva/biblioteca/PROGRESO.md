@@ -12,6 +12,7 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | 4 · Video y otros | ✅ Hecho | 2026-11-22 | 177 |
 | Mantenimiento 1 | ✅ Hecho | 2026-11-24 | 40 |
 | Mantenimiento 2 | ✅ Hecho | 2026-12-01 | 40 |
+| Mantenimiento 3 | ✅ Hecho | 2026-12-08 | 40 |
 | Mantenimiento semanal | ⏳ Siguiente | — | — |
 
 ## Marcas hechas (bloque 1)
@@ -149,6 +150,27 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - Fuera, sólo máximo: L1 Pro32 (5 A de placa, más que su amplificador), F1 Model 812 y F1 Subwoofer ("200 W max" con amplificador de 1000 W), L1 Model II / Model 1S (500 W de placa), L1 Compact (200 W max).
 - Sin dato: S1 Pro original (manual sin leer), ToneMatch T4S (se alimenta de la L1) y T8S (fuente externa sin dato), PS604A (ficha en Full Compass sin leer). ShowMatch es pasivo.
 
+## Mantenimiento 3 (2026-12-08)
+
+| Grupo | Marca | Modelos |
+|---|---|---|
+| Mezcladoras y consolas | Yamaha 9 (MG10XU, MG12XU, MG16XU, MG20XU, TF-Rack, DM7 Compact, superficies CS-R5 y CS-R3 de Rivage, DSP-RX/RX-EX) · Allen & Heath 1 (CQ-12T) · Soundcraft 2 (Ui12, Signature 16) · Mackie 2 (ProFX12v3, ProFX16v3) | 14 |
+| Bocinas activas | Mackie DRM12A (175 W nominal → w8; w3 estimado) | 1 |
+| Inalámbricos e IEM | Shure 4 (GLXD4+, GLXD4R+, SLX4, ULXS4/ULXP4) · Sennheiser 4 (EM 100 G3, EM 300-500 G3, SR 300 IEM G3, Spectera Base Station) | 8 |
+| Iluminación | Chauvet DJ 3 · Martin 3 (MAC Aura PXL, RUSH MH 7 Hybrid, RUSH MH 6 Wash) · Clay Paky 2 (Mini-B, Sharpy X Frame) · Robe 2 (LEDBeam 100, T2 Profile) · Elation 1 (Proteus Excalibur) | 11 |
+| Consolas de iluminación | Avolites 2 (Tiger Touch II, Arena) · ChamSys 2 (MQ250M, MQ500M+) | 4 |
+| Video | Blackmagic 2 (ATEM SDI, Streaming Encoder HD) | 2 |
+| **Total** | | **40** (16 con `copia:1`) |
+
+### Verificados con fuente pero NO agregados (tope de 40 por corrida; entran en la siguiente)
+- Luz: Chauvet DJ GigBAR 2 (68 W, copia Farnell); ADJ Mega HEX Par (30 W, adj.com); Martin RUSH MH 6 Wash CT (150 W típico) y RUSH Batten 1 Hex (148 W máx., Full Compass); Clay Paky Sharpy Plus Aqua (560 VA, claypaky.it); Robe iSpiider (660 W, FP 0.98) y Robin 800X LEDWash (430 W, FP 0.98), ambos robe.cz/res/downloads/user_manuals; Ayrton Mamba (800 W, ayrton.eu).
+- Audio/RF: Shure PGXD4 (150 mA a 12–18 V, Full Compass), SBC220 (15 V 4 A máx., shure.de), SBC450 (15 V 4 A, Markertek); Sennheiser EM 500 G3 aparte, EM-XSW 1/2 (12 V 300 mA, docs.cloud.sennheiser.com), EM 100 G2 (~200 mA a 12 V, manualsdir), ASA 214 (245 mA propio / 2 A con receptores, Adorama).
+- Control/video: Avolites Quartz (80 W); MA VPU light (200 VA), VPU basic (300 VA), grandMA3 replay unit (200 VA), onPC fader wing MA2 (40 VA), todos help.malighting.com; Blackmagic Streaming Encoder 4K (25 W), ATEM 4 M/E Constellation HD (147 W «estimated»), ATEM 1 M/E Advanced Panel 10 (45 W), ATEM Mini Pro ISO (36 W), TV Studio Pro 4K (70 W, copia leni.fr), Web Presenter HD (21 W, sólo B&H); Roland XS-62S (31 W, proav.roland.com); NovaStar VX600 Pro (43 W nominal, copia captech.se); Analog Way Picturall Quad original (200 W máx., analogway.com).
+
+### Dudosos (no entran)
+- Shure UR4D: «0.8 A max.» sin voltaje, parece de fusible. Elation Proteus Rayzor Blade L: 1400 W oficiales con 12 LED de 60 W. Chauvet DJ Freedom Flex H9 IP: 377 W del manual del kit X6, no cuadra con un equipo de batería. Roland VR-50HD MK II (67 W con eliminador, ya descartado). Martin MAC Viper Profile: 1225 W, pero la tabla de 4Wall sale revuelta.
+- Sin dato: Martin MAC Viper Wash y Viper AirFX (falta el manual de seguridad), Robin 800 LEDWash original, ATEM Mini básico, ChamSys MQ80, Avolites Titan Mobile (USB), Shure UA844+SWB, A&H ZEDi-10FX (sin buscar).
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
@@ -216,3 +238,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-12-02 · A pedido de Carlos: Elation Protron 3K Color y Protron Eclypse. Biblioteca: 736. sw.js → v12.
 - 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v14 (main ya iba en v12 por la suma vectorial de fases).
 - 2026-12-03 · A pedido de Carlos: 12 modelos Bose Professional. Biblioteca: 779. sw.js → v15.
+- 2026-12-08 · Mantenimiento 3: 40 modelos (14 mezcladoras/consolas, 1 bocina, 8 RF/IEM, 11 luminarias, 4 consolas de iluminación, 2 de video). Biblioteca: 819. sw.js → v16.
