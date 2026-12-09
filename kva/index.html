@@ -216,6 +216,10 @@ label.mini{display:block}
 
 .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .actions button{flex:1}
+.file-actions{margin-top:8px}
+.file-actions button{font-size:14px;min-height:38px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);max-width:min(92vw,520px);background:var(--chrome-2);border:1px solid var(--tally);color:var(--text);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;word-break:break-all}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Tengo una planta */
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:10px}
@@ -247,26 +251,56 @@ details[open] summary .chev{transform:rotate(180deg)}
 [hidden]{display:none !important}
 footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
 
-/* Hoja para imprimir */
+/* Hoja para imprimir: documento formal, blanco y negro con acento ámbar */
 #sheet{display:none}
 @media print{
-  @page{margin:14mm}
-  body{background:#fff;color:#111}
-  .wrap{display:none}
-  #sheet{display:block;font-family:var(--f-ui);font-size:11pt;color:#111}
-  #sheet h1{font-family:var(--f-digits);font-size:22pt;margin:0 0 2px}
-  #sheet .sub{color:#555;margin:0 0 14px;font-size:10pt}
-  #sheet table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-  #sheet th,#sheet td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;font-size:10pt}
-  #sheet th{font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#555}
-  #sheet td.r,#sheet th.r{text-align:right}
-  #sheet tr.cat td{background:#f2f2f2;font-weight:600}
-  #sheet .box{border:2px solid #111;border-radius:8px;padding:10px 14px;display:inline-block;margin:0 12px 10px 0;vertical-align:top}
-  #sheet .box b{font-family:var(--f-digits);font-size:24pt;display:block;line-height:1}
-  #sheet .box small{font-size:8.5pt;text-transform:uppercase;letter-spacing:.1em;color:#555}
-  #sheet ul{padding-left:18px;margin:4px 0}
-  #sheet li{margin-bottom:3px;font-size:10pt}
-  #sheet .foot{margin-top:16px;color:#777;font-size:8.5pt}
+  @page{
+    size:letter; margin:12mm 13mm 15mm;
+    @top-left{content:""}
+    @top-center{content:""}
+    @top-right{content:""}
+    @bottom-left{content:"faderlab.mx/kva · Cálculo de planta de luz"; font:8pt "Barlow",sans-serif; color:#777}
+    @bottom-right{content:"Página " counter(page) " de " counter(pages); font:8pt "Barlow",sans-serif; color:#777}
+  }
+  /* La página usa tema oscuro: sin esto, Chrome en Mac imprime la barra de desplazamiento como una franja negra */
+  :root{color-scheme:light}
+  html,body{background:#fff !important;color:#111;height:auto !important;min-height:0 !important;overflow:visible !important}
+  html{scrollbar-width:none}
+  ::-webkit-scrollbar{display:none;width:0;height:0}
+  .wrap,.modal,.toast{display:none !important}
+  #sheet{display:block;font-family:var(--f-ui);font-size:9.5pt;color:#111;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sheet .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5pt solid #111;padding-bottom:5pt;margin-bottom:12pt}
+  #sheet .logo{font-family:var(--f-digits);font-weight:700;font-size:17pt;letter-spacing:.01em;line-height:1}
+  #sheet .logo span{color:#c98a00}
+  #sheet .doc{font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#555;margin-top:3pt}
+  #sheet .meta{text-align:right;font-size:8pt;color:#444;line-height:1.45}
+  #sheet .meta b{color:#111}
+  #sheet h1{font-family:var(--f-digits);font-size:23pt;font-weight:600;margin:0;line-height:1.05}
+  #sheet .sub{color:#555;margin:3pt 0 10pt;font-size:9pt}
+  #sheet .sum{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border:1pt solid #111;border-radius:3pt;margin:0 0 4pt;break-inside:avoid}
+  #sheet .sum > div{padding:7pt 9pt;border-left:.75pt solid #bbb}
+  #sheet .sum > div:first-child{border-left:0;background:#fff4dc;border-right:.75pt solid #111}
+  #sheet .sum small{display:block;font-size:7pt;letter-spacing:.13em;text-transform:uppercase;color:#555}
+  #sheet .sum b{display:block;font-family:var(--f-digits);font-size:20pt;font-weight:700;line-height:1.1;margin:2pt 0 1pt;white-space:nowrap}
+  #sheet .sum > div:first-child b{font-size:24pt}
+  #sheet .sum em{font-style:normal;font-size:7.5pt;color:#555}
+  #sheet h2{font-family:var(--f-digits);font-size:10pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:14pt 0 4pt;padding-bottom:2pt;border-bottom:1pt solid #111;break-after:avoid}
+  #sheet table{width:100%;border-collapse:collapse}
+  #sheet thead{display:table-header-group}
+  #sheet tr{break-inside:avoid}
+  #sheet th{font-size:7pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#555;text-align:left;padding:3pt 5pt;border-bottom:.75pt solid #111}
+  #sheet td{padding:3pt 5pt;border-bottom:.5pt solid #d4d4d4;font-variant-numeric:tabular-nums;vertical-align:top}
+  #sheet .r{text-align:right}
+  #sheet tr.cat td{font-weight:700;background:#f2f2f2;border-top:.75pt solid #999;border-bottom:.5pt solid #999}
+  #sheet tr.tot td{font-weight:700;border-top:1.5pt solid #111;border-bottom:0;padding-top:4pt}
+  #sheet table.kv td{border-bottom:.5pt solid #e2e2e2}
+  #sheet table.kv td.k{color:#555;width:21%}
+  #sheet table.kv td.v{font-weight:600;width:29%}
+  #sheet ul{padding-left:14pt;margin:4pt 0 0}
+  #sheet li{margin-bottom:3pt}
+  #sheet .sign{display:grid;grid-template-columns:1fr 1fr;gap:34pt;margin-top:34pt;break-inside:avoid}
+  #sheet .sign div{border-top:.75pt solid #111;padding-top:3pt;font-size:8pt;color:#444}
+  #sheet .disc{font-size:7.5pt;color:#777;margin-top:12pt;break-inside:avoid}
 }
 </style>
 </head>
@@ -339,6 +373,12 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
         <button id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button>
         <button id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimir / PDF</button>
         <button id="reset" title="Borrar todos los equipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Nuevo</button>
+      </div>
+      <div class="actions file-actions">
+        <button id="saveFile" title="Descarga un archivo con todo el cálculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Guardar archivo</button>
+        <button id="openFile" title="Abre un cálculo guardado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Abrir archivo</button>
+        <button id="shareLink" title="Link con todo el cálculo adentro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Compartir link</button>
+        <input type="file" id="fileIn" accept=".json,.kva,application/json" hidden>
       </div>
     </section>
   </div>
@@ -430,6 +470,7 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
 </div>
 
 <div id="sheet"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="biblioteca.js"></script>
 <script>
@@ -988,35 +1029,158 @@ footer{margin-top:22px;font-size:12px;color:#5d636d;text-align:center}
     catch (_) { span.textContent = 'No se pudo'; }
     setTimeout(() => span.textContent = 'Copiar', 1400);
   };
+  const nq = q => (q || 0).toLocaleString('es-MX', { maximumFractionDigits:2 });
   function buildSheet() {
     const r = compute();
     const A = r.size ? genAmps(r.size, r) : null;
+    const now = new Date(), z = n => String(n).padStart(2, '0');
+    const folio = `KVA-${now.getFullYear()}${z(now.getMonth() + 1)}${z(now.getDate())}-${z(now.getHours())}${z(now.getMinutes())}`;
+    const fecha = now.toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' });
+    const city = CITIES.find(c => c[1] === S.alt);
+    const bindTxt = { kw:'manda la potencia real (kW)', va:'manda la potencia aparente (kVA)', ph:'manda la fase más cargada' }[r.bind] || '';
     const rows = CATS.map(c => {
       const list = S.items.filter(i => i.cat === c.id && i.q > 0 && effW(i) > 0);
       if (!list.length) return '';
       return `<tr class="cat"><td colspan="5">${c.name}</td><td class="r">${nf(r.cats[c.id].P)} W</td></tr>` +
-        list.map(i => `<tr><td>${esc(i.n || 'Equipo')}</td><td class="r">${nf(i.q, i.q % 1 ? 1 : 0)}</td><td class="r">${nf(effW(i))} W</td><td class="r">${nf(i.pf, 2)}</td><td class="r">${vLabel(i.v || '1', r.sys)}</td><td class="r">${nf(i.q * effW(i))} W</td></tr>`).join('');
+        list.map(i => `<tr><td>${esc(i.n || 'Equipo')}</td><td class="r">${nq(i.q)}</td><td class="r">${nf(effW(i))} W</td><td class="r">${nf(i.pf, 2)}</td><td class="r">${vLabel(i.v || '1', r.sys)}</td><td class="r">${nf(i.q * effW(i))} W</td></tr>`).join('');
     }).join('');
-    const d = new Date().toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' });
+    const kv = [
+      ['Tipo de evento', SHOWS[S.show].n, 'Sistema eléctrico', r.sys.label],
+      ['Lugar', `${city ? city[0] + ' · ' : ''}${nf(S.alt)} m de altitud`, 'Rendimiento de la planta', `${nf(r.der * 100)}%${r.E.temp > 30 ? ` (con ${nf(r.E.temp)} °C)` : ''}`],
+      ['Carga máxima de trabajo', `${nf(r.E.limit)}% de la planta`, 'Factor de potencia promedio', r.n ? nf(r.pfAvg, 2) : '—'],
+      ['Simultaneidad', CATS.map(c => `${c.name} ${nf(r.E.df[c.id])}%`).join(' · '), 'kVA mínimos requeridos', r.n ? `${nf(r.req, 1)} kVA${bindTxt ? ` (${bindTxt})` : ''}` : '—'],
+    ].map(([a, b, c, d]) => `<tr><td class="k">${a}</td><td class="v">${esc(b)}</td><td class="k">${c}</td><td class="v">${esc(d)}</td></tr>`).join('');
+    const phRows = r.n ? r.phases.map((p, k) => {
+      const a = p.VA / r.sys.vln;
+      return `<tr><td>${r.sys.ph === 1 ? 'F' : 'L' + (k + 1)}</td><td class="r">${nfa(a)} A</td><td class="r">${A ? nfa(A.safe) + ' A' : '—'}</td><td class="r">${A ? nf(a / A.safe * 100) + '%' : '—'}</td></tr>`;
+    }).join('') : '';
     $('sheet').innerHTML = `
-      <h1>${esc(S.ev || 'Cálculo de planta de luz')}</h1>
-      <p class="sub">${d} · ${esc(SHOWS[S.show].n)} · ${esc(r.sys.label)} · ${nf(S.alt)} m de altitud · faderlab.mx/kva</p>
-      <div class="box"><small>Planta sugerida</small><b>${r.size ? r.size + ' kVA' : (r.n ? '+1,000 kVA' : '—')}</b><small>prime / continua</small></div>
-      <div class="box"><small>Límite seguro por fase</small><b>${A ? nfa(A.safe) + ' A' : '—'}</b><small>a ${nf(r.E.limit)}% · rinde ${nf(r.der * 100)}%</small></div>
-      <div class="box"><small>Demanda real</small><b>${nf(r.P / 1000, 1)} kW</b><small>${nf(r.VA / 1000, 1)} kVA · instalado ${nf(r.inst / 1000, 1)} kW</small></div>
-      <table><thead><tr><th>Equipo</th><th class="r">Cant.</th><th class="r">W c/u</th><th class="r">FP</th><th class="r">Voltaje</th><th class="r">Total</th></tr></thead><tbody>${rows || '<tr><td colspan="6">Sin equipos</td></tr>'}</tbody></table>
-      ${r.n ? `<p><b>Carga por fase:</b> ${r.phases.map((p, k) => `${r.sys.ph === 1 ? 'F' : 'L' + (k + 1)} ${nfa(p.VA / r.sys.vln)} A`).join(' · ')}</p>` : ''}
+      <div class="top">
+        <div><div class="logo">Fader<span>Lab</span></div><div class="doc">Cálculo de planta de luz</div></div>
+        <div class="meta">Folio <b>${folio}</b><br>${fecha}</div>
+      </div>
+      <h1>${esc(S.ev || 'Evento sin nombre')}</h1>
+      <p class="sub">${esc(SHOWS[S.show].n)} · ${esc(r.sys.label)} · ${city ? esc(city[0]) + ', ' : ''}${nf(S.alt)} m</p>
+      <div class="sum">
+        <div><small>Planta sugerida</small><b>${r.size ? r.size + ' kVA' : (r.n ? '+1,000 kVA' : '—')}</b><em>Potencia prime / continua</em></div>
+        <div><small>Límite seguro por fase</small><b>${A ? nfa(A.safe) + ' A' : '—'}</b><em>Al ${nf(r.E.limit)}% · rinde ${nf(r.der * 100)}%</em></div>
+        <div><small>Demanda real</small><b>${nf(r.P / 1000, 1)} kW</b><em>${nf(r.VA / 1000, 1)} kVA</em></div>
+        <div><small>Potencia instalada</small><b>${nf(r.inst / 1000, 1)} kW</b><em>${S.items.length} renglones de equipo</em></div>
+      </div>
+      <h2>Condiciones del cálculo</h2>
+      <table class="kv"><tbody>${kv}</tbody></table>
+      <h2>Equipos</h2>
+      <table><thead><tr><th>Equipo</th><th class="r">Cant.</th><th class="r">W c/u</th><th class="r">FP</th><th class="r">Voltaje</th><th class="r">Total</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="6">Sin equipos</td></tr>'}${r.n ? `<tr class="tot"><td colspan="5">Total instalado</td><td class="r">${nf(r.inst)} W</td></tr>` : ''}</tbody></table>
+      ${r.n ? `<h2>Distribución por fase</h2>
+      <table><thead><tr><th>Fase</th><th class="r">Carga estimada</th><th class="r">Límite seguro${r.size ? ` (planta de ${r.size} kVA)` : ''}</th><th class="r">Uso</th></tr></thead><tbody>${phRows}</tbody></table>` : ''}
+      <h2>Observaciones</h2>
       <ul>${notesFor(r, A ? { ...A, kvaDer: r.size * r.der } : null).map(([, t]) => `<li>${t}</li>`).join('')}</ul>
-      <p class="foot">Audio calculado para «${esc(SHOWS[S.show].n)}». Simultaneidad: ${CATS.map(c => `${c.name} ${nf(r.E.df[c.id])}%`).join(' · ')}. Guía de planeación; confirma con el electricista responsable y las fichas técnicas reales.</p>`;
+      <div class="sign"><div>Elaboró</div><div>Revisó · Electricista responsable</div></div>
+      <p class="disc">Guía de planeación generada con faderlab.mx/kva. Los consumos provienen de fichas técnicas de los fabricantes o de valores típicos; confirme con la placa de cada equipo, la curva de la planta a la altitud del lugar y el electricista responsable antes del evento.</p>`;
   }
   $('print').onclick = () => { buildSheet(); window.print(); };
   window.addEventListener('beforeprint', buildSheet);
+
+  // ───────── Guardar / abrir archivo y compartir link ─────────
+  let toastT;
+  function toast(msg, ms = 2600) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+  }
+  const KEYS = ['ev', 'show', 'ninja', 'items', 'alt', 'sys', 'temp', 'limit', 'df', 'gen'];
+  function snapshot() {
+    const o = {};
+    for (const k of KEYS) o[k] = S[k];
+    o.items = S.items.map(({ id, ...rest }) => rest);
+    return o;
+  }
+  function loadSnapshot(o) {
+    if (!o || !Array.isArray(o.items)) throw new Error('formato');
+    for (const k of KEYS) if (k in o && k !== 'items' && k !== 'df') S[k] = o[k];
+    S.df = { ...DF_DEF, ...(o.df || {}) };
+    if (!SHOWS[S.show]) S.show = 'concierto';
+    if (!SYSTEMS[S.sys]) S.sys = '3f220';
+    S.items = o.items.filter(i => i && CAT[i.cat]).map(i => {
+      const it = { ...i, id: uid++ };
+      if (it.ph === '3F') { it.v = '3'; it.ph = 'A'; }
+      if (!it.v) it.v = '1';
+      if (!it.ph) it.ph = 'A';
+      return it;
+    });
+    $('evName').value = S.ev || '';
+    $('genKva').value = S.gen || '';
+    applyMode(); renderShows(); renderCats(); update(); save();
+  }
+  const fileName = () => (S.ev || 'Calculo KVA').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'Calculo KVA';
+
+  $('saveFile').onclick = () => {
+    if (!S.items.length) { toast('Agrega equipos antes de guardar.'); return; }
+    const data = { app:'faderlab-kva', version:1, guardado: new Date().toISOString(), calculo: snapshot() };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type:'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName() + '.kva.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast(`Guardado: ${a.download}`);
+  };
+  $('openFile').onclick = () => $('fileIn').click();
+  $('fileIn').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const calc = data && data.app === 'faderlab-kva' ? data.calculo : data;
+      if (!calc || !Array.isArray(calc.items)) throw new Error('formato');
+      if (S.items.length && !confirm(`¿Abrir «${calc.ev || f.name}»? Reemplaza el cálculo que tienes en pantalla.`)) return;
+      loadSnapshot(calc);
+      toast(`Abierto: ${calc.ev || f.name} · ${calc.items.length} renglones`);
+    } catch (_) { toast('Ese archivo no es un cálculo de FaderLab KVA.'); }
+  });
+
+  // Link: el cálculo va comprimido dentro del enlace (después de #c=), así que no se guarda en ningún servidor.
+  const b64u = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = str => { const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; };
+  async function packCalc(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (window.CompressionStream) {
+      try { return 'z' + b64u(new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())); } catch (_) {}
+    }
+    return 'j' + b64u(bytes);
+  }
+  async function unpackCalc(code) {
+    let bytes = unb64u(code.slice(1));
+    if (code[0] === 'z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  $('shareLink').onclick = async () => {
+    if (!S.items.length) { toast('Agrega equipos antes de compartir.'); return; }
+    const url = location.origin + location.pathname + '#c=' + await packCalc(snapshot());
+    const title = `Cálculo de planta${S.ev ? ' · ' + S.ev : ''}`;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast('Link copiado. Pégalo en WhatsApp o en un correo.'); }
+    catch (_) { toast(url, 9000); }
+  };
+  async function openFromHash() {
+    const m = location.hash.match(/^#c=([zj][A-Za-z0-9_-]+)$/);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const calc = await unpackCalc(m[1]);
+      if (S.items.length && !confirm(`Abriste un cálculo compartido («${calc.ev || 'sin nombre'}», ${calc.items.length} renglones). ¿Reemplazar el que tenías en este navegador?`)) return;
+      loadSnapshot(calc);
+      toast(`Cálculo compartido abierto${calc.ev ? ': ' + calc.ev : ''}`);
+    } catch (_) { toast('El link está incompleto o dañado.'); }
+  }
 
   // ───────── Arranque ─────────
   applyMode();
   renderShows();
   renderCats();
   update();
+  openFromHash();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
