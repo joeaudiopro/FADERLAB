@@ -13,6 +13,7 @@ Biblioteca de modelos reales de la Calculadora de KVA (`kva/biblioteca.js`). Cad
 | Mantenimiento 1 | ✅ Hecho | 2026-11-24 | 40 |
 | Mantenimiento 2 | ✅ Hecho | 2026-12-01 | 40 |
 | Mantenimiento 3 | ✅ Hecho | 2026-12-08 | 40 |
+| Mantenimiento 4 | ✅ Hecho | 2026-12-15 | 40 |
 | Mantenimiento semanal | ⏳ Siguiente | — | — |
 
 ## Marcas hechas (bloque 1)
@@ -162,7 +163,7 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 | Video | Blackmagic 2 (ATEM SDI, Streaming Encoder HD) | 2 |
 | **Total** | | **40** (16 con `copia:1`) |
 
-### Verificados con fuente pero NO agregados (tope de 40 por corrida; entran en la siguiente)
+### Verificados con fuente pero NO agregados (tope de 40 por corrida; casi todos entraron en el mantenimiento 4)
 - Luz: Chauvet DJ GigBAR 2 (68 W, copia Farnell); ADJ Mega HEX Par (30 W, adj.com); Martin RUSH MH 6 Wash CT (150 W típico) y RUSH Batten 1 Hex (148 W máx., Full Compass); Clay Paky Sharpy Plus Aqua (560 VA, claypaky.it); Robe iSpiider (660 W, FP 0.98) y Robin 800X LEDWash (430 W, FP 0.98), ambos robe.cz/res/downloads/user_manuals; Ayrton Mamba (800 W, ayrton.eu).
 - Audio/RF: Shure PGXD4 (150 mA a 12–18 V, Full Compass), SBC220 (15 V 4 A máx., shure.de), SBC450 (15 V 4 A, Markertek); Sennheiser EM 500 G3 aparte, EM-XSW 1/2 (12 V 300 mA, docs.cloud.sennheiser.com), EM 100 G2 (~200 mA a 12 V, manualsdir), ASA 214 (245 mA propio / 2 A con receptores, Adorama).
 - Control/video: Avolites Quartz (80 W); MA VPU light (200 VA), VPU basic (300 VA), grandMA3 replay unit (200 VA), onPC fader wing MA2 (40 VA), todos help.malighting.com; Blackmagic Streaming Encoder 4K (25 W), ATEM 4 M/E Constellation HD (147 W «estimated»), ATEM 1 M/E Advanced Panel 10 (45 W), ATEM Mini Pro ISO (36 W), TV Studio Pro 4K (70 W, copia leni.fr), Web Presenter HD (21 W, sólo B&H); Roland XS-62S (31 W, proav.roland.com); NovaStar VX600 Pro (43 W nominal, copia captech.se); Analog Way Picturall Quad original (200 W máx., analogway.com).
@@ -171,11 +172,33 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - Shure UR4D: «0.8 A max.» sin voltaje, parece de fusible. Elation Proteus Rayzor Blade L: 1400 W oficiales con 12 LED de 60 W. Chauvet DJ Freedom Flex H9 IP: 377 W del manual del kit X6, no cuadra con un equipo de batería. Roland VR-50HD MK II (67 W con eliminador, ya descartado). Martin MAC Viper Profile: 1225 W, pero la tabla de 4Wall sale revuelta.
 - Sin dato: Martin MAC Viper Wash y Viper AirFX (falta el manual de seguridad), Robin 800 LEDWash original, ATEM Mini básico, ChamSys MQ80, Avolites Titan Mobile (USB), Shure UA844+SWB, A&H ZEDi-10FX (sin buscar).
 
+## Mantenimiento 4 (2026-12-15)
+
+| Grupo | Marca | Modelos |
+|---|---|---|
+| Iluminación | Chauvet Professional 4 (COLORado 2-Quad Zoom, Maverick Force S Spot/Profile, Rogue Outcast 2 Beam) · Chauvet DJ 2 (GigBAR 2, Intimidator Beam 140SR) · Martin 2 (RUSH Batten 1 Hex, MAC Aura XIP) · Robe 2 (iSpiider, T11 Profile) · Elation 2 (Artiste Picasso, Fuze Spot) · Clay Paky 1 (Sharpy Plus Aqua) · Ayrton 1 (Mamba) · ADJ 1 (Hydro Beam X12) | 15 |
+| Amplificadores | Crown 2 (XTi 2000, XTi 4000, serie anterior) · Peavey 2 (IPR2 5000 DSP, IPR2 7500; marca nueva) · Lab.gruppen 1 (fP 6400) · Behringer 1 (iNUKE NU6000DSP) | 6 |
+| RF | Shure 2 (cargadores SBC220, SBC450) | 2 |
+| Control de iluminación | MA Lighting 2 (VPU light, grandMA3 replay unit) · Avolites 2 (Quartz, Sapphire Touch) | 4 |
+| Video | Blackmagic 4 (ATEM Mini Pro ISO, 4 M/E Constellation HD, 1 M/E Advanced Panel 10, TV Studio Pro 4K) · NovaStar 1 (VX600 Pro) · Roland 1 (XS-62S) · ROE 2 (Black Quartz BQ4, CB5 Lite MKII) · Panasonic 3 (PT-RZ790, PT-MZ20K, PT-MZ17K) · Epson 1 (EB-PU2010) · Barco 1 (UDM-W22) | 13 |
+| **Total** | | **40** (16 con `copia:1`) |
+
+### Verificados con fuente pero NO agregados (tope de 40; entran en la siguiente)
+- Luz: ADJ Mega HEX Par (30 W, adj.com manual), Mega Par Profile Plus (16 W); Robe Robin 800X LEDWash (430 W, FP 0.98, robe.cz); Chauvet COLORado 1 Solo (65 W); Chauvet DJ Freedom Par Hex-4 (35 W), COLORband Q4 IP (87 W); Elation Proteus Rayzor Blade S (700 W); Ayrton Levante (550 W), Kyalami (200 W, bajo para un perfil: revisar), Argo 6 FX (950 W); Clay Paky HY B-EYE K15 (700 VA).
+- Audio/RF: Crown XTi 1000 (hoja eventkraft: 7.4/11.3 A, raro: casi igual al XTi 2000); Peavey IPR 3000 1ª gen. (618/1236 W, assets.peavey.com); Lab.gruppen fP 3400 (685/1440 W, manualsdir); Shure PGXD4 (150 mA a 12–18 V); Sennheiser EM-XSW 1 / 2 (3.6 W), EM-XSW 1 DUAL (6 W), ASA 214 (3.4 W propio / 27.6 W con receptores, copia canford.de).
+- Control/video: MA grandMA3 extension (75 VA), onPC fader wing MA3 (50 VA), onPC rack-unit (100 VA), VPU basic (300 VA), onPC fader wing MA2 (40 VA); Avolites Diamond 9 (380 W nom / 600 W máx; PDF con texto revuelto, revisar), Titan Net Processor (50 W), D3 Touch (6 W); ChamSys MQ70 (35 W), MQ500M Stadium Wing (170 W); Blackmagic Streaming Encoder 4K (25 W), ATEM Constellation 8K (300 W), Advanced Panel 1 M/E 20 (75 W), 2 M/E 20 (100 W), 2 M/E 40 (160 W); Roland XS-42H (25 W); NovaStar VX1000 Pro (44 W, copia manuals.plus), MCTRL R5 (25 W, copia goknight); Analog Way Picturall Quad MSQ04 (200 W).
+- LED/proyectores: ROE Vanish V8 (640/320 W/m²), Vanish V8S MKII (460/230), Black Pearl BP2 v1 (640/320), BP3 (680/340), folleto 2022 (la copia 4wall da cifras cruzadas); Unilumin URM III 2.6 / 2.9 (480/140) y 04 exterior (680/200; tabla sin etiquetas, revisar); Leyard CLO5.2 (1200/600, tabla común CLO); INFiLED X mk3 IRX2.6 Pro (600/200), IRX3.9 Lite (600/200), ORX3.9 Turbo (720/240); Panasonic PT-RZ690 (565 W), PT-REZ10 (840 W); Epson EB-PU1008 (559 W), EB-PU1007 (448 W); Christie DWU1075-GS (1070 W, copia cloudinary).
+
+### Sin dato o dudosos en esta corrida
+- Crown XLS DriveCore 2 (ficha y manual sin consumo; la hoja de Harman helpjuice no se pudo leer); Crown I-Tech HD (hoja oficial en dextra.com.mx, tabla ilegible al extraer texto: conviene leerla a mano); MA-5002VZ (ciclos de trabajo, no 1/8–1/3); Lab.gruppen FP 14000 (sin consumo), FP 10000Q/7000 (tabla revuelta, sin 1/3); Behringer NX3000D/NX6000D (fracción ilegible en las copias); Crest Pro 9200.
+- ChamSys MQ80, Avolites Titan Mobile y T2 (USB, sin W); ATEM Mini básico y Web Presenter HD (ya no aparecen en techspecs); Streaming Decoder 4K («TBA»).
+- Barco UDX-U59 no existe en la serie UDX (pendiente cerrado). ROE BP5 sólo en hoja de 4wall revuelta; Absen JP V2, PL Plus V2X, PL5.9/6.9 sin ficha; Unilumin UpanelS (tabla revuelta); INFiLED ER/Titan X sin ficha; GLP X4 S y JDC Line 500 sin ficha.
+
 ## Pendientes
 
 ### Bloque 4 · video y otros
 - **LED:** Absen JP Pro/JP V2, PL Plus V2X, PL5.9/6.9 exterior (sin ficha con consumo); Unilumin URM III 2.6/2.9/4.8 (tabla del PDF oficial revuelta), UpanelS, Upad III 5.9 exterior; INFiLED ER (descontinuada), Xmk3/Titan X (sin leer); ROE CB5L MKII, Black Quartz, Vanish V8/V8S, BP2 v1, BP3/BP5 (PDF en roevisual.com sin leer); Leyard CLO5.2 (mismo dato que CLO3.9).
-- **Proyectores:** Barco UDX-U59 (no está en el manual UDX); Epson EB-PU2010 (sin ficha propia); Panasonic PT-RZ790/RZ690 (página cortada).
+- **Proyectores:** Panasonic PT-RZ690 (dato leído, entra en la siguiente). Barco UDX-U59 no existe; EB-PU2010 y PT-RZ790 agregados en el mantenimiento 4.
 - **Procesadores:** Barco «E3» (no existe en Event Master; confirmar modelo), S3-4K Jr / E2 Jr / E2 Lite (dato en apéndices del manual R5905948, fácil de agregar); Colorlight X16/Z6 (ficha da error, sólo .zip de distribuidor); Analog Way Picturall (sin ficha); ATEM Constellation 1 M/E HD (36 W) y 4 M/E HD (147 W estimado) y Roland V-1HD+ (25.2 W), V-02HD MK II (12.6 W): vistos, no agregados.
 - **Motores:** CM Lodestar C (corriente ambigua en tabla), Lodestar D8+ B/C/RT (dato disponible, poco rentados); CM Prostar (manual con corrientes incoherentes); Chainmaster Rigging Lift y D8+ Ultra (sólo tiendas); Liftket D8+/C1 de entretenimiento (sin corriente); Movecat VMK (fichas en 0); Verlinde SR25. Ninguna ficha da corriente a 208 V.
 - **Controladores de motores:** Motion Labs, CM, Kinesys, Liftket, Moveket: sus fichas no dan consumo propio; ninguno agregado.
@@ -239,3 +262,4 @@ Sin dato o dudosos en esta corrida: JBL PRX ONE («AC power input 300 W» sin co
 - 2026-12-02 · A pedido de Carlos (segunda tanda): 8 luminarias, 23 computadoras/media servers/red y 2 genéricos en Otros. Biblioteca: 767. sw.js → v14 (main ya iba en v12 por la suma vectorial de fases).
 - 2026-12-03 · A pedido de Carlos: 12 modelos Bose Professional. Biblioteca: 779. sw.js → v15.
 - 2026-12-08 · Mantenimiento 3: 40 modelos (14 mezcladoras/consolas, 1 bocina, 8 RF/IEM, 11 luminarias, 4 consolas de iluminación, 2 de video). Biblioteca: 819. sw.js → v16.
+- 2026-12-15 · Mantenimiento 4: 40 modelos (15 luminarias, 6 amplificadores, 2 cargadores RF, 4 de control de iluminación, 13 de video/LED/proyectores). Biblioteca: 859. sw.js → v17.
